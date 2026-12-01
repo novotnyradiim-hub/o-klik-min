@@ -1,0 +1,3312 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "p-b92a7e3beabc9a37",
+      "title": "How AI is being used in medical research",
+      "publishedAt": "2026-12-01T15:19:51.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 98
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=WPWZ8tqrd3Y",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "How AI is being used in medical research"
+      ],
+      "score": 51
+    },
+    {
+      "id": "p-0ae9761d06ec19ac",
+      "title": "v2.1.333",
+      "publishedAt": "2026-11-30T22:30:49.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 91
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.333"
+      ],
+      "score": 77
+    },
+    {
+      "id": "p-f1df799dc07ff676",
+      "title": "Claude projects are now in beta on Team and Enterprise plans",
+      "publishedAt": "2026-11-30T21:00:35.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 90
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Claude projects are now in beta on Team and Enterprise plans"
+      ],
+      "score": 57
+    },
+    {
+      "id": "p-8d7716d7ea2a392c",
+      "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
+      "publishedAt": "2026-11-30T14:03:58.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 87
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud"
+      ],
+      "score": 56
+    },
+    {
+      "id": "p-0ae9771d06ec1b5f",
+      "title": "v2.1.332",
+      "publishedAt": "2026-11-25T01:32:14.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 26
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.332"
+      ],
+      "score": 50
+    },
+    {
+      "id": "p-eeb67c242520d176",
+      "title": "Experiment with SVG & 3D Design with the Codex Plugin",
+      "publishedAt": "2026-11-24T21:32:42.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 24
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · YouTube",
+          "url": "https://youtube.com/watch?v=1u0hTd86_HU",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Experiment with SVG & 3D Design with the Codex Plugin"
+      ],
+      "score": 44
+    },
+    {
+      "id": "p-6b6c2b8e3318440f",
+      "title": "MCP servers can now ship skills, run tasks, and more with Claude",
+      "publishedAt": "2026-11-24T17:53:15.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 22
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "MCP servers can now ship skills, run tasks, and more with Claude"
+      ],
+      "score": 50
+    },
+    {
+      "id": "p-65fe1675d2da8815",
+      "title": "Lessons from building agents on the Claude Platform",
+      "publishedAt": "2026-11-24T17:01:50.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 22
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=8Aoq6mJeAXI",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Lessons from building agents on the Claude Platform"
+      ],
+      "score": 70
+    },
+    {
+      "id": "p-3c3493132e17114b",
+      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+      "publishedAt": "2026-11-24T13:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 20
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "GPT-6 models demonstrate intrinsic protein-design capabilities"
+      ],
+      "score": 50
+    },
+    {
+      "id": "p-f83c634b72d1dcc9",
+      "title": "0.172.0",
+      "publishedAt": "2026-11-24T00:03:55.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 14
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · Codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "0.172.0"
+      ],
+      "score": 49
+    },
+    {
+      "id": "p-209a9f1083a5c7f2",
+      "title": "Turn artifacts into Mac and Windows apps",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 14
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/install-as-app",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Turn artifacts into Mac and Windows apps"
+      ],
+      "score": 49
+    },
+    {
+      "id": "p-f87df9b8e44cb089",
+      "title": "Clay helps sales teams win with Codex and ChatGPT",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 14
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Clay helps sales teams win with Codex and ChatGPT"
+      ],
+      "score": 49
+    },
+    {
+      "id": "p-0ae9781d06ec1d12",
+      "title": "v2.1.331",
+      "publishedAt": "2026-11-23T21:34:41.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 13
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.331"
+      ],
+      "score": 49
+    },
+    {
+      "id": "p-f933318b42e8445d",
+      "title": "Investigating Linux Vulnerabilities with GPT-6 Cyber",
+      "publishedAt": "2026-11-23T20:03:11.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 12
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "OpenAI · YouTube",
+          "url": "https://youtube.com/shorts/w-ltt0Np2cY",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Investigating Linux Vulnerabilities with GPT-6 Cyber"
+      ],
+      "score": 42
+    },
+    {
+      "id": "p-85c580e2370ba653",
+      "title": "Everything new in Claude this month",
+      "publishedAt": "2026-11-23T16:56:38.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 11
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=EuOg5f_Egns",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Everything new in Claude this month"
+      ],
+      "score": 42
+    },
+    {
+      "id": "p-31cf9394410dd151",
+      "title": "Everything new in Claude this month",
+      "publishedAt": "2026-11-23T16:45:58.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 11
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/shorts/qQ6M5neU2ew",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Everything new in Claude this month"
+      ],
+      "score": 42
+    },
+    {
+      "id": "p-9154678bc89a2e1f",
+      "title": "Zero data retention with Enterprise Frontier Safeguards is now in beta",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 3
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Zero data retention with Enterprise Frontier Safeguards is now in beta"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-c5b9625fc7df21c1",
+      "title": "KPMG's Todd Lohr on AI when your data is also your clients' data",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 3
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "KPMG's Todd Lohr on AI when your data is also your clients' data"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-d86ccfe410e0a912",
+      "title": "Introducing Claude Ship",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 3
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Introducing Claude Ship"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-e8b5a84b58595265",
+      "title": "The enterprise guide to securing coding agents",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 3
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "The enterprise guide to securing coding agents"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae9791d06ec1ec5",
+      "title": "v2.1.330",
+      "publishedAt": "2026-11-20T22:32:56.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.330"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-01378e4b77ff5dac",
+      "title": "0.171.0",
+      "publishedAt": "2026-11-20T00:44:47.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se práce s dokumenty.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · Codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "0.171.0"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-5c7a62d83766da19",
+      "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/business/customer-stories/hebbia",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Hebbia sees improvements in financial research with GPT-6 Astra"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5fc1d06e91487",
+      "title": "v2.1.329",
+      "publishedAt": "2026-11-19T22:14:41.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.329"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-cbc8fbfac3dbaaf4",
+      "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "How OpenAI’s Performance Factory keeps ChatGPT fast"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0ae5fb1d06e912d4",
+      "title": "v2.1.328",
+      "publishedAt": "2026-11-19T01:14:04.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.328"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-48325ffdd213a574",
+      "title": "Explore the Codex Security Plugin",
+      "publishedAt": "2026-11-19T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/business/learn/codex-security-plugin-demo",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Explore the Codex Security Plugin"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-b561022a267b9398",
+      "title": "Five brand new ways to use Claude at work",
+      "publishedAt": "2026-11-18T18:39:05.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se práce s tabulkami.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=t2Zo3YAJdj4",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Five brand new ways to use Claude at work"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-09d3314b7cdb62f3",
+      "title": "0.170.0",
+      "publishedAt": "2026-11-18T03:40:48.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · Codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.170.0",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "0.170.0"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f21d06e90389",
+      "title": "v2.1.327",
+      "publishedAt": "2026-11-17T23:17:45.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.327",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.327"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-f9245bed8b1dce4a",
+      "title": "Linked billing on the Claude Platform",
+      "publishedAt": "2026-11-17T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Linked billing on the Claude Platform"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f11d06e901d6",
+      "title": "v2.1.326",
+      "publishedAt": "2026-11-16T22:11:05.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.326",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.326"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f01d06e90023",
+      "title": "v2.1.325",
+      "publishedAt": "2026-11-13T20:40:01.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.325"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-9f12e126667109cf",
+      "title": "The Claude Tag guide for startups",
+      "publishedAt": "2026-11-13T19:33:47.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/claude-tag-guide-for-startups",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "The Claude Tag guide for startups"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f61d06e90a55",
+      "title": "v2.1.323",
+      "publishedAt": "2026-11-12T22:12:13.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.323",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.323"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-435d09d5543b0119",
+      "title": "Introducing Claude Meetings",
+      "publishedAt": "2026-11-12T20:10:59.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 0
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=YUYeHMsqbmY",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Introducing Claude Meetings"
+      ],
+      "score": 41
+    },
+    {
+      "id": "p-3384c165638ea175",
+      "title": "Building the Claude API for the frontier",
+      "publishedAt": "2026-11-12T17:00:11.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 0
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=p2xvJAbF-i4",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Building the Claude API for the frontier"
+      ],
+      "score": 41
+    },
+    {
+      "id": "p-e3e901190abb2432",
+      "title": "When to use every Claude model",
+      "publishedAt": "2026-11-12T16:34:54.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se psaní a úprav textu.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/shorts/Esh-w8QVCpE",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "When to use every Claude model"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-d79103491294cb72",
+      "title": "Mariko Mori's world of radiant light",
+      "publishedAt": "2026-11-12T00:14:53.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 0
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · YouTube",
+          "url": "https://youtube.com/watch?v=2_z9c-6AOSc",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Mariko Mori's world of radiant light"
+      ],
+      "score": 41
+    },
+    {
+      "id": "p-1b5a4a7f51b95c9d",
+      "title": "Introducing Claude Meetings",
+      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/claude-meetings",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Introducing Claude Meetings"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-22bd489fd4bc3aa7",
+      "title": "J. Crew brings its signature approach to styling to life with Claude",
+      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "J. Crew brings its signature approach to styling to life with Claude"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-dc1fd8ba79053e7c",
+      "title": "Using Claude Opus 5.5 as your daily driver for knowledge work",
+      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Using Claude Opus 5.5 as your daily driver for knowledge work"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-e7c3f00c78419232",
+      "title": "Operate Claude Managed Agents inside your security perimeter",
+      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Operate Claude Managed Agents inside your security perimeter"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-fe2531566d1af351",
+      "title": "Introducing Claude for Manufacturing",
+      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/claude-for-manufacturing",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Introducing Claude for Manufacturing"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f51d06e908a2",
+      "title": "v2.1.322",
+      "publishedAt": "2026-11-10T02:29:43.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.322",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.322"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-03049ad09bec1f80",
+      "title": "More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors",
+      "publishedAt": "2026-11-10T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-32dc98590f45d97d",
+      "title": "How Curative is building a national provider network with agents on Claude",
+      "publishedAt": "2026-11-10T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "How Curative is building a national provider network with agents on Claude"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-87ae35b9980d31fa",
+      "title": "Introducing Claude Whiteboards, Claude Sheets, and Claude Data",
+      "publishedAt": "2026-11-10T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Introducing Claude Whiteboards, Claude Sheets, and Claude Data"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-bd231e184add9d62",
+      "title": "Your apps can now open in Claude, and Claude can work in them",
+      "publishedAt": "2026-11-10T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/interactive-connectors-full-tool",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Your apps can now open in Claude, and Claude can work in them"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0ae5f41d06e906ef",
+      "title": "v2.1.321",
+      "publishedAt": "2026-11-09T19:22:30.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.321",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.321"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-765ce82e8aa55c67",
+      "title": "JPMorganChase expands Claude Code to more employees across the firm",
+      "publishedAt": "2026-11-09T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/jpmorganchase-expands-claude-code",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "JPMorganChase expands Claude Code to more employees across the firm"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aeffc1d06f1690c",
+      "title": "v2.1.319",
+      "publishedAt": "2026-11-06T17:04:01.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.319"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aeffd1d06f16abf",
+      "title": "v2.1.318",
+      "publishedAt": "2026-11-04T00:01:03.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se psaní a úprav textu.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.318"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0af0021d06f1733e",
+      "title": "v2.1.317",
+      "publishedAt": "2026-11-03T01:25:46.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.317",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.317"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0af0031d06f174f1",
+      "title": "v2.1.316",
+      "publishedAt": "2026-10-31T01:01:35.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.316",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.316"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0af0011d06f1718b",
+      "title": "v2.1.314",
+      "publishedAt": "2026-10-30T01:06:26.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.314",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.314"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0af0071d06f17bbd",
+      "title": "v2.1.312",
+      "publishedAt": "2026-10-27T20:24:20.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se práce se soubory PDF.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.312",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.312"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0af0041d06f176a4",
+      "title": "v2.1.311",
+      "publishedAt": "2026-10-26T21:51:23.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.311",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.311"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0af0051d06f17857",
+      "title": "v2.1.310",
+      "publishedAt": "2026-10-23T23:39:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.310",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.310"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aecf81d06ef2c69",
+      "title": "v2.1.309",
+      "publishedAt": "2026-10-22T22:18:57.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.309",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.309"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aecf71d06ef2ab6",
+      "title": "v2.1.308",
+      "publishedAt": "2026-10-22T04:34:55.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.308",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.308"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aed021d06ef3d67",
+      "title": "v2.1.307",
+      "publishedAt": "2026-10-21T22:17:02.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se práce se soubory PDF.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.307",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.307"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0aed011d06ef3bb4",
+      "title": "v2.1.306",
+      "publishedAt": "2026-10-21T03:16:31.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.306",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.306"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aed041d06ef40cd",
+      "title": "v2.1.305",
+      "publishedAt": "2026-10-20T20:46:50.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.305",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.305"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0aed031d06ef3f1a",
+      "title": "v2.1.304",
+      "publishedAt": "2026-10-19T21:34:39.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.304",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.304"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aecfe1d06ef369b",
+      "title": "v2.1.303",
+      "publishedAt": "2026-10-18T22:26:54.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.303",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.303"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aecfd1d06ef34e8",
+      "title": "v2.1.302",
+      "publishedAt": "2026-10-16T20:53:06.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": null,
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.302",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.302"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0aed001d06ef3a01",
+      "title": "v2.1.301",
+      "publishedAt": "2026-10-15T19:22:06.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se automatizace pracovních postupů.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.301",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.301"
+      ],
+      "score": 67
+    },
+    {
+      "id": "p-0aecff1d06ef384e",
+      "title": "v2.1.300",
+      "publishedAt": "2026-10-14T18:24:25.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "Týká se psaní a úprav textu.",
+      "application": null,
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 80,
+        "innovation": 68,
+        "time": 72,
+        "work": 80,
+        "freshness": 0
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení zohledňuje téma pro práci. Opírá se o popis zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.300",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.300"
+      ],
+      "score": 67
+    }
+  ],
+  "lastCheckedAt": "2026-12-01T19:00:47.546Z",
+  "lastPublishedAt": "2026-12-01T15:19:51.000Z",
+  "sources": [
+    {
+      "id": "openai",
+      "ok": true,
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastError": null,
+      "count": 20,
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+    },
+    {
+      "id": "claude-resources",
+      "ok": true,
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastError": null,
+      "count": 20,
+      "name": "Claude · návody a zdroje",
+      "url": "https://claude.com/resources/articles/rss.xml",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+    },
+    {
+      "id": "claude-youtube",
+      "ok": true,
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastError": null,
+      "count": 15,
+      "name": "Claude · YouTube",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV03SRZXJEz-hchIAogeJOg",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+    },
+    {
+      "id": "openai-youtube",
+      "ok": true,
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastError": null,
+      "count": 15,
+      "name": "OpenAI · YouTube",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+    },
+    {
+      "id": "anthropic-code",
+      "ok": true,
+      "count": 30,
+      "lastError": null,
+      "name": "Anthropic · Claude Code",
+      "url": "https://github.com/anthropics/claude-code/releases",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z"
+    },
+    {
+      "id": "openai-codex",
+      "ok": true,
+      "count": 3,
+      "lastError": null,
+      "name": "OpenAI · Codex",
+      "url": "https://github.com/openai/codex/releases",
+      "lastAttemptAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:00:47.546Z"
+    }
+  ]
+}
