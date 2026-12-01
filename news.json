@@ -3245,48 +3245,48 @@
       "score": 67
     }
   ],
-  "lastCheckedAt": "2026-12-01T19:00:47.546Z",
+  "lastCheckedAt": "2026-12-01T19:02:37.855Z",
   "lastPublishedAt": "2026-12-01T15:19:51.000Z",
   "sources": [
     {
       "id": "openai",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
       "lastError": null,
       "count": 20,
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
     },
     {
       "id": "claude-resources",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
       "lastError": null,
       "count": 20,
       "name": "Claude · návody a zdroje",
       "url": "https://claude.com/resources/articles/rss.xml",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
     },
     {
       "id": "claude-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
       "lastError": null,
       "count": 15,
       "name": "Claude · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV03SRZXJEz-hchIAogeJOg",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
     },
     {
       "id": "openai-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
       "lastError": null,
       "count": 15,
       "name": "OpenAI · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
     },
     {
       "id": "anthropic-code",
@@ -3295,8 +3295,8 @@
       "lastError": null,
       "name": "Anthropic · Claude Code",
       "url": "https://github.com/anthropics/claude-code/releases",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z",
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z"
     },
     {
       "id": "openai-codex",
@@ -3305,8 +3305,8 @@
       "lastError": null,
       "name": "OpenAI · Codex",
       "url": "https://github.com/openai/codex/releases",
-      "lastAttemptAt": "2026-12-01T19:00:47.546Z",
-      "lastSuccessAt": "2026-12-01T19:00:47.546Z"
+      "lastAttemptAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-01T19:02:37.855Z"
     }
   ]
 }
