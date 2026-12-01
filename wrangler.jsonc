@@ -1,0 +1,27 @@
+{
+  "name": "ai-pulse-cz",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-18",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/", "/index.html"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ai-pulse-cz", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "SCHEDULE_ENABLED": "true",
+    "SOURCES_PER_RUN": "3",
+    "AI_ENABLED": "true",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "AI_MAX_PER_RUN": "2",
+    "AI_MAX_PER_DAY": "24",
+    "AI_MAX_PER_MONTH": "600",
+    "AI_NEURONS_PER_DAY": "8400",
+    "AI_NEURONS_PER_CALL": "350"
+  }
+}

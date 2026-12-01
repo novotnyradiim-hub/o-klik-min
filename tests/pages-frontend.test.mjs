@@ -1,0 +1,48 @@
+import { strict as assert } from 'node:assert';
+import test from 'node:test';
+import { articlePlatforms, createMagazine } from '../public/magazine.js';
+import { inNewsPeriod, newsPeriod, pragueDay } from '../public/news-dates.js';
+
+test('datum zprávy a začátek týdne respektují půlnoc v Praze po změně času', () => {
+  const now = new Date('2026-03-29T22:30:00Z');
+  const sunday = { publishedAt: '2026-03-29T21:59:59Z' };
+  const monday = { publishedAt: '2026-03-29T22:00:00Z' };
+  const week = newsPeriod('week', now);
+  assert.deepEqual(week, { from: '2026-03-30', to: '2026-03-30' });
+  assert.equal(pragueDay(sunday.publishedAt), '2026-03-29');
+  assert.equal(inNewsPeriod(sunday, week), false);
+  assert.equal(inNewsPeriod(monday, week), true);
+  assert.equal(inNewsPeriod(sunday, newsPeriod('month', now)), true);
+  assert.equal(inNewsPeriod({ publishedAt: null }, week), false);
+});
+
+test('web seskupí Codex a Claude Code, odkáže na zdroj a nabídne návrat z prázdného období', () => {
+  const state = {
+    publicPages: true, voted: new Set(['claude-code']), digest: null,
+    magazineNewsPlatform: 'all', magazinePeriod: 'all', magazineSort: 'newest', magazineLimit: 12,
+  };
+  const stories = [
+    { id: 'codex', title: 'Codex release', toolLabel: 'Codex', platforms: ['chatgpt'], publishedAt: '2000-01-03',
+      sourceType: 'official', sources: [{ name: 'OpenAI', url: 'https://openai.com/news/' }] },
+    { id: 'claude-code', title: 'Claude Code release', toolLabel: 'Claude Code', platforms: ['claude'], publishedAt: '2000-01-01' },
+    { id: 'other', title: 'Jiný nástroj', toolLabel: 'PDF nástroj', platforms: ['other'], publishedAt: '2000-01-02' },
+  ];
+  assert.deepEqual(articlePlatforms({ title: 'OpenAI Codex' }), ['chatgpt']);
+  assert.deepEqual(articlePlatforms({ title: 'Jiný nástroj' }), ['other']);
+  const magazine = createMagazine({
+    state, modern: () => stories, escape: (value) => String(value ?? ''), date: String, time: String,
+    score: () => 0, icon: () => '', statusNames: {}, storyLink: ({ id }) => `#novinka/${id}`,
+    safeHttpsUrl: (url) => url?.startsWith('https://') ? url : '',
+    ranked: (items) => items.toSorted((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)),
+  });
+  assert.match(magazine.feed(), /data-provider="chatgpt">Codex<\/span>/);
+  assert.match(magazine.feed(), /data-provider="claude">Claude Code<\/span>/);
+  assert.match(magazine.feed(), /data-provider="other">PDF nástroj<\/span>/);
+  assert.match(magazine.feed(), /href="https:\/\/openai\.com\/news\/"/);
+  assert.match(magazine.feed(), /Označeno jako užitečné/);
+  assert.match(magazine.feed(), /Bez hodnocení/);
+  state.magazineNewsPlatform = 'chatgpt';
+  assert.doesNotMatch(magazine.feed(), /Claude Code release|Jiný nástroj/);
+  state.magazinePeriod = 'today';
+  assert.match(magazine.feed(), /Zobrazit poslední dostupné novinky/);
+});

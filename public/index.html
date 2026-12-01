@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="O klik míň. Novinky, tipy a rozšíření pro ChatGPT a Claude s hodnocením přínosu pro práci.">
+    <meta name="theme-color" content="#101019">
+    <meta property="og:site_name" content="O klik míň">
+    <meta property="og:title" content="O klik míň — ChatGPT a Claude">
+    <meta property="og:description" content="Co je nového v ChatGPT a Claude a jak si tím ulehčit práci.">
+    <title>O klik míň · Novinky pro ChatGPT a Claude</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="stylesheet" href="./globe.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./globe.js"></script>
+  </head>
+  <body class="brand-site">
+    <a class="skip-link" href="#obsah">Přejít na obsah</a>
+    <div id="shell" class="shell brand-shell">
+      <div class="workspace brand-workspace">
+        <header class="topbar brand-header" id="topbar"></header>
+        <main class="main brand-main" id="obsah" tabindex="-1" aria-busy="true">
+          <div class="loading" aria-label="Načítám přehled" role="status">
+            <div class="skeleton loading-title"></div>
+            <div class="skeleton loading-hero"></div>
+            <div class="skeleton loading-card"></div>
+          </div>
+        </main>
+        <footer id="footer" class="footer brand-footer"></footer>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript><p class="noscript">O klik míň potřebuje pro zobrazení přehledu povolený JavaScript.</p></noscript>
+  </body>
+</html>

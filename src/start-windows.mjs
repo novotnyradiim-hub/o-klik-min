@@ -1,0 +1,68 @@
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const port = Number(process.env.PORT ?? 8787);
+
+async function appIsReady(url) {
+  try {
+    const response = await fetch(`${url}/api/digest`, {
+      redirect: 'error', signal: AbortSignal.timeout(600),
+    });
+    if (!response.ok) return false;
+    const digest = await response.json();
+    return Array.isArray(digest?.items) && typeof digest.mode === 'string' && typeof digest.scheduleEnabled === 'boolean';
+  } catch {
+    return false;
+  }
+}
+
+function showApp(url) {
+  console.log(`O klik míň je připravený na ${url}`);
+  const command = join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+  const browser = spawn(command, ['/d', '/c', `start "" ${url}`], {
+    stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true,
+  });
+  browser.on('error', () => console.log(`Otevřete v prohlížeči ${url}`));
+  browser.unref();
+}
+
+async function start() {
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error('Port musí být celé číslo od 1 do 65535. Zkontrolujte hodnotu PORT v .env.local.');
+    return 1;
+  }
+  const url = `http://127.0.0.1:${port}`;
+
+  if (await appIsReady(url)) {
+    showApp(url);
+    return 0;
+  }
+
+  console.log('Spouštím O klik míň. Toto okno nechte při používání otevřené.');
+  const server = spawn(process.execPath, ['src/local.mjs'], { stdio: 'inherit' });
+  let spawnFailed = false;
+  const finished = new Promise(resolve => {
+    server.once('exit', code => resolve(code ?? 1));
+    server.once('error', () => {
+      spawnFailed = true;
+      resolve(1);
+    });
+  });
+
+  const deadline = Date.now() + 12000;
+  while (Date.now() < deadline) {
+    if (await appIsReady(url)) {
+      showApp(url);
+      return finished;
+    }
+    if (spawnFailed || server.exitCode !== null || server.signalCode !== null) break;
+    await wait(250);
+  }
+
+  console.error(`O klik míň na ${url} neodpověděl. Podrobnost o chybě může být výše v tomto okně.`);
+  if (!spawnFailed && server.exitCode === null && server.signalCode === null) server.kill();
+  return 1;
+}
+
+process.exitCode = await start();

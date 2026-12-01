@@ -1,0 +1,57 @@
+.hero-globe[data-globe] > :is(.globe-poster, .globe-canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hero-globe[data-globe] > .globe-canvas,
+.hero-globe.globe-is-live > .globe-poster {
+  visibility: hidden;
+}
+
+.hero-globe.globe-is-live > .globe-canvas {
+  visibility: visible;
+}
+
+.globe-control {
+  position: absolute;
+  right: max(8%, var(--globe-control-right, 0px));
+  bottom: max(8%, var(--globe-control-bottom, 0px));
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d5c7f637;
+  border-radius: 50%;
+  background: #110e24c7;
+  color: #eee9ff;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.globe-control[hidden] { display: none; }
+.globe-control:hover { background: #33254d; }
+.globe-control:focus-visible { outline: 2px solid #ffc797; outline-offset: 3px; }
+
+.globe-control::before {
+  width: 11px;
+  height: 13px;
+  border-inline: 3px solid currentColor;
+  box-sizing: border-box;
+  content: '';
+}
+
+.globe-control[data-paused='true']::before {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 0;
+  border-block: 7px solid transparent;
+  border-left: 11px solid currentColor;
+}
