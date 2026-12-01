@@ -1,10 +1,10 @@
 # O klik míň
 
-České novinky, tipy a rozšíření pro ChatGPT a Claude. [Veřejný web](https://novotnyradiim-hub.github.io/o-klik-min/) · [Repozitář](https://github.com/novotnyradiim-hub/o-klik-min) · [Běhy GitHub Actions](https://github.com/novotnyradiim-hub/o-klik-min/actions/workflows/pages.yml)
+České novinky, tipy a rozšíření pro ChatGPT a Claude a výběr praktických projektů z GitHubu. [Veřejný web](https://novotnyradiim-hub.github.io/o-klik-min/) · [Repozitář](https://github.com/novotnyradiim-hub/o-klik-min) · [Běhy GitHub Actions](https://github.com/novotnyradiim-hub/o-klik-min/actions/workflows/pages.yml)
 
 ## Místní spuštění
 
-Ve Windows dvakrát klikněte na **Spustit AI Pulse.cmd**. Spouštěč vyhledá Node.js 24 nebo novější, spustí místní server a otevře prohlížeč. Výchozí adresa je [http://127.0.0.1:8787](http://127.0.0.1:8787). Port lze nastavit v `.env.local` podle šablony `.env.example`. Lokální server používá soukromou databázi SQLite v `.data/`.
+Ve Windows dvakrát klikněte na **Spustit AI Pulse.cmd**. Spouštěč vyhledá Node.js 24 nebo novější, spustí místní server a otevře prohlížeč. Výchozí adresa je [http://127.0.0.1:8787](http://127.0.0.1:8787). Pokud port 8787 používá jiná služba, spouštěč zkusí port 8790. Vlastní port lze nastavit v `.env.local` podle šablony `.env.example`. Lokální server používá soukromou databázi SQLite v `.data/`.
 
 ```powershell
 node --env-file-if-exists=.env.local src/local.mjs
@@ -23,9 +23,19 @@ Sestavení vytvoří statický výstup v `dist/` pro GitHub Pages. Veřejný web
 | Ručně připravené tipy a návody | [src/tip-seeds.mjs](src/tip-seeds.mjs) |
 | Sledované zdroje tipů pro místní server | [src/tip-sources.mjs](src/tip-sources.mjs) |
 | Rozšíření | [public/extensions.js](public/extensions.js) |
+| Výběr projektů z GitHubu a ověřené počty hvězd | [public/github-content.js](public/github-content.js) |
+| Automatický sběr pro Teď frčí v AI | [scripts/github-trends.mjs](scripts/github-trends.mjs) |
+| Ručně přidané video návody | [src/video-seeds.mjs](src/video-seeds.mjs) |
+| Sledované kanály a automatický sběr videí | [scripts/video-guides.mjs](scripts/video-guides.mjs) |
 | Automatický archiv | Soubor `news.json` ve větvi `news-history`. Běh načítá pracovní kopii do `data/news.json`. |
 
 Při ručním doplnění novinky zachovejte skutečné datum publikace a přímý odkaz na originál. Pro překlad automaticky získané položky upravte redakční data s původním odkazem, aby se obě verze spojily. U samostatného tipu doplňte jméno autora, přímý veřejný odkaz a české shrnutí, které lze ověřit ze zdroje.
+
+Při úpravě výběru z GitHubu aktualizujte u každého ověřeného projektu přesný počet hvězd a datum ověření. Web projekty automaticky seřadí a počty zobrazí ve zkráceném českém formátu. Redakční tipy a výběr z GitHubu mají vlastní zdrojové soubory a denní sběr novinek je nepřepisuje.
+
+Sekce **Teď frčí v AI** řadí až pět nalezených repozitářů podle čistého přírůstku hvězd proti stejnému dni před týdnem. Denní workflow ukládá měření do `github-trends.json` ve větvi `news-history` a používá veřejná data GitHubu s vestavěným tokenem GitHub Actions. První pořadí vznikne, jakmile se podaří porovnat dva snímky s odstupem sedmi dní. Při výpadku zůstane k dispozici poslední úspěšný přehled s datem měření.
+
+Denní workflow aktualizuje **Video návody** z veřejných kanálů YouTube včetně Shorts. Do řazení podle sledovanosti vstupují videa s doloženým počtem zhlédnutí. Do redakčního výběru lze přidat i veřejný Instagram Reel s ověřeným datem a náhledem od autora.
 
 ## Publikace a sběr
 

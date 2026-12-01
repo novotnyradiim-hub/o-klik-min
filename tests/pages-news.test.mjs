@@ -32,7 +32,7 @@ test('collects official links once and uses the actual GitHub release publicatio
   const [article, codex] = archive.items;
   assert.equal(article.sources.length, 2);
   assert.ok(article.importance.includes('tabulkami'));
-  assert.equal(article.application, null);
+  assert.match(article.application, /kopii sešitu/u);
   assert.deepEqual(codex.platforms, ['chatgpt']);
   assert.equal(codex.toolLabel, 'Codex');
   assert.equal(codex.publishedAt, '2026-03-17T14:00:00.000Z');
@@ -70,6 +70,7 @@ test('keeps verified Czech articles and editorial overrides separate from automa
     await Promise.all([writeFile(archiveFile, JSON.stringify(archive)), writeFile(editorialFile, JSON.stringify(editor))]);
     const result = await readPublicNews({ archiveFile, editorialFile, now });
     assert.deepEqual(result.items.map(item => item.title), ['Pracovní postupy pro Excel', 'Nové vydání Codexu']);
+    assert.deepEqual(result.articleAliases, { [article.id]: 'editorial-excel' });
     assert.equal(result.updatedAt, now.toISOString());
     assert.equal(result.lastPublishedAt, article.publishedAt);
     assert.equal(archive.items[1].title, 'v2.0.0');

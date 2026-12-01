@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { DatabaseSync } from 'node:sqlite';
+import { readGitHubTrends } from '../scripts/github-trends.mjs';
+import { readVideoGuides } from '../scripts/video-guides.mjs';
 import worker from './worker.mjs';
 import { refresh } from './refresh.mjs';
 import { refreshTips } from './tips.mjs';
@@ -59,11 +61,23 @@ export async function localDatabase(path = ':memory:') {
   };
 }
 
+const publicEditions = new Map([
+  ['/data/github-trends.json', readGitHubTrends],
+  ['/data/video-guides.json', readVideoGuides],
+]);
+
 const assets = {
   async fetch(request) {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
     let pathname;
     try { pathname = decodeURIComponent(new URL(request.url).pathname); } catch { return new Response('Invalid path', { status: 400 }); }
+    const readEdition = publicEditions.get(pathname);
+    if (readEdition) {
+      const body = request.method === 'HEAD' ? null : JSON.stringify(await readEdition());
+      return new Response(body, {
+        headers: { 'Content-Type': contentTypes['.json'], 'Cache-Control': 'no-cache' },
+      });
+    }
     const path = resolve(assetPath, `.${pathname === '/' ? '/index.html' : pathname}`);
     if (!path.startsWith(`${assetPath}${sep}`) || !contentTypes[extname(path)]) return new Response('Not found', { status: 404 });
     try {

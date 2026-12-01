@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-01T20:20:16.574Z",
+  "sources": {
+    "openai": {
+      "checkedAt": "2026-12-01T20:20:16.574Z",
+      "items": [
+        {
+          "id": "yt-1u0hTd86_HU",
+          "title": "Experiment with SVG & 3D Design with the Codex Plugin",
+          "summary": "Video ukazuje, jak využít Codex pro tvorbu grafiky.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=1u0hTd86_HU",
+          "publishedAt": "2026-11-24T21:32:42.000Z",
+          "thumbnail": "https://i2.ytimg.com/vi/1u0hTd86_HU/hqdefault.jpg",
+          "views": 108562,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-A4UNP-axGHU",
+          "title": "How your dot can keep work moving while you’re away",
+          "summary": "Video ukazuje, jak využít dot pro automatizaci úkolů.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=A4UNP-axGHU",
+          "publishedAt": "2026-11-25T18:21:11.000Z",
+          "thumbnail": "https://i2.ytimg.com/vi/A4UNP-axGHU/hqdefault.jpg",
+          "views": 44448,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-p8lvQQebvpg",
+          "title": "How to Search for Exoplanets",
+          "summary": "Video ukazuje, jak využít Codex pro hledání signálů exoplanet.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=p8lvQQebvpg",
+          "publishedAt": "2026-11-24T20:00:45.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/p8lvQQebvpg/hqdefault.jpg",
+          "views": 25836,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-JlOGuapN_5k",
+          "title": "Cooking with Codex: Ep. 2",
+          "summary": "Video ukazuje, jak využít Codex pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=JlOGuapN_5k",
+          "publishedAt": "2026-12-01T19:24:18.000Z",
+          "thumbnail": "https://i3.ytimg.com/vi/JlOGuapN_5k/hqdefault.jpg",
+          "views": 1128,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        }
+      ]
+    },
+    "claude": {
+      "checkedAt": "2026-12-01T20:20:16.574Z",
+      "items": [
+        {
+          "id": "yt-8Aoq6mJeAXI",
+          "title": "Lessons from building agents on the Claude Platform",
+          "summary": "Video ukazuje, jak využít Claude pro práci s AI agenty.",
+          "platform": "youtube",
+          "author": "Claude",
+          "url": "https://www.youtube.com/watch?v=8Aoq6mJeAXI",
+          "publishedAt": "2026-11-24T17:01:50.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg",
+          "views": 91421,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        }
+      ]
+    },
+    "ai-v-kostce": {
+      "checkedAt": "2026-12-01T20:20:16.574Z",
+      "items": [
+        {
+          "id": "yt-k1KBD0AHx2s",
+          "title": "87. Claude Cowork a GPT Work: Jak si postavit vlastní pracovní systém",
+          "summary": "Video ukazuje, jak využít Claude pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/watch?v=k1KBD0AHx2s",
+          "publishedAt": "2026-11-17T18:25:05.000Z",
+          "thumbnail": "https://i4.ytimg.com/vi/k1KBD0AHx2s/hqdefault.jpg",
+          "views": 7291,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-x8c60lZ0D7Q",
+          "title": "88. Od AI chatu k autonomním agentům: Jak si postupně vybudovat vlastní AI systém?",
+          "summary": "Video ukazuje, jak využít nástroje AI pro práci s AI agenty.",
+          "platform": "youtube",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/watch?v=x8c60lZ0D7Q",
+          "publishedAt": "2026-11-24T18:05:01.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/x8c60lZ0D7Q/hqdefault.jpg",
+          "views": 3264,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-gui8WwsOcrs",
+          "title": "AI UseCase #30 | David Bauckmann | Jak si vybudovat vlastní AI systém, který zná vás i vaši firmu?",
+          "summary": "Video ukazuje, jak využít nástroje AI pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/watch?v=gui8WwsOcrs",
+          "publishedAt": "2026-11-25T08:51:46.000Z",
+          "thumbnail": "https://i4.ytimg.com/vi/gui8WwsOcrs/hqdefault.jpg",
+          "views": 1064,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-7VtfzlA7LCw",
+          "title": "AI Use case #25 | Jana Müllerová | Jak učitelka postavila AI systém pro celou třídu",
+          "summary": "Video ukazuje, jak využít nástroje AI pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/watch?v=7VtfzlA7LCw",
+          "publishedAt": "2026-10-28T09:00:09.000Z",
+          "thumbnail": "https://i4.ytimg.com/vi/7VtfzlA7LCw/hqdefault.jpg",
+          "views": 905,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-NX0xN3W6ros",
+          "title": "🤖 AI agenti v praxi: Jak si nastavit systém, který zná vaši práci #ai #podcast #shorts",
+          "summary": "Video ukazuje, jak využít Codex pro práci s AI agenty.",
+          "platform": "shorts",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/shorts/NX0xN3W6ros",
+          "publishedAt": "2026-11-18T07:00:07.000Z",
+          "thumbnail": "https://i3.ytimg.com/vi/NX0xN3W6ros/hqdefault.jpg",
+          "views": 638,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        },
+        {
+          "id": "yt-Ow3UCj9_7e4",
+          "title": "AI UseCase #29 | Michal Roth | Jak provozovat vlastní AI modely bez technických znalostí?",
+          "summary": "Praktický postup, jak využít nástroje AI.",
+          "platform": "youtube",
+          "author": "AI v kostce",
+          "url": "https://www.youtube.com/watch?v=Ow3UCj9_7e4",
+          "publishedAt": "2026-11-25T08:48:53.000Z",
+          "thumbnail": "https://i4.ytimg.com/vi/Ow3UCj9_7e4/hqdefault.jpg",
+          "views": 555,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        }
+      ]
+    },
+    "pavel-minar": {
+      "checkedAt": "2026-12-01T20:20:16.574Z",
+      "items": [
+        {
+          "id": "yt-mjtySOJQmKw",
+          "title": "Google Workspace Studio - automatizace pomocí AI",
+          "summary": "Video ukazuje, jak využít nástroje AI pro automatizaci úkolů.",
+          "platform": "youtube",
+          "author": "Pavel Minář",
+          "url": "https://www.youtube.com/watch?v=mjtySOJQmKw",
+          "publishedAt": "2026-10-26T11:39:52.000Z",
+          "thumbnail": "https://i2.ytimg.com/vi/mjtySOJQmKw/hqdefault.jpg",
+          "views": 1079,
+          "viewsCheckedAt": "2026-12-01T20:20:16.574Z"
+        }
+      ]
+    }
+  }
+}

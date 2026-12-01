@@ -36,6 +36,8 @@ test('část dne vymezuje Praha včetně změny letního času a intervaly jsou 
   assert.equal(range.start, '2026-03-28T23:00:00.000Z');
   assert.equal(range.end, '2026-03-29T22:00:00.000Z');
   assert.equal(rangeFor({ period: 'today' }, now).from, '2026-03-30');
+  assert.equal(rangeFor({ period: 'week' }, now).from, '2026-03-30');
+  assert.equal(rangeFor({ period: 'week' }, now - 60 * 60 * 1000).from, '2026-03-23');
   assert.equal(rangeFor({ period: 'custom', from: '2026-02-31', to: '2026-03-01' }, now), null);
 });
 
@@ -85,6 +87,7 @@ test('první čtení rozlišuje ověřený redakční výběr a automatické nov
   assert.equal(digest.dailyCount, 0);
   assert.equal(digest.mode, 'editorial');
   assert.equal(digest.updatedAt, null);
+  assert.equal(digest.lastPublishedAt, digest.items.map(item => item.publishedAt).sort().at(-1));
   assert.ok(digest.items.length >= 5);
   assert.ok(digest.items.every(item => item.origin === 'editorial' && item.sources.length > 0));
   assert.equal((await call(`/api/articles/${digest.items[0].id}`)).status, 200);

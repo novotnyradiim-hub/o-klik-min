@@ -1,5 +1,6 @@
 import { DEFAULT_AI_MODEL } from './pipeline.mjs';
 import { createPeriodEditor } from './period-editor.mjs';
+import { newsPeriod } from '../public/news-dates.js';
 import { features } from '../public/product-content.js';
 import { intSetting } from './refresh.mjs';
 import { seedArticles, store } from './store.mjs';
@@ -10,7 +11,7 @@ const clock = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
 });
-const periodValues = new Set(['today', '7d', '30d', 'month', 'year', 'custom', 'all', 'missed']);
+const periodValues = new Set(['today', 'week', '7d', '30d', 'month', 'year', 'custom', 'all', 'missed']);
 const calendarPattern = /^\d{4}-\d{2}-\d{2}$/;
 const encoder = new TextEncoder();
 const starterJson = JSON.stringify(seedArticles);
@@ -42,6 +43,7 @@ export function rangeFor(input, now = Date.now()) {
   let from = today;
   let to = today;
   let since = null;
+  if (period === 'week') from = newsPeriod(period, now).from;
   if (period === '7d') from = shift(today, -6);
   if (period === '30d') from = shift(today, -29);
   if (period === 'month') from = `${today.slice(0, 7)}-01`;

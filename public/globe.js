@@ -1,9 +1,11 @@
-import { createGlobe, initialLongitude } from './globe-render.js';
+import { createGlobe, initialLongitude, projectCzechia } from './globe-render.js';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const slowDevice = navigator.connection?.saveData === true
   || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 2)
   || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 3);
+const lowerResolution = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 6)
+  || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4);
 const mounts = new Map();
 let texturePromise;
 let userPaused = false;
@@ -35,6 +37,7 @@ function mount(host) {
   let unavailable = false;
   let preparing = false;
   let resolution = 0;
+  let frameCost = 0;
   let draw;
 
   const canvas = document.createElement('canvas');
@@ -55,7 +58,8 @@ function mount(host) {
 
   function currentResolution() {
     const width = Math.min(host.clientWidth, host.clientHeight || host.clientWidth);
-    return Math.max(240, Math.min(484, Math.round(width * Math.min(1.2, window.devicePixelRatio || 1) / 8) * 8));
+    const ratio = Math.min(lowerResolution ? 1.25 : 1.6, window.devicePixelRatio || 1);
+    return Math.max(240, Math.min(lowerResolution ? 640 : 832, Math.round(width * ratio / 8) * 8));
   }
 
   async function prepare() {
@@ -75,8 +79,14 @@ function mount(host) {
       canvas.height = resolution;
       const frameData = context.createImageData(resolution, resolution);
       draw = () => {
+        const start = performance.now();
         render(longitude, frameData.data);
         context.putImageData(frameData, 0, 0);
+        const marker = projectCzechia(longitude);
+        host.style.setProperty('--globe-marker-x', `${(marker.x * 100).toFixed(3)}%`);
+        host.style.setProperty('--globe-marker-y', `${(marker.y * 100).toFixed(3)}%`);
+        host.style.setProperty('--globe-marker-opacity', marker.opacity.toFixed(3));
+        frameCost = performance.now() - start;
       };
       draw();
     } catch {
@@ -92,7 +102,8 @@ function mount(host) {
     if (!canAnimate() || userPaused) return;
     if (!previousTime) previousTime = time;
     const elapsed = time - previousTime;
-    if (elapsed >= 30) {
+    const interval = Math.max(resolution >= 680 ? 42 : 30, frameCost * 2.5);
+    if (elapsed >= interval) {
       longitude = (longitude + Math.min(elapsed, 100) * 360 / 78_000) % 360;
       previousTime = time;
       draw();
@@ -111,7 +122,9 @@ function mount(host) {
 
     const active = canAnimate();
     if (active && (!draw || resolution !== currentResolution())) void prepare();
-    if (active && !userPaused && draw) {
+    const rotating = active && !userPaused && Boolean(draw);
+    host.classList.toggle('globe-is-rotating', rotating);
+    if (rotating) {
       if (!frame) frame = requestAnimationFrame(animate);
     } else {
       cancelAnimationFrame(frame);

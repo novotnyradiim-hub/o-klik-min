@@ -13,13 +13,47 @@ const productUse = /\b(?:apps?|cod(?:e|ing)|desktop|docs?|documents?|excel|model
 const documentary = /\b(?:adoption|backstage|conference|conversation with|funding|highlights|interview|livestream|meetup|partnership|policy|sponsorship|summit|testimonial)\b/iu;
 
 const workTopics = [
-  [/\b(?:excel|spreadsheets?|workbooks?)\b/iu, 'Týká se práce s tabulkami.'],
-  [/\bpdfs?\b/iu, 'Týká se práce se soubory PDF.'],
-  [/\b(?:documents?|google docs|word documents?)\b/iu, 'Týká se práce s dokumenty.'],
-  [/\b(?:writing|drafting|drafts?|editing text)\b/iu, 'Týká se psaní a úprav textu.'],
-  [/\b(?:build(?:ing)? (?:an? )?apps?|develop(?:ing)? (?:an? )?apps?|app (?:builder|building|development)|code generation)\b/iu, 'Týká se tvorby vlastních aplikací.'],
-  [/\b(?:automati[oz](?:e|ed|ing|ation)|workflows?|scheduled tasks?)\b/iu, 'Týká se automatizace pracovních postupů.'],
+  {
+    match: /\b(?:excel|spreadsheets?|workbooks?)\b/iu,
+    importance: 'V oznámení si ověříš, jaké práce s tabulkami se změna týká.',
+    application: 'Pokud se změna týká způsobu, jakým pracuješ s tabulkami, zkus postup na kopii sešitu a porovnej výpočty a výsledky.',
+  },
+  {
+    match: /\bpdfs?\b/iu,
+    importance: 'V oznámení si ověříš, co se mění při práci s PDF.',
+    application: 'Zkus popsanou změnu na veřejném technickém listu. Podle typu úlohy porovnej přečtený text, údaje v tabulce nebo výsledný soubor s originálem.',
+  },
+  {
+    match: /\b(?:documents?|google docs|word documents?)\b/iu,
+    importance: 'V oznámení si ověříš, jestli změnu využiješ u svých dokumentů.',
+    application: 'Najdi ve zdroji postup, který odpovídá tvé práci. Vyzkoušej ho na kopii krátkého dokumentu a zkontroluj výsledek.',
+  },
+  {
+    match: /\b(?:writing|drafting|drafts?|editing text)\b/iu,
+    importance: 'V oznámení si ověříš, co změna znamená pro psaní a úpravy textu.',
+    application: 'Pokud máš popsanou možnost k dispozici, vyzkoušej ji při úpravě krátkého textu a porovnej výsledek s původním zněním.',
+  },
+  {
+    match: /\b(?:build(?:ing)? (?:an? )?apps?|develop(?:ing)? (?:an? )?apps?|app (?:builder|building|development)|code generation)\b/iu,
+    importance: 'V oznámení si ověříš, který krok tvorby aplikace můžeš zkusit jinak.',
+    application: 'Najdi v originálu změnu, kterou můžeš využít při tvorbě aplikace, a vyzkoušej ji na malém testovacím projektu.',
+  },
+  {
+    match: /\b(?:automati[oz](?:e|ed|ing|ation)|workflows?|scheduled tasks?)\b/iu,
+    importance: 'V oznámení si ověříš, jestli změna pomůže s některým z tvých opakovaných úkolů.',
+    application: 'Vyber jeden ruční krok, kterého se změna podle zdroje týká. Vyzkoušej ho na vzorových datech a zkontroluj výsledek před zapojením do automatizace.',
+  },
 ];
+
+const releaseCopy = {
+  importance: 'V poznámkách k vydání si ověříš, které změny se týkají tvého způsobu práce.',
+  application: 'Vyber v poznámkách jednu změnu, která se hodí pro tvůj projekt, a vyzkoušej ji na jeho testovací kopii.',
+};
+
+const announcementCopy = {
+  importance: 'V oficiálním zdroji si ověříš, co se mění a koho se to týká.',
+  application: 'Najdi ve zdroji jednu změnu, kterou máš k dispozici, a vyzkoušej ji na zkušebním zadání.',
+};
 
 function usefulTopic(candidate) {
   const { title, description, sourceId, kind } = candidate;
@@ -80,21 +114,21 @@ async function releaseCandidates(source, fetcher, now) {
 
 function itemFor(group, config, now) {
   const primary = group.candidates[0];
-  const relevantWork = workTopics.find(([topic]) => topic.test(primary.title) || topic.test(primary.description));
-  const headlineWork = Boolean(relevantWork && relevantWork[0].test(primary.title));
+  const relevantWork = workTopics.find(({ match }) => match.test(primary.title) || match.test(primary.description));
+  const headlineWork = Boolean(relevantWork?.match.test(primary.title));
   const source = config.get(primary.sourceId);
   const status = primary.version ? 'released' : 'unknown';
   const trust = group.sources.some(link => link.official) ? 86 : 55;
   const everydayValue = relevantWork ? (headlineWork ? 93 : 80) : primary.kind === 'video' ? 45 : 59;
   const dimensions = { practical: everydayValue, innovation: relevantWork ? 68 : 52, time: relevantWork ? 72 : 40, work: everydayValue, freshness: 100 };
-  const [topic, importance] = relevantWork ?? [];
+  const { importance, application } = relevantWork ?? (primary.version ? releaseCopy : announcementCopy);
   const textSource = headlineWork ? 'titulek' : 'popis';
   const toolLabel = source.toolLabel || (/\bcodex\b/iu.test(primary.title) ? 'Codex' : /\bclaude code\b/iu.test(primary.title) ? 'Claude Code' : null);
   return withFreshness({
     id: group.id, title: primary.title, publishedAt: primary.publishedAt,
-    summary: null, detail: null, novelty: null, importance: importance ?? null, application: null,
+    summary: null, detail: null, novelty: null, importance, application,
     origin: 'official', sourceType: 'official', status, trust, dimensions, kind: primary.kind,
-    scoreReason: topic ? `Hodnocení zohledňuje téma pro práci. Opírá se o ${textSource} zdroje.` : 'Hodnocení vychází z tématu a stáří zdroje.',
+    scoreReason: relevantWork ? `Hodnocení zohledňuje téma pro práci. Opírá se o ${textSource} zdroje.` : 'Hodnocení vychází z tématu a stáří zdroje.',
     verification: 'Oficiální zdroj vydavatele',
     eventDate: null, pricing: null, availability: null, region: null, tariff: null,
     categories: [source.platform === 'claude' ? 'Claude a Anthropic' : 'ChatGPT a OpenAI'],

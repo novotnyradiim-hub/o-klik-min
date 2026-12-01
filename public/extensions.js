@@ -7,6 +7,7 @@ export const extensions = [
     type: 'Aplikace',
     title: 'SharePoint a pracovní OneDrive',
     description: 'Najdi podklady k zakázce nebo zápis z porady ve firemním SharePointu a nech si k odpovědi připojit odkazy na dokumenty.',
+    example: 'Najdi poslední zápis z porady k zakázce Nová hala. Vypiš otevřené úkoly, odpovědné osoby a připoj odkaz na zápis.',
     where: 'Pluginy nebo Aplikace → SharePoint',
     permissions: 'Aplikace pracuje s obsahem dostupným připojenému pracovnímu účtu Microsoft. Připojení a jednotlivé akce může omezit správce nebo zásady Microsoft Entra.',
     steps: [
@@ -22,6 +23,7 @@ export const extensions = [
     type: 'Aplikace',
     title: 'Google Drive v ChatGPT',
     description: 'Vytáhni úkoly z posledního zápisu v Google Docs nebo si nech porovnat dva přístupné soubory v Disku.',
+    example: 'Ze zápisu „Pondělní porada“ vypiš úkoly a termíny. U každého úkolu přidej odkaz na původní dokument.',
     where: 'Nastavení → Pluginy → Google Drive',
     permissions: 'Rozhodují oprávnění připojeného účtu a nastavení obou organizací. Úprava nebo sdílení souborů vyžadují dodatečná oprávnění.',
     steps: [
@@ -37,6 +39,7 @@ export const extensions = [
     type: 'Skills',
     title: 'Opakovatelný postup jako Skill',
     description: 'Ulož pravidla pro zápis z porady nebo kontrolu technického listu. ChatGPT je může znovu použít u stejného typu úkolu.',
+    example: 'Vytvoř Skill, který z poznámek z porady vždy připraví zápis se stejnými částmi: rozhodnutí, úkoly, termíny a otevřené otázky.',
     where: 'Pluginy → Skills → Add',
     permissions: 'Dostupnost závisí na nastavení způsobilého účtu Business, Enterprise, Healthcare nebo Edu. Před sdílením zkontroluj obsažené pokyny, příklady a případné skripty.',
     steps: [
@@ -52,6 +55,7 @@ export const extensions = [
     type: 'Pluginy',
     title: 'Pluginy z katalogu ChatGPT',
     description: 'Najdi hotový pracovní postup. Plugin může spojovat opakovatelný návod se službou, ze které získává podklady.',
+    example: 'Vyhledej plugin pro práci s dokumenty a zkontroluj, zda obsahuje postup, který vytáhne z delšího PDF úkoly a termíny.',
     where: 'Postranní nabídka → Pluginy',
     permissions: 'Dostupnost závisí na účtu, rozhraní a pravidlech workspace. Přístup k externí službě potvrdíš při připojení příslušné aplikace.',
     steps: [
@@ -67,6 +71,7 @@ export const extensions = [
     type: 'MCP',
     title: 'Vlastní aplikace přes MCP',
     description: 'Připoj schválenou interní službu, třeba vyhledávání ve firemním katalogu, když vhodná aplikace v katalogu chybí.',
+    example: 'Po připojení schváleného katalogu se zeptej na rozměry konkrétního výrobku a nech ChatGPT připojit odkaz na technický list.',
     where: 'Pluginy v ChatGPT na webu',
     permissions: 'Vlastní MCP je určené pro podporované pracovní tarify. U Business připojení vytváří a publikuje správce nebo vlastník. U Enterprise a Edu může testování povolit dalším lidem.',
     steps: [
@@ -82,6 +87,7 @@ export const extensions = [
     type: 'Pluginy',
     title: 'Pluginy z katalogu Claude',
     description: 'Přidej sadu pracovních pokynů a nástrojů pro konkrétní úkol. Claude z ní nabídne příslušné Skills a příkazy.',
+    example: 'Vyber plugin pro rešerši a spusť jeho postup na veřejných podkladech. Nech Claude připravit přehled se zdroji.',
     where: 'Postranní nabídka → Plugins nebo Customize',
     permissions: 'Instalace pluginů je podle dokumentace dostupná v placených tarifech. Přístup ke službám schvaluješ při připojení konektoru. Firemní pravidla určuje správce.',
     steps: [
@@ -97,6 +103,7 @@ export const extensions = [
     type: 'Skills',
     title: 'Skills pro vlastní šablony',
     description: 'Nauč Claude zapisovat zjištěné závady, vytvářet kontrolní seznamy nebo chystat prezentace podle opakovaného postupu.',
+    example: 'Připrav Skill, který z poznámek z kontroly stavby vyplní kontrolní seznam s místem závady, popisem a termínem opravy.',
     where: 'Plugins → Skills nebo Customize → Skills',
     permissions: 'Přístup závisí na nastavení spouštění kódu a pravidlech organizace. Používej soubory, jejichž pokyny a případné skripty znáš.',
     steps: [
@@ -112,6 +119,7 @@ export const extensions = [
     type: 'Konektor',
     title: 'Google Drive v Claude',
     description: 'Vyhledej podklady v pracovním Disku a připrav shrnutí se zdroji přímo v Claude.',
+    example: 'Vyhledej v Disku poslední dvě verze stejné nabídky. Vypiš rozdíly v rozsahu práce a připoj odkazy na obě verze.',
     where: 'Plugins → Konektory nebo Customize → Connectors',
     permissions: 'Použij účet Google s přístupem k požadovaným dokumentům. Rozsah akcí závisí na schválených oprávněních konektoru a nastavení týmu.',
     steps: [
@@ -127,6 +135,7 @@ export const extensions = [
     type: 'Konektor',
     title: 'Interaktivní konektory v Claude',
     description: 'Podporovaná služba se může otevřít vedle konverzace. Výsledek pak prověříš přímo v jejím rozhraní.',
+    example: 'Požádej Claude, aby přes podporovaný konektor zobrazil otevřené úkoly k projektu. V panelu zkontroluj termíny a odpovědné osoby.',
     where: 'Plugins → Konektory a následně konverzace v Claude',
     permissions: 'Přístup se řídí pravidly služby a týmu. Postranní panel a zobrazení na celou plochu se postupně zpřístupňují ve webové a počítačové aplikaci.',
     steps: [
@@ -142,6 +151,7 @@ export const extensions = [
     type: 'MCP',
     title: 'Vlastní vzdálený MCP konektor',
     description: 'Připoj schválený firemní nástroj, který má vlastní vzdálený MCP server. Claude pak může používat jeho povolené funkce.',
+    example: 'Připoj schválenou znalostní bázi týmu a požádej Claude, aby dohledal aktuální postup reklamace a připojil odkaz na příslušný dokument.',
     where: 'Plugins → Konektory nebo Customize → Connectors',
     permissions: 'Přístup obvykle schvaluješ přihlášením přes OAuth. Ve firemním účtu vlastní konektor spravuje oprávněná role. Claude se připojuje ze své cloudové infrastruktury.',
     steps: [

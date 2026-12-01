@@ -1,6 +1,13 @@
 const turn = Math.PI * 2;
+const radians = Math.PI / 180;
 const latitude = 18 * Math.PI / 180;
 const tilt = -12 * Math.PI / 180;
+const latitudeCos = Math.cos(latitude);
+const latitudeSin = Math.sin(latitude);
+const tiltCos = Math.cos(tilt);
+const tiltSin = Math.sin(tilt);
+const globeRadius = 0.398;
+const globeCenterY = 0.48;
 
 export const initialLongitude = 16;
 
@@ -10,6 +17,28 @@ const bell = (value) => Math.exp(-value * value);
 function smooth(from, to, value) {
   const amount = limit((value - from) / (to - from));
   return amount * amount * (3 - 2 * amount);
+}
+
+export function projectCzechia(longitude = initialLongitude) {
+  const markerLatitude = 49.8 * radians;
+  const relativeLongitude = (15.5 - longitude) * radians;
+  const localX = Math.cos(markerLatitude) * Math.sin(relativeLongitude);
+  const geoY = Math.sin(markerLatitude);
+  const geoZ = Math.cos(markerLatitude) * Math.cos(relativeLongitude);
+  const localY = geoY * latitudeCos - geoZ * latitudeSin;
+  const depth = geoY * latitudeSin + geoZ * latitudeCos;
+
+  return {
+    x: .5 + globeRadius * (localX * tiltCos - localY * tiltSin),
+    y: globeCenterY - globeRadius * (localX * tiltSin + localY * tiltCos),
+    opacity: smooth(.12, .32, depth),
+  };
+}
+
+function mapValue(map, channel, upper, upperNext, lower, lowerNext, horizontal, vertical) {
+  const top = map[upper + channel] + (map[upperNext + channel] - map[upper + channel]) * horizontal;
+  const bottom = map[lower + channel] + (map[lowerNext + channel] - map[lower + channel]) * horizontal;
+  return (top + (bottom - top) * vertical) / 255;
 }
 
 function orbitalDust(x, y, cosine, sine, tiltScale, radius, count, phase) {
@@ -28,16 +57,15 @@ export function createGlobe(size, map, mapWidth, mapHeight) {
   const pixels = new Uint8ClampedArray(size * size * 4);
   const lighting = new Uint8ClampedArray(pixels.length);
   const sphere = new Int32Array(size * size);
-  const mapRow = new Int32Array(size * size);
+  const upperRow = new Int32Array(size * size);
+  const lowerRow = new Int32Array(size * size);
+  const rowFraction = new Float32Array(size * size);
   const mapColumn = new Float32Array(size * size);
   const landLight = new Uint8Array(size * size);
   const coastLight = new Uint8Array(size * size);
-  const radius = size * 0.398;
-  const centerY = size * 0.48;
-  const tiltCos = Math.cos(tilt);
-  const tiltSin = Math.sin(tilt);
-  const latitudeCos = Math.cos(latitude);
-  const latitudeSin = Math.sin(latitude);
+  const radius = size * globeRadius;
+  const centerY = size * globeCenterY;
+  const mapStride = mapWidth * 4;
   const orbitCos = Math.cos(0.29);
   const orbitSin = Math.sin(0.29);
   const secondCos = Math.cos(-0.49);
@@ -76,8 +104,12 @@ export function createGlobe(size, map, mapWidth, mapHeight) {
       const geoZ = z * latitudeCos - localY * latitudeSin;
       const longitude = Math.atan2(localX, geoZ) / turn + 0.5;
       const north = Math.asin(Math.max(-1, Math.min(1, geoY)));
-      mapColumn[visiblePixels] = longitude * mapWidth;
-      mapRow[visiblePixels] = Math.min(mapHeight - 1, Math.floor((0.5 - north / Math.PI) * mapHeight)) * mapWidth;
+      const vertical = Math.max(0, Math.min(mapHeight - 1, (0.5 - north / Math.PI) * mapHeight - 0.5));
+      const upper = Math.floor(vertical);
+      mapColumn[visiblePixels] = longitude * mapWidth - 0.5;
+      upperRow[visiblePixels] = upper * mapStride;
+      lowerRow[visiblePixels] = Math.min(upper + 1, mapHeight - 1) * mapStride;
+      rowFraction[visiblePixels] = vertical - upper;
       sphere[visiblePixels] = index;
 
       const edge = bell((distance - 0.992) / 0.013) * (0.29 + 0.71 * arcLight);
@@ -93,7 +125,7 @@ export function createGlobe(size, map, mapWidth, mapHeight) {
       lighting[index + 2] = 26 + purpleKey * 110 + warmKey * 14 + sheen * 66 + silver * 79 + warmSheen * 9 + edge * (63 + polar * 174) + grain * 4;
       pixels[index + 3] = Math.max(254 * (1 - smooth(.995, 1.004, distance)), 245 * atmosphere);
       landLight[visiblePixels] = 105 + z * 104 + purpleKey * 45;
-      coastLight[visiblePixels] = 70 + z * 105 + edge * 35;
+      coastLight[visiblePixels] = 62 + z * 104 + edge * 25;
       visiblePixels++;
     }
   }
@@ -103,22 +135,26 @@ export function createGlobe(size, map, mapWidth, mapHeight) {
     const shift = (((longitude % 360) + 360) % 360) / 360 * mapWidth;
     for (let point = 0; point < visiblePixels; point++) {
       const index = sphere[point];
-      const coordinate = mapColumn[point] + shift;
+      let coordinate = mapColumn[point] + shift;
+      if (coordinate < 0) coordinate += mapWidth;
+      else if (coordinate >= mapWidth) coordinate -= mapWidth;
       const start = Math.floor(coordinate);
-      const fraction = coordinate - start;
-      const row = mapRow[point];
-      const firstSample = (row + start % mapWidth) * 4;
-      const nextSample = (row + (start + 1) % mapWidth) * 4;
-      const land = (map[firstSample] + (map[nextSample] - map[firstSample]) * fraction) / 255;
-      const shore = (map[firstSample + 1] + (map[nextSample + 1] - map[firstSample + 1]) * fraction) / 255;
-      const detail = map[firstSample + 2] / 255;
+      const horizontal = coordinate - start;
+      const vertical = rowFraction[point];
+      const first = start * 4;
+      const next = start === mapWidth - 1 ? 0 : first + 4;
+      const upper = upperRow[point];
+      const lower = lowerRow[point];
+      const land = mapValue(map, 0, upper + first, upper + next, lower + first, lower + next, horizontal, vertical);
+      const shore = mapValue(map, 1, upper + first, upper + next, lower + first, lower + next, horizontal, vertical);
+      const detail = mapValue(map, 2, upper + first, upper + next, lower + first, lower + next, horizontal, vertical);
       const landColor = land * landLight[point] / 255;
       const shoreColor = shore * coastLight[point] / 255;
       const glow = landColor * detail;
       const amber = Math.max(0, lighting[index] - lighting[index + 2]) * .60 * shore;
-      destination[index] = lighting[index] + 45 * landColor + 25 * glow + 112 * shoreColor + amber;
-      destination[index + 1] = lighting[index + 1] + 32 * landColor + 30 * glow + 103 * shoreColor + amber * .38;
-      destination[index + 2] = lighting[index + 2] + 83 * landColor + 38 * glow + 144 * shoreColor;
+      destination[index] = lighting[index] + 45 * landColor + 25 * glow + 70 * shoreColor + amber;
+      destination[index + 1] = lighting[index + 1] + 32 * landColor + 30 * glow + 64 * shoreColor + amber * .38;
+      destination[index + 2] = lighting[index + 2] + 83 * landColor + 38 * glow + 96 * shoreColor;
     }
     return destination;
   };

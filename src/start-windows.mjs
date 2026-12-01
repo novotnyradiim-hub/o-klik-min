@@ -1,8 +1,10 @@
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 
-const port = Number(process.env.PORT ?? 8787);
+const configuredPort = Number(process.env.PORT ?? 8787);
+const ports = process.env.PORT === undefined ? [configuredPort, 8790] : [configuredPort];
 
 async function appIsReady(url) {
   try {
@@ -27,20 +29,25 @@ function showApp(url) {
   browser.unref();
 }
 
-async function start() {
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    console.error('Port musí být celé číslo od 1 do 65535. Zkontrolujte hodnotu PORT v .env.local.');
-    return 1;
-  }
-  const url = `http://127.0.0.1:${port}`;
+function portInUse(port) {
+  return new Promise((resolve, reject) => {
+    const probe = createServer();
+    probe.once('error', (error) => {
+      if (error.code === 'EADDRINUSE') resolve(true);
+      else reject(error);
+    });
+    probe.listen(port, '127.0.0.1', () => probe.close((error) => {
+      if (error) reject(error);
+      else resolve(false);
+    }));
+  });
+}
 
-  if (await appIsReady(url)) {
-    showApp(url);
-    return 0;
-  }
-
+async function startServer(port, url) {
   console.log('Spouštím O klik míň. Toto okno nechte při používání otevřené.');
-  const server = spawn(process.execPath, ['src/local.mjs'], { stdio: 'inherit' });
+  const server = spawn(process.execPath, ['src/local.mjs'], {
+    stdio: 'inherit', env: { ...process.env, PORT: String(port) },
+  });
   let spawnFailed = false;
   const finished = new Promise(resolve => {
     server.once('exit', code => resolve(code ?? 1));
@@ -62,6 +69,24 @@ async function start() {
 
   console.error(`O klik míň na ${url} neodpověděl. Podrobnost o chybě může být výše v tomto okně.`);
   if (!spawnFailed && server.exitCode === null && server.signalCode === null) server.kill();
+  return 1;
+}
+
+async function start() {
+  if (!Number.isInteger(configuredPort) || configuredPort < 1 || configuredPort > 65535) {
+    console.error('Port musí být celé číslo od 1 do 65535. Zkontrolujte hodnotu PORT v .env.local.');
+    return 1;
+  }
+  for (const port of ports) {
+    const url = `http://127.0.0.1:${port}`;
+    if (await appIsReady(url)) {
+      showApp(url);
+      return 0;
+    }
+    if (!await portInUse(port)) return startServer(port, url);
+    console.log(`Místní port ${port} je obsazený.`);
+  }
+  console.error('Pro O klik míň nastavte volný port pomocí hodnoty PORT v .env.local.');
   return 1;
 }
 

@@ -124,6 +124,7 @@ export function storyUrl(url) {
 function mergeNews(archive, editorial, now) {
   const curated = new Map(editorial.articles.map(item => [storyUrl(item.sources[0].url), item]));
   const activeEditorial = new Map(editorial.articles.map(item => [item.id, item]));
+  const aliases = new Map();
   const items = [];
   for (const automatic of archive.items) {
     const reviewed = automatic.sources.map(source => curated.get(storyUrl(source.url))).find(Boolean);
@@ -138,9 +139,10 @@ function mergeNews(archive, editorial, now) {
       if (!sources.has(url)) sources.set(url, source);
     }
     activeEditorial.set(reviewed.id, { ...existing, sources: [...sources.values()] });
+    if (automatic.id !== reviewed.id) aliases.set(automatic.id, reviewed.id);
   }
   items.push(...activeEditorial.values());
-  return items.flatMap((item) => {
+  const published = items.flatMap((item) => {
     const { hidden, ...override } = editorial.overrides[item.id] ?? {};
     if (hidden) return [];
     const edited = { ...item, ...override };
@@ -149,6 +151,9 @@ function mergeNews(archive, editorial, now) {
     if (override.score != null) refreshed.score = override.score;
     return refreshed;
   }).sort(sorted);
+  const visible = new Set(published.map(item => item.id));
+  const articleAliases = Object.fromEntries([...aliases].filter(([oldId, id]) => !visible.has(oldId) && visible.has(id)));
+  return { items: published, articleAliases };
 }
 
 const sourceInfo = (archive) => {
@@ -166,13 +171,13 @@ const pragueDate = new Intl.DateTimeFormat('sv-SE', {
 
 export async function readPublicNews({ archiveFile = archivePath, editorialFile = editorialPath, now = new Date() } = {}) {
   const [archive, editorial] = await Promise.all([readArchive(archiveFile), readJson(editorialFile).then(checkEditorial)]);
-  const items = mergeNews(archive, editorial, now);
+  const { items, articleAliases } = mergeNews(archive, editorial, now);
   assert(items.length > 0, 'veřejný přehled je prázdný');
   const total = newsSources.length;
   const ok = sourceInfo(archive).filter(source => source.ok).length;
   const today = pragueDate.format(now);
   return {
-    items, updatedAt: archive.lastCheckedAt, lastPublishedAt: items[0].publishedAt,
+    items, articleAliases, updatedAt: archive.lastCheckedAt, lastPublishedAt: items[0].publishedAt,
     sourceHealth: { total, ok }, lastRunStatus: archive.lastCheckedAt && (ok === total ? 'ok' : 'partial'),
     dailyCount: items.filter(item => (item.publishedAt.includes('T') ? pragueDate.format(new Date(item.publishedAt)) : item.publishedAt) === today).length,
     editorReady: false, mode: 'pages', scheduleEnabled: true,

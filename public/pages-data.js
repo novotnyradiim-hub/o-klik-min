@@ -5,6 +5,8 @@ const urls = {
   digest: new URL('./data/digest.json', import.meta.url),
   tips: new URL('./data/tips.json', import.meta.url),
   sources: new URL('./data/sources.json', import.meta.url),
+  'github-trends': new URL('./data/github-trends.json', import.meta.url),
+  'video-guides': new URL('./data/video-guides.json', import.meta.url),
 };
 
 function readData(name) {
@@ -24,9 +26,10 @@ export async function pagesApi(path, { method = 'GET' } = {}) {
   if (method === 'GET') {
     if (Object.hasOwn(urls, route)) return readData(route);
     if (route.startsWith('articles/')) {
-      const { items } = await readData('digest');
+      const { items, articleAliases } = await readData('digest');
       const id = decodeURIComponent(route.slice('articles/'.length));
-      const item = items.find((article) => article.id === id);
+      const canonical = articleAliases && Object.hasOwn(articleAliases, id) ? articleAliases[id] : id;
+      const item = items.find((article) => article.id === canonical);
       if (item) return { item };
       throw Object.assign(new Error('Novinka už v archivu není.'), { status: 404 });
     }

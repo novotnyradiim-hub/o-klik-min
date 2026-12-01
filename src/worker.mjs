@@ -116,11 +116,12 @@ async function digest(db, env, now) {
   const active = sources.filter(source => source.enabled);
   const live = items.filter(item => item.origin === 'live');
   const dailyCount = live.filter(item => Date.parse(item.publishedAt) >= now - day && Date.parse(item.publishedAt) <= now).length;
+  const latest = items.reduce((current, item) => !current || Date.parse(item.publishedAt) > Date.parse(current.publishedAt) ? item : current, null);
   const scheduleEnabled = isScheduleEnabled(env);
   const updatedAt = state.collected_at ? new Date(state.collected_at).toISOString() : null;
   const running = state.lease_until > now;
   return {
-    items, updatedAt, dailyCount, scheduleEnabled,
+    items, updatedAt, lastPublishedAt: latest?.publishedAt ?? null, dailyCount, scheduleEnabled,
     editorReady: periodEditorReady(env),
     nextRefreshAt: scheduleEnabled ? nextRefresh(now, Boolean(state.queued_at)) : null,
     lastRunStatus: running ? 'running' : state.queued_at ? 'queued' : state.last_status === 'running' ? 'error' : state.last_status,

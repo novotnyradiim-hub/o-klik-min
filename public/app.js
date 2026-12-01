@@ -1,6 +1,6 @@
 import { prompts, workTips } from './content.js';
 import { createProduct } from './product.js';
-import { createMagazine, newsPeriods } from './magazine.js';
+import { articlePlatforms, createMagazine, firstSentence, newsPeriods } from './magazine.js';
 import { pagesApi } from './pages-data.js';
 
 const glyphs = {
@@ -30,8 +30,8 @@ const defaultWeights = { practical: 30, innovation: 25, time: 20, work: 15, fres
 const sorts = { score: 'Skóre přínosu', newest: 'Nejnovější', innovation: 'WOW efekt', practical: 'Praktická využitelnost', time: 'Potenciální úspora času' };
 const statuses = { released: 'Vydáno', rolling_out: 'Postupné zavádění', announced: 'Oznámeno', experimental: 'Experiment', rumor: 'Neověřený únik', leak: 'Neověřený únik', speculation: 'Spekulace', unknown: 'Stav se ověřuje' };
 const kinds = { news: 'Novinka', video: 'Video', tool: 'Nástroj', feature: 'Funkce' };
-const nav = [['prehled', 'Novinky'], ['tipy', 'Tipy a triky'], ['rozsireni', 'Rozšíření']];
-const mainViews = { prehled: 'news', tipy: 'tips', rozsireni: 'extensions', novinka: 'article' };
+const nav = [['prehled', 'Novinky'], ['tipy', 'Tipy a triky'], ['rozsireni', 'Rozšíření'], ['github', 'GitHub'], ['videa', 'Video návody']];
+const mainViews = { home: 'home', prehled: 'news', tipy: 'tips', rozsireni: 'extensions', github: 'github', videa: 'videos', novinka: 'article' };
 const magazinePlatforms = ['all', 'chatgpt', 'claude'];
 const publicPages = document.querySelector('meta[name="public-pages"]') !== null;
 const workProfiles = {
@@ -67,11 +67,13 @@ function save(key, value) {
 
 const state = {
   publicPages,
-  digest: null, community: { votes: {}, weekly: [] }, error: '', loading: true, refreshing: false, route: 'prehled', routeId: '',
+  digest: null, community: { votes: {}, weekly: [] }, error: '', loading: true, refreshing: false, route: 'home', routeId: '',
   search: '', category: '', kind: '', sort: fromStorage('sort', 'score'), promptSearch: '', promptCategory: '', workCategory: '',
   magazinePlatform: fromStorage('magazine-platform', 'all'), magazineNewsPlatform: fromStorage('magazine-news-platform', fromStorage('magazine-platform', 'all')),
   magazineSort: fromStorage('magazine-sort', publicPages ? 'newest' : 'score') === 'newest' ? 'newest' : 'score', magazinePeriod: 'all', magazineLimit: 12,
   tips: null, tipsLoading: false, tipsError: false, tipsOther: fromStorage('tips-other', false) === true,
+  githubTrends: null, githubTrendsLoading: false, githubTrendsError: false,
+  videoGuides: null, videosLoading: false, videosError: false, videosSort: 'newest',
   articleReturn: null, theme: fromStorage('theme', 'dark'), weights: { ...defaultWeights, ...fromStorage('weights', {}) }, followed: list(fromStorage('followed', [])),
   workProfile: fromStorage('workProfile', ''),
   saved: new Set(list(fromStorage('saved', []))), read: new Set(list(fromStorage('read', []))), promptSaved: new Set(list(fromStorage('prompt-saved', []))),
@@ -124,11 +126,10 @@ function go(route, id = '') {
 
 function routeChanged(focus = true) {
   if (location.hash === '#obsah') { main.focus(); return; }
-  if (location.hash === '#novinky-vydani' && state.route === 'prehled' && main.querySelector('#novinky-heading')) { jumpToNews(); return; }
-  const [route, encoded] = location.hash.slice(1).split('/');
+  const [route, encoded] = (location.hash === '#novinky-vydani' ? '#prehled' : location.hash).slice(1).split('/');
   const previous = state.route;
   const previousId = state.routeId;
-  state.route = Object.hasOwn(pages, route) || Object.hasOwn(product.pages, route) ? route : 'prehled';
+  state.route = Object.hasOwn(pages, route) || Object.hasOwn(product.pages, route) ? route : 'home';
   try { state.routeId = decodeURIComponent(encoded || ''); } catch { state.routeId = ''; }
   const changed = state.route !== previous || previousId !== state.routeId;
   if (changed && state.route === 'novinka' && state.routeId && previous !== 'novinka') {
@@ -139,23 +140,26 @@ function routeChanged(focus = true) {
   if (changed && modal.open) modal.close();
   render();
   if (changed) window.scrollTo({ top: returning ? back.scroll : 0, behavior: 'instant' });
-  if (location.hash === '#novinky-vydani') jumpToNews();
-  else if (focus) {
+  if (focus) {
     const restoredLink = returning && [...main.querySelectorAll('a[href]')].find((item) => item.hash === storyLink({ id: previousId }));
     (restoredLink || main).focus({ preventScroll: true });
   }
   if (state.route === 'novinka' && state.routeId) void loadArticle(state.routeId);
   if (state.route === 'zdroje' && !state.sources) void loadSources();
   if (state.route === 'tipy' && (changed || !state.tips)) void loadTips();
+  if (state.route === 'github' && !state.routeId && !state.githubTrends) void loadGitHubTrends();
+  if (state.route === 'videa' && !state.videoGuides) void loadVideos();
   product.route();
 }
 
 function renderShell() {
   const activeSection = ['prehled', 'novinka', 'novinky', 'obdobi', 'pet-minut'].includes(state.route) ? 'prehled'
     : ['tipy', 'prompty', 'prace'].includes(state.route) ? 'tipy'
-    : ['rozsireni', 'radar'].includes(state.route) ? 'rozsireni' : '';
+    : ['rozsireni', 'radar'].includes(state.route) ? 'rozsireni'
+    : ['github', 'videa'].includes(state.route) ? state.route : '';
+  document.body.dataset.page = state.route;
   if (!toolbar.firstElementChild) {
-    toolbar.innerHTML = `<div class="brand-header-inner"><a class="brand-wordmark" href="#prehled" aria-label="O klik míň, novinky"><img class="brand-mark" src="./icon.svg" width="32" height="32" alt=""><span>O klik míň</span></a>
+    toolbar.innerHTML = `<div class="brand-header-inner" id="home"><a class="brand-wordmark" href="#home" aria-label="O klik míň, úvod"><img class="brand-mark" src="./icon.svg" width="32" height="32" alt=""><span>O klik míň</span></a>
       <nav class="brand-nav" aria-label="Hlavní navigace">${nav.map(([key, label]) => `<a href="#${key}">${label}</a>`).join('')}</nav></div>`;
   }
   toolbar.querySelectorAll('.brand-nav a').forEach((link) => {
@@ -163,13 +167,7 @@ function renderShell() {
     else link.removeAttribute('aria-current');
   });
   const themeLabel = { auto: 'Podle systému', light: 'Světlý režim', dark: 'Tmavý režim' }[state.theme];
-  footer.innerHTML = `<div class="brand-footer-inner"><a class="brand-footer-name" href="#prehled">O klik míň</a><nav aria-label="Další možnosti"><a href="#novinky">Archiv</a><a href="#ulozene">Oblíbené</a><a href="#zdroje">Zdroje</a>${publicPages ? '' : '<a href="#sprava">Správa zdrojů</a>'}<button class="text-button" type="button" data-action="preferences">Nastavení</button><button class="text-button" type="button" data-action="theme" title="${themeLabel}" aria-label="Změnit vzhled. ${themeLabel}">Vzhled</button></nav></div>`;
-}
-
-function jumpToNews() {
-  const heading = document.querySelector('#novinky-heading');
-  document.querySelector('#novinky-vydani')?.scrollIntoView({ block: 'start' });
-  heading?.focus({ preventScroll: true });
+  footer.innerHTML = `<div class="brand-footer-inner"><a class="brand-footer-name" href="#home">O klik míň</a><nav aria-label="Další možnosti"><a href="#novinky">Archiv</a><a href="#ulozene">Oblíbené</a><a href="#zdroje">Zdroje</a>${publicPages ? '' : '<a href="#sprava">Správa zdrojů</a>'}<button class="text-button" type="button" data-action="preferences">Nastavení</button><button class="text-button" type="button" data-action="theme" title="${themeLabel}" aria-label="Změnit vzhled. ${themeLabel}">Vzhled</button></nav></div>`;
 }
 
 function revealActive(container, active) {
@@ -181,7 +179,11 @@ function revealActive(container, active) {
 }
 
 const modern = () => list(state.digest?.items);
-const lookup = (id) => state.cachedArticles.get(id) || modern().find((item) => item.id === id);
+const lookup = (id) => {
+  const aliases = state.digest?.articleAliases;
+  const canonical = aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
+  return state.cachedArticles.get(id) || modern().find((item) => item.id === canonical);
+};
 const hasCustomWeights = () => Object.keys(dimensions).some((key) => Number(state.weights[key]) !== defaultWeights[key]);
 
 function maximumScore(item) {
@@ -230,7 +232,7 @@ function cardHeading(title, caption = '', href = '', hrefLabel = 'Zobrazit vše'
 }
 
 function titleBlock(kicker, title, description = '', action = '') {
-  return `<div class="page-heading"><div><div class="eyebrow">${escape(kicker)}</div><h1>${escape(title)}</h1>${description ? `<p>${escape(description)}</p>` : ''}</div>${action}</div>`;
+  return `<div class="page-heading"><div>${kicker ? `<div class="eyebrow">${escape(kicker)}</div>` : ''}<h1>${escape(title)}</h1>${description ? `<p>${escape(description)}</p>` : ''}</div>${action}</div>`;
 }
 
 function empty(title, detail, action = '', glyph = 'news') {
@@ -306,33 +308,34 @@ function article() {
     return `${back}${loading ? skeleton() : `<div class="panel">${empty('Novinku se nepodařilo načíst', 'Zkontrolujte odkaz nebo ji vyhledejte v archivu.', '<a class="text-link" href="#novinky">Otevřít archiv</a>')}</div>`}`;
   }
   const image = safeUrl(typeof item.image === 'string' ? item.image : item.image?.url);
-  const sources = list(item.sources).filter((source) => safeUrl(source.url));
+  const sources = list(item.sources).filter((source) => safeUrl(source.url))
+    .sort((first, second) => Number(Boolean(second.official)) - Number(Boolean(first.official)));
   const docs = safeUrl(item.feature?.docUrl || item.feature?.documentationUrl || item.feature?.officialUrl);
   const votes = magazine.votesFor(item.id);
   const scoreCopy = hasStoryScore(item) ? item.scoreReason || 'Hodnocení zohledňuje praktickou hodnotu, inovativnost, úsporu času, přínos pro práci a aktuálnost.' : '';
-  const processing = item.origin === 'editorial' ? 'Redakční zpracování' : publicPages
-    ? item.sourceType === 'community' ? 'Komunitní tip' : 'Převzato z oficiálního zdroje'
-    : 'Automatické redakční zpracování';
+  const sourceType = item.sourceType === 'community' ? 'Komunitní tip'
+    : item.sourceType === 'official' || sources.some((source) => source.official) ? 'Oficiální oznámení' : 'Komunitní zdroj';
+  const changeCopy = (item.summary || item.novelty || item.detail || item.importance || '').trim();
+  const change = firstSentence(changeCopy);
   const details = [
     ['Publikováno', date(item.publishedAt)], ['Datum události', isDate(item.eventDate) && date(item.eventDate) !== date(item.publishedAt) ? date(item.eventDate) : ''],
     ['Stav', statuses[item.status] || 'Stav se ověřuje'], ['Dostupnost v ČR a EU', item.availability || 'Neověřeno'], ['Cena nebo tarif', item.feature?.tariff || item.pricing || 'Neověřeno'],
     ['Důvěryhodnost', typeof item.trust === 'number' ? `${item.trust} / 100` : item.trust || 'Neověřeno'], ['Míra ověření', item.verification || 'Neověřeno'],
-    ['Zpracování', processing],
   ];
   const sections = [
-    ['Co se změnilo', item.novelty || item.detail || (publicPages ? '' : item.summary)],
-    ['K čemu se to hodí', item.importance || item.application],
-    ['Jak to vyzkoušet', item.feature?.howTo || item.application || (publicPages ? '' : 'Konkrétní postup zatím není popsaný. Ověřte ho u původního zdroje.')],
-  ].filter(([, copy]) => typeof copy === 'string' && copy.trim());
-  const extra = item.detail && !sections.some(([, copy]) => copy === item.detail) && item.detail !== item.summary ? item.detail : '';
-  const additionalUse = item.feature?.howTo && item.application && !sections.some(([, copy]) => copy === item.application) ? item.application : '';
+    ['K čemu se to hodí', item.importance],
+    ['Příklad z praxe', item.application || item.feature?.howTo],
+    ['Jak to vyzkoušet', item.application && item.feature?.howTo !== item.application ? item.feature?.howTo : ''],
+  ].filter(([, copy]) => typeof copy === 'string' && copy.trim() && copy !== changeCopy);
+  const extra = [...new Set([changeCopy.slice(change.length).trim(), item.novelty, item.detail])]
+    .filter((copy) => copy && copy !== changeCopy && !sections.some(([, shown]) => shown === copy));
   return `<article class="mag-detail">${back}
-    <header class="mag-detail-head"><div class="mag-card-meta">${magazine.storyLabels(item)}<time datetime="${escape(item.publishedAt)}">${escape(date(item.publishedAt))}</time><span class="mag-card-status">${escape(statuses[item.status] || 'Stav se ověřuje')}</span></div><h1>${escape(item.title)}</h1>${item.summary ? `<p>${escape(item.summary)}</p>` : ''}</header>
+    <header class="mag-detail-head"><div class="mag-card-meta">${magazine.storyLabels(item)}<time datetime="${escape(item.publishedAt)}">${escape(date(item.publishedAt))}</time><span class="mag-card-status">${sourceType}</span></div><h1>${escape(item.title)}</h1>${change ? `<p>${escape(change)}</p>` : ''}</header>
     <div class="mag-detail-actions"><button class="button mag-secondary" type="button" data-action="vote" data-id="${escape(item.id)}" ${publicPages ? 'aria-describedby="local-vote-note"' : ''} aria-pressed="${state.voted.has(item.id)}">${icon('vote')} Užitečné ${publicPages ? '' : `<span class="small-count">${votes}</span>`}</button><button class="button mag-secondary" type="button" data-action="save" data-id="${escape(item.id)}" aria-pressed="${state.saved.has(item.id)}">${icon('bookmark')} ${state.saved.has(item.id) ? 'Uloženo' : 'Uložit'}</button><button class="button mag-secondary" type="button" data-action="share" data-id="${escape(item.id)}">${icon('share')} Sdílet</button>${publicPages ? '<span class="meta" id="local-vote-note">Hodnocení se ukládá v tomto prohlížeči.</span>' : ''}</div>
     ${image ? `<img class="article-image detail-image" src="${escape(image)}" alt="" referrerpolicy="no-referrer">` : ''}
     <div class="mag-detail-grid">
       <div class="mag-detail-content">${sections.map(([heading, copy]) => `<section class="mag-detail-section"><h2>${heading}</h2><p>${escape(copy)}</p></section>`).join('')}
-        ${extra || additionalUse ? `<details class="mag-steps"><summary>Další podrobnosti ${icon('down')}</summary>${extra ? `<p>${escape(extra)}</p>` : ''}${additionalUse ? `<p>${escape(additionalUse)}</p>` : ''}</details>` : ''}
+        ${extra.length ? `<details class="mag-steps"><summary>Další podrobnosti ${icon('down')}</summary>${extra.map((copy) => `<p>${escape(copy)}</p>`).join('')}</details>` : ''}
         ${sources.length || docs ? `<section class="mag-detail-section mag-detail-sources"><h2>Původní zdroje</h2><ul class="source-links">${sources.map((source) => `<li><a class="text-link mag-source-link" href="${escape(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${icon('link')} ${escape(source.name || new URL(source.url).hostname)}</a>${source.official ? '<span class="tag">Oficiální zdroj</span>' : ''}</li>`).join('')}${docs && !sources.some((source) => safeUrl(source.url) === docs) ? `<li><a class="text-link mag-source-link" href="${escape(docs)}" target="_blank" rel="noopener noreferrer">${icon('link')} Oficiální dokumentace</a></li>` : ''}</ul></section>` : ''}
       </div>
       <aside class="mag-detail-aside"><section class="mag-detail-section mag-detail-score">${magazine.scoreMarkup(item)}${scoreCopy ? `<p>${escape(scoreCopy)}</p>` : ''}${hasStoryScore(item) && hasCustomWeights() ? '<p class="meta">Skóre používá vaše nastavené váhy.</p>' : ''}${item.dimensions ? `<dl class="score-breakdown">${Object.entries(dimensions).map(([key, label]) => `<div><dt>${label}</dt><dd>${Number(item.dimensions[key]) || 0}</dd></div>`).join('')}</dl>` : ''}</section><section class="mag-detail-section"><h2>Fakta a ověření</h2><dl class="facts">${details.filter(([, value]) => value).map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><button class="text-button" type="button" data-action="read" data-id="${escape(item.id)}" aria-pressed="${state.read.has(item.id)}">${icon(state.read.has(item.id) ? 'check' : 'eye')} ${state.read.has(item.id) ? 'Přečteno' : 'Označit jako přečtené'}</button></section></aside>
@@ -368,7 +371,7 @@ function promptDetail(item) {
 function library() {
   const item = prompts.find((prompt) => prompt.id === state.routeId);
   if (item) return promptDetail(item);
-  return `${titleBlock('Praktické šablony', 'Knihovna promptů', 'Upravte proměnné a zkopírujte hotový prompt do svého AI nástroje.')}${filters('prompt-search', 'Hledat prompty', state.promptSearch, 'Hledat v promptech', [['prompt-category', 'Kategorie promptů', 'Všechny kategorie', labels(prompts), state.promptCategory]])}<div id="results">${promptResults()}</div>`;
+  return `${titleBlock('', 'Prompty', 'Uprav si proměnné a zkopíruj hotové zadání do svého AI nástroje.')}${magazine.tipNavigation()}${filters('prompt-search', 'Hledat prompty', state.promptSearch, 'Hledat v promptech', [['prompt-category', 'Kategorie promptů', 'Všechny kategorie', labels(prompts), state.promptCategory]])}<div id="results">${promptResults()}</div>`;
 }
 
 function workResults() {
@@ -379,7 +382,7 @@ function workResults() {
 function work() {
   const item = workTips.find((tip) => tip.id === state.routeId);
   if (item) return `<a class="text-link back-link" href="#prace">Všechny postupy</a>${titleBlock(item.category, item.title, item.description)}<div class="detail-columns"><section class="panel article-prose"><h2>Jak postupovat</h2><ol class="steps">${list(item.steps).map((step) => `<li>${escape(step)}</li>`).join('')}</ol>${item.promptId ? `<a class="text-link" href="#prompty/${part(item.promptId)}">Související prompt</a>` : ''}</section><aside class="panel prompt-examples"><h2>Konkrétní příklad</h2><div class="example">${escape(item.example)}</div>${item.check ? `<h3>Co zkontrolovat</h3><p>${escape(item.check)}</p>` : ''}</aside></div>`;
-  return `${titleBlock('Pracovní postupy', 'AI v práci', 'Konkrétní návody pro projekci, dokumentaci, obchod i běžnou kancelář.')}<div class="filters stand-alone"><label class="select-field"><span class="sr-only">Oblast práce</span><select id="work-category"><option value="">Všechny oblasti</option>${labels(workTips).map(([value]) => `<option ${state.workCategory === value ? 'selected' : ''}>${escape(value)}</option>`).join('')}</select>${icon('down')}</label></div><div id="results">${workResults()}</div>`;
+  return `${titleBlock('', 'Pracovní postupy', 'Návody krok za krokem pro projekci, dokumentaci, obchod i běžnou kancelář.')}${magazine.tipNavigation()}<div class="filters stand-alone"><label class="select-field"><span class="sr-only">Oblast práce</span><select id="work-category"><option value="">Všechny oblasti</option>${labels(workTips).map(([value]) => `<option ${state.workCategory === value ? 'selected' : ''}>${escape(value)}</option>`).join('')}</select>${icon('down')}</label></div><div id="results">${workResults()}</div>`;
 }
 
 function radar() {
@@ -444,21 +447,23 @@ function skeleton() {
   return '<div class="loading" aria-label="Načítám obsah" role="status"><div class="skeleton loading-title"></div><div class="skeleton loading-hero"></div><div class="skeleton loading-card"></div></div>';
 }
 
-const pages = { prehled: () => magazine.news(), tipy: () => magazine.tipsPage(), rozsireni: () => magazine.extensionsPage(),
+const pages = { home: () => magazine.home(), prehled: () => magazine.feed(),
+  tipy: () => state.routeId ? magazine.tipDetail(state.routeId) : magazine.tipsPage(),
+  rozsireni: () => state.routeId ? magazine.extensionDetail(state.routeId) : magazine.extensionsPage(),
+  github: () => state.routeId ? magazine.githubDetail(state.routeId) : magazine.githubPage(),
+  videa: () => magazine.videoPage(),
   novinky: archive, novinka: article, prompty: library, prace: work, radar, ulozene: savedPage, 'pet-minut': compact, zdroje: sourceList, sprava: administration };
 
 function render() {
   renderShell();
   const waiting = state.loading && ['novinky', 'radar', 'pet-minut'].includes(state.route);
-  main.setAttribute('aria-busy', waiting ? 'true' : 'false');
+  main.setAttribute('aria-busy', String(waiting || state.route === 'home' && state.loading));
   main.dataset.view = mainViews[state.route] || 'legacy';
-  const currentFeed = state.route === 'prehled' && main.querySelector('.mag-feed');
-  if (currentFeed) currentFeed.outerHTML = magazine.feed();
-  else main.innerHTML = waiting ? skeleton() : (pages[state.route] || product.pages[state.route] || pages.prehled)();
+  main.innerHTML = waiting ? skeleton() : (pages[state.route] || product.pages[state.route] || pages.home)();
   const periods = main.querySelector('.period-tabs');
   revealActive(periods, periods?.querySelector('[aria-current="page"], [aria-pressed="true"]'));
   const title = main.querySelector('h1')?.textContent;
-  document.title = state.route === 'prehled' || !title ? 'O klik míň · Novinky pro ChatGPT a Claude' : `${title} · O klik míň`;
+  document.title = state.route === 'home' || !title ? 'O klik míň · Novinky pro ChatGPT a Claude' : `${title} · O klik míň`;
 }
 
 function replaceResults() {
@@ -476,7 +481,7 @@ async function loadDigest() {
     state.error = state.digest ? 'Aktualizaci se nepodařilo načíst. Zobrazujeme poslední dostupná data.' : 'Novinky se nepodařilo načíst. Praktické postupy a prompty jsou dostupné.';
   } finally {
     state.loading = false;
-    if (state.route !== 'tipy') render();
+    if (!['tipy', 'rozsireni', 'github', 'videa'].includes(state.route)) render();
     if (state.route === 'pet-minut') void product.loadToday();
   }
 }
@@ -498,6 +503,40 @@ async function loadTips() {
       render();
       if (focusedPlatform) main.querySelector(`.mag-platform[data-platform="${focusedPlatform}"]`)?.focus({ preventScroll: true });
     }
+  }
+}
+
+async function loadGitHubTrends() {
+  if (state.githubTrendsLoading) return;
+  state.githubTrendsLoading = true;
+  state.githubTrendsError = false;
+  try {
+    const data = await pagesApi('github-trends');
+    if (!Array.isArray(data.projects)) throw new Error('Přehled neobsahuje projekty.');
+    state.githubTrends = data;
+  } catch {
+    state.githubTrendsError = true;
+  } finally {
+    state.githubTrendsLoading = false;
+    const block = main.querySelector('[data-github-trends]');
+    if (block) block.outerHTML = magazine.githubTrends();
+  }
+}
+
+async function loadVideos() {
+  if (state.videosLoading) return;
+  state.videosLoading = true;
+  state.videosError = false;
+  try {
+    const data = await pagesApi('video-guides');
+    if (!Array.isArray(data.items)) throw new Error('Přehled neobsahuje videa.');
+    state.videoGuides = data;
+  } catch {
+    state.videosError = true;
+  } finally {
+    state.videosLoading = false;
+    const results = main.querySelector('[data-video-results]');
+    if (results) results.outerHTML = magazine.videoResults();
   }
 }
 
@@ -650,6 +689,14 @@ async function vote(button, id) {
 }
 
 const actions = {
+  'video-sort': (button) => {
+    const sort = button.dataset.sort;
+    if (!['newest', 'popular'].includes(sort) || sort === state.videosSort) return;
+    state.videosSort = sort;
+    render();
+    main.querySelector(`[data-action="video-sort"][data-sort="${sort}"]`)?.focus({ preventScroll: true });
+  },
+  'retry-videos': loadVideos,
   'mag-platform': (button) => {
     const platform = button.dataset.platform;
     const tips = state.route === 'tipy';
@@ -683,7 +730,18 @@ const actions = {
     const previousCount = state.magazineLimit;
     state.magazineLimit += 12;
     render();
-    main.querySelectorAll('.mag-story h3 a')[previousCount]?.focus();
+    main.querySelectorAll('.mag-story h2 a')[previousCount]?.focus();
+  },
+  'mag-reset-news': () => {
+    state.magazinePeriod = 'all';
+    state.magazineLimit = 12;
+    if (state.magazineNewsPlatform !== 'all'
+      && !modern().some((item) => articlePlatforms(item).includes(state.magazineNewsPlatform))) {
+      state.magazineNewsPlatform = 'all';
+      save('magazine-news-platform', 'all');
+    }
+    render();
+    main.querySelector('.mag-periods [data-period="all"]')?.focus({ preventScroll: true });
   },
   theme: () => {
     const themes = ['dark', 'light', 'auto'];
@@ -793,14 +851,13 @@ async function submitForm(form) {
 }
 
 const product = createProduct({ state, api, escape, list, icon, safeUrl, date, time, ranked, storyLink, storyCard, storyRow, titleBlock, cardHeading, empty, fromStorage, save, toastMessage, render, go, modern, prompts, workTips });
-const magazine = createMagazine({ state, escape, date, time, ranked, score, statusNames: statuses, storyLink, icon, safeHttpsUrl, modern });
+const magazine = createMagazine({ state, escape, date, time, ranked, score, storyLink, icon, safeHttpsUrl, modern });
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-action]');
   if (button && !button.disabled) (actions[button.dataset.action] || product.actions[button.dataset.action])?.(button, button.dataset.id);
   const skip = event.target.closest('.skip-link');
   if (skip) { event.preventDefault(); main.focus(); }
-  if (event.target.closest('a.mag-cta')) { event.preventDefault(); jumpToNews(); }
   const link = event.target.closest('a[href="#novinky"]');
   if (link && state.route !== 'novinky' && !link.matches('.back-link')) { state.kind = ''; }
 });
@@ -839,7 +896,9 @@ document.addEventListener('change', ({ target }) => {
 });
 
 document.addEventListener('submit', (event) => { event.preventDefault(); if (!product.submit(event.target)) void submitForm(event.target); });
-document.addEventListener('error', (event) => { if (event.target.matches?.('.article-image')) event.target.hidden = true; }, true);
+document.addEventListener('error', (event) => {
+  if (event.target.matches?.('.article-image, .mag-video-image')) event.target.hidden = true;
+}, true);
 window.addEventListener('hashchange', () => routeChanged());
 state.darkMedia.addEventListener('change', theme);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

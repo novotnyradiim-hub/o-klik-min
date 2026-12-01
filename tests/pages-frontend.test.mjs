@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import test from 'node:test';
-import { articlePlatforms, createMagazine } from '../public/magazine.js';
+import { articlePlatforms, createMagazine, featuredStory } from '../public/magazine.js';
 import { inNewsPeriod, newsPeriod, pragueDay } from '../public/news-dates.js';
 
 test('datum zprávy a začátek týdne respektují půlnoc v Praze po změně času', () => {
@@ -14,6 +14,22 @@ test('datum zprávy a začátek týdne respektují půlnoc v Praze po změně č
   assert.equal(inNewsPeriod(monday, week), true);
   assert.equal(inNewsPeriod(sunday, newsPeriod('month', now)), true);
   assert.equal(inNewsPeriod({ publishedAt: null }, week), false);
+});
+
+test('hlavní zprávu určuje skóre ověřených oznámení ze sedmi českých dnů', () => {
+  const now = new Date('2026-03-31T23:10:00Z');
+  const official = { status: 'released', sourceType: 'official' };
+  const highest = { ...official, score: 90, publishedAt: '2026-03-25T22:02:00Z' };
+  const tied = { ...highest, publishedAt: '2026-03-31' };
+  const newest = { ...official, score: 75, publishedAt: '2026-04-01' };
+  const older = { ...official, score: 100, publishedAt: '2026-03-25T21:59:59Z' };
+  const community = { ...newest, score: 100, sourceType: 'community' };
+  const leak = { ...newest, score: 100, status: 'leak' };
+  const future = { ...newest, score: 100, publishedAt: '2026-04-01T04:00:00Z' };
+  assert.equal(featuredStory([older, newest, highest, community, leak, tied, future], now), tied);
+  assert.equal(featuredStory([newest, older], now), newest);
+  assert.equal(featuredStory([older, { ...older, publishedAt: '2026-02-01' }, community], now), older);
+  assert.equal(featuredStory([community, leak, future], now), undefined);
 });
 
 test('web seskupí Codex a Claude Code, odkáže na zdroj a nabídne návrat z prázdného období', () => {
