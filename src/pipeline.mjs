@@ -144,7 +144,7 @@ function feedItem(entry, source, now, richText, preserveFragment) {
   const contentTags = ["content:encoded", "content", "atom:content"];
   const description = plainFeedText(tagText(entry, richText ? [...contentTags, ...previewTags] : [...previewTags, ...contentTags]), 1700);
   if (topicFiltered.has(source.id) && !aiTopics.test(title + " " + description)) return null;
-  if (source.id === "autodesk-aec" && !(source.titlePattern?.test(title) ?? (aiTopics.test(title + " " + description) || technicalWork.test(title)))) return null;
+  if (source.id === "autodesk-aec" && !aiTopics.test(title + " " + description) && !technicalWork.test(title)) return null;
   const candidate = {
     title, url, description,
     publishedAt: new Date(timestamp).toISOString(),

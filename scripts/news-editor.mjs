@@ -106,25 +106,6 @@ const workflows = [
     application: 'Vyzkoušej jeden anonymizovaný zápis a zkontroluj, že výstup obsahuje rozhodnutí, vlastníky úkolů a termíny.',
   },
   {
-    source: /^autodesk-/u,
-    match: /\bautodesk content catalog\b.{0,45}\b(?:public tech preview|launches {1,2}(?:in|as) public tech preview)\b/iu,
-    topic: 'Revit, AutoCAD, BIM a stavebnictví', value: 90,
-    title: 'Autodesk ukazuje novou knihovnu obsahu pro BIM',
-    summary: 'Nová verze Autodesk Content Catalogu je ve veřejné testovací verzi.',
-    importance: 'BIM tým může vyzkoušet vyhledávání a opakované použití sdílených rodin.',
-    application: 'V testovací knihovně vyhledej jednu známou rodinu a ověř, zda najdeš správnou verzi a vidíš očekávaná oprávnění.',
-    conditions: 'Testovací verzi nejprve povolí správce Content Catalog Hubu v knihovně Autodesk Forma.',
-  },
-  {
-    source: /^autodesk-/u,
-    match: /\b(?:revit|autodesk assistant)\b.{0,65}\b(?:export to ifc|search linked models|read linked models|export ifc)\b/iu,
-    topic: 'Revit, AutoCAD, BIM a stavebnictví', value: 94,
-    title: 'Nové možnosti práce s daty v Revitu',
-    summary: 'Autodesk popisuje změnu u asistenta nebo katalogu používaného při práci v Revitu.',
-    importance: 'Projektant může prověřit, jestli změna zjednoduší dohledávání nebo kontrolu údajů v projektu.',
-    application: 'Použij kopii ukázkového projektu a výsledek porovnej s původním stavem v Revitu.',
-  },
-  {
     source: /^n8n-/u,
     match: /\benable workflow suggestions and self-healing by default\b/iu,
     topic: 'Automatizace', value: 90,
@@ -176,7 +157,6 @@ function regionAvailability(signal) {
 
 export function newsDecision(candidate, source) {
   if (!candidate.official) return { reason: 'Chybí informace přímo od vydavatele.' };
-  if (source.titlePattern && !source.titlePattern.test(candidate.title)) return { reason: 'Položka je mimo zaměření zdroje.' };
   if (marketing.test(candidate.title) || consumer.test(candidate.title) || /\/customer-stories\//u.test(candidate.url)
     || candidate.kind === 'video' && /(?:\/shorts\/|\blive(?:stream)?\b)/iu.test(candidate.url + ' ' + candidate.title)) {
     return { reason: 'Souhrn, propagace nebo spotřebitelská funkce s okrajovým dopadem na práci.' };

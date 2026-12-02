@@ -5,11 +5,6 @@ const videoAndFeeds = new Map([
   ['claude-resources', { platform: 'claude' }],
   ['claude-youtube', { platform: 'claude' }],
   ['openai-youtube', { platform: 'chatgpt' }],
-  ['autodesk-aec', {
-    platform: 'other', toolLabel: 'Autodesk AEC', category: 'Revit, AutoCAD, BIM a stavebnictví',
-    publicUrl: 'https://www.autodesk.com/blogs/aec/',
-    titlePattern: /\b(?:Revit|Dynamo|Autodesk Assistant|(?:Autodesk|BIM) Content Catalog)\b/iu,
-  }],
 ]);
 
 const releaseFeeds = new Map([

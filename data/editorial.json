@@ -853,6 +853,37 @@
       "platforms": ["claude"],
       "toolLabel": "Claude",
       "sourceType": "official"
+    },
+    {
+      "id": "editorial-autodesk-bim-content-catalog",
+      "title": "BIM rodiny dohledáš v novém katalogu Autodesk Forma",
+      "summary": "Autodesk otevřel veřejnou testovací verzi Content Catalogu, která spojuje procházení a vyhledávání BIM obsahu v jednom pohledu.",
+      "detail": "Nová verze nabízí také osobní uložená hledání. Po zapnutí lze dál přepínat do původního katalogu a obsah se mezi oběma verzemi synchronizuje.",
+      "importance": "BIM koordinátor může při přípravě projektu dohledat schválenou rodinu, ověřit její verzi a opakovaně ji použít.",
+      "application": "Po zapnutí testovací verze v Content Catalogu vyhledej jednu známou rodinu. Porovnej její název, verzi a přístup projektu se záznamem v původním katalogu.",
+      "publishedAt": "2026-11-19",
+      "eventDate": null,
+      "status": "experimental",
+      "availability": "Testovací verzi nejprve povolí správce Content Catalog Hubu v knihovně Autodesk Forma. Dostupnost v ČR zatím neověřena.",
+      "pricing": null,
+      "trust": 96,
+      "dimensions": { "practical": 81, "innovation": 66, "time": 75, "work": 86, "freshness": 12 },
+      "scoreReason": "Vyhledávání schválených BIM rodin se dá porovnat s dosavadním katalogem na konkrétním projektu.",
+      "categories": ["Revit, AutoCAD, BIM a stavebnictví", "Produktivita"],
+      "kind": "news",
+      "sources": [
+        {
+          "name": "Autodesk AEC Tech Drop · Content Catalog",
+          "url": "https://www.autodesk.com/blogs/aec/2026/11/19/new-autodesk-content-catalog-experience-public-tech-preview/",
+          "official": true
+        }
+      ],
+      "origin": "editorial",
+      "verification": "Redakčně ověřeno v primárním zdroji",
+      "score": 70,
+      "platforms": ["other"],
+      "toolLabel": "Autodesk Forma",
+      "sourceType": "official"
     }
   ],
   "overrides": {}
