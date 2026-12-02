@@ -2,6 +2,194 @@
   "version": 1,
   "items": [
     {
+      "id": "p-f07a404b6eaea1c2",
+      "title": "0.173.0",
+      "publishedAt": "2026-12-02T02:16:28.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "V poznámkách k vydání si ověříš, které změny se týkají tvého způsobu práce.",
+      "application": "Vyber v poznámkách jednu změnu, která se hodí pro tvůj projekt, a vyzkoušej ji na jeho testovací kopii.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 98
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · Codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "0.173.0"
+      ],
+      "score": 57
+    },
+    {
+      "id": "p-0ae9751d06ec17f9",
+      "title": "v2.1.334",
+      "publishedAt": "2026-12-01T22:12:28.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "V poznámkách k vydání si ověříš, které změny se týkají tvého způsobu práce.",
+      "application": "Vyber v poznámkách jednu změnu, která se hodí pro tvůj projekt, a vyzkoušej ji na jeho testovací kopii.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "released",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 96
+      },
+      "kind": "tool",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": "Claude Code",
+      "sources": [
+        {
+          "name": "Anthropic · Claude Code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "v2.1.334"
+      ],
+      "score": 57
+    },
+    {
+      "id": "p-34c52b8e0330b5eb",
+      "title": "Codex Cloud Updates",
+      "publishedAt": "2026-12-01T21:29:07.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "V oficiálním zdroji si ověříš, co se mění a koho se to týká.",
+      "application": "Najdi ve zdroji jednu změnu, kterou máš k dispozici, a vyzkoušej ji na zkušebním zadání.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 95
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · YouTube",
+          "url": "https://youtube.com/watch?v=LmvFi7__9fc",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Codex Cloud Updates"
+      ],
+      "score": 51
+    },
+    {
+      "id": "p-0682cc44cdcb0a3d",
+      "title": "Cooking with Codex: Ep. 2",
+      "publishedAt": "2026-12-01T19:24:18.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "V oficiálním zdroji si ověříš, co se mění a koho se to týká.",
+      "application": "Najdi ve zdroji jednu změnu, kterou máš k dispozici, a vyzkoušej ji na zkušebním zadání.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 45,
+        "innovation": 52,
+        "time": 40,
+        "work": 45,
+        "freshness": 94
+      },
+      "kind": "video",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "ChatGPT a OpenAI"
+      ],
+      "platforms": [
+        "chatgpt"
+      ],
+      "toolLabel": "Codex",
+      "sources": [
+        {
+          "name": "OpenAI · YouTube",
+          "url": "https://youtube.com/watch?v=JlOGuapN_5k",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Cooking with Codex: Ep. 2"
+      ],
+      "score": 51
+    },
+    {
       "id": "p-b92a7e3beabc9a37",
       "title": "How AI is being used in medical research",
       "publishedAt": "2026-12-01T15:19:51.000Z",
@@ -1596,6 +1784,53 @@
       ],
       "fingerprints": [
         "The Claude Tag guide for startups"
+      ],
+      "score": 48
+    },
+    {
+      "id": "p-0b99b810b7d4d7e3",
+      "title": "Building always-on agents",
+      "publishedAt": "2026-11-13T00:00:00.000Z",
+      "summary": null,
+      "detail": null,
+      "novelty": null,
+      "importance": "V oficiálním zdroji si ověříš, co se mění a koho se to týká.",
+      "application": "Najdi ve zdroji jednu změnu, kterou máš k dispozici, a vyzkoušej ji na zkušebním zadání.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "dimensions": {
+        "practical": 59,
+        "innovation": 52,
+        "time": 40,
+        "work": 59,
+        "freshness": 0
+      },
+      "kind": "news",
+      "scoreReason": "Hodnocení vychází z tématu a stáří zdroje.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": null,
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Claude a Anthropic"
+      ],
+      "platforms": [
+        "claude"
+      ],
+      "toolLabel": null,
+      "sources": [
+        {
+          "name": "Claude · návody a zdroje",
+          "url": "https://claude.com/resources/articles/building-always-on-agents",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Building always-on agents"
       ],
       "score": 48
     },
@@ -3245,48 +3480,48 @@
       "score": 67
     }
   ],
-  "lastCheckedAt": "2026-12-01T19:02:37.855Z",
-  "lastPublishedAt": "2026-12-01T15:19:51.000Z",
+  "lastCheckedAt": "2026-12-02T07:34:49.154Z",
+  "lastPublishedAt": "2026-12-02T02:16:28.000Z",
   "sources": [
     {
       "id": "openai",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z",
       "lastError": null,
       "count": 20,
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z"
     },
     {
       "id": "claude-resources",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z",
       "lastError": null,
       "count": 20,
       "name": "Claude · návody a zdroje",
       "url": "https://claude.com/resources/articles/rss.xml",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z"
     },
     {
       "id": "claude-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z",
       "lastError": null,
       "count": 15,
       "name": "Claude · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV03SRZXJEz-hchIAogeJOg",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z"
     },
     {
       "id": "openai-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z",
       "lastError": null,
       "count": 15,
       "name": "OpenAI · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z"
     },
     {
       "id": "anthropic-code",
@@ -3295,8 +3530,8 @@
       "lastError": null,
       "name": "Anthropic · Claude Code",
       "url": "https://github.com/anthropics/claude-code/releases",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z",
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z"
     },
     {
       "id": "openai-codex",
@@ -3305,8 +3540,8 @@
       "lastError": null,
       "name": "OpenAI · Codex",
       "url": "https://github.com/openai/codex/releases",
-      "lastAttemptAt": "2026-12-01T19:02:37.855Z",
-      "lastSuccessAt": "2026-12-01T19:02:37.855Z"
+      "lastAttemptAt": "2026-12-02T07:34:49.154Z",
+      "lastSuccessAt": "2026-12-02T07:34:49.154Z"
     }
   ]
 }

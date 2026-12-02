@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-01T20:26:40.855Z",
+  "checkedAt": "2026-12-02T07:34:59.874Z",
   "sources": {
     "openai": {
-      "checkedAt": "2026-12-01T20:26:40.855Z",
+      "checkedAt": "2026-12-02T07:34:59.874Z",
       "items": [
         {
           "id": "yt-1u0hTd86_HU",
@@ -14,8 +14,8 @@
           "url": "https://www.youtube.com/watch?v=1u0hTd86_HU",
           "publishedAt": "2026-11-24T21:32:42.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/1u0hTd86_HU/hqdefault.jpg",
-          "views": 108562,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 109073,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-A4UNP-axGHU",
@@ -26,8 +26,8 @@
           "url": "https://www.youtube.com/watch?v=A4UNP-axGHU",
           "publishedAt": "2026-11-25T18:21:11.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/A4UNP-axGHU/hqdefault.jpg",
-          "views": 44448,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 44810,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-p8lvQQebvpg",
@@ -38,8 +38,8 @@
           "url": "https://www.youtube.com/watch?v=p8lvQQebvpg",
           "publishedAt": "2026-11-24T20:00:45.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/p8lvQQebvpg/hqdefault.jpg",
-          "views": 25836,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 25987,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-JlOGuapN_5k",
@@ -50,13 +50,25 @@
           "url": "https://www.youtube.com/watch?v=JlOGuapN_5k",
           "publishedAt": "2026-12-01T19:24:18.000Z",
           "thumbnail": "https://i3.ytimg.com/vi/JlOGuapN_5k/hqdefault.jpg",
-          "views": 1128,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 15608,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
+        },
+        {
+          "id": "yt-45YGVZc8Rp4",
+          "title": "Ask, learn, try it yourself | OpenAI at AWS re:Invent",
+          "summary": "Praktický postup, jak využít nástroje OpenAI.",
+          "platform": "shorts",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/shorts/45YGVZc8Rp4",
+          "publishedAt": "2026-12-02T02:22:32.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/45YGVZc8Rp4/hqdefault.jpg",
+          "views": 1192,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         }
       ]
     },
     "claude": {
-      "checkedAt": "2026-12-01T20:26:40.855Z",
+      "checkedAt": "2026-12-02T07:34:59.874Z",
       "items": [
         {
           "id": "yt-8Aoq6mJeAXI",
@@ -67,13 +79,13 @@
           "url": "https://www.youtube.com/watch?v=8Aoq6mJeAXI",
           "publishedAt": "2026-11-24T17:01:50.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg",
-          "views": 91432,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 92545,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         }
       ]
     },
     "ai-v-kostce": {
-      "checkedAt": "2026-12-01T20:26:40.855Z",
+      "checkedAt": "2026-12-02T07:34:59.874Z",
       "items": [
         {
           "id": "yt-k1KBD0AHx2s",
@@ -84,8 +96,8 @@
           "url": "https://www.youtube.com/watch?v=k1KBD0AHx2s",
           "publishedAt": "2026-11-17T18:25:05.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/k1KBD0AHx2s/hqdefault.jpg",
-          "views": 7291,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 7358,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-x8c60lZ0D7Q",
@@ -96,8 +108,8 @@
           "url": "https://www.youtube.com/watch?v=x8c60lZ0D7Q",
           "publishedAt": "2026-11-24T18:05:01.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/x8c60lZ0D7Q/hqdefault.jpg",
-          "views": 3264,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 3335,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-gui8WwsOcrs",
@@ -108,8 +120,8 @@
           "url": "https://www.youtube.com/watch?v=gui8WwsOcrs",
           "publishedAt": "2026-11-25T08:51:46.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/gui8WwsOcrs/hqdefault.jpg",
-          "views": 1078,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 1092,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-7VtfzlA7LCw",
@@ -120,8 +132,8 @@
           "url": "https://www.youtube.com/watch?v=7VtfzlA7LCw",
           "publishedAt": "2026-10-28T09:00:09.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/7VtfzlA7LCw/hqdefault.jpg",
-          "views": 905,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 906,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-NX0xN3W6ros",
@@ -132,8 +144,8 @@
           "url": "https://www.youtube.com/shorts/NX0xN3W6ros",
           "publishedAt": "2026-11-18T07:00:07.000Z",
           "thumbnail": "https://i3.ytimg.com/vi/NX0xN3W6ros/hqdefault.jpg",
-          "views": 638,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 639,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
           "id": "yt-Ow3UCj9_7e4",
@@ -144,13 +156,13 @@
           "url": "https://www.youtube.com/watch?v=Ow3UCj9_7e4",
           "publishedAt": "2026-11-25T08:48:53.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/Ow3UCj9_7e4/hqdefault.jpg",
-          "views": 555,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 565,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         }
       ]
     },
     "pavel-minar": {
-      "checkedAt": "2026-12-01T20:26:40.855Z",
+      "checkedAt": "2026-12-02T07:34:59.874Z",
       "items": [
         {
           "id": "yt-mjtySOJQmKw",
@@ -161,8 +173,8 @@
           "url": "https://www.youtube.com/watch?v=mjtySOJQmKw",
           "publishedAt": "2026-10-26T11:39:52.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/mjtySOJQmKw/hqdefault.jpg",
-          "views": 1079,
-          "viewsCheckedAt": "2026-12-01T20:26:40.855Z"
+          "views": 1084,
+          "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         }
       ]
     }
