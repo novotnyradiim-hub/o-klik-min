@@ -39,7 +39,7 @@ const knownFeedHosts = new Set([
   ...catalog.map((source) => new URL(source.url).hostname),
   "www.openai.com", "mistral.ai", "www.mistral.ai", "rss.arxiv.org",
   "azure.microsoft.com", "blogs.microsoft.com", "www.nvidia.com", "autodeskblog.wpengine.com",
-  "www.claude.com", "www.wired.com",
+  "www.claude.com", "www.wired.com", "techcommunity.microsoft.com", "workspaceupdates.googleblog.com",
 ]);
 
 export function isPublicHostname(hostname) {

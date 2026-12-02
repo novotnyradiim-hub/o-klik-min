@@ -126,7 +126,7 @@
       "application": "V kopii demo modelu požádej Assistant o seznam listů z jedné skupiny. Výsledný seznam porovnej s prohlížečem projektu.",
       "publishedAt": "2026-11-23",
       "status": "released",
-      "availability": "Autodesk uvádí regionální omezení. Dostupnost listopadových funkcí pro konkrétní účet v ČR jsme neověřili.",
+      "availability": "Autodesk Assistant je v Revitu 2027 a novějším. Od Revitu 2027.2 dostává i samostatné aktualizace. Dostupnost v ČR zatím neověřena.",
       "pricing": "Samostatný tarif pro tuto aktualizaci poznámky k vydání neuvádějí.",
       "trust": 94,
       "dimensions": {
@@ -159,6 +159,11 @@
         {
           "name": "Příručka Autodesk Assistant",
           "url": "https://help.autodesk.com/cloudhelp/ENU/Assistant-User-Guide/files/assistant-topics/AA_Capabilities.html",
+          "official": true
+        },
+        {
+          "name": "Autodesk · Příklady zadání a kontrola výsledků v Revitu",
+          "url": "https://www.autodesk.com/blogs/aec/2026/11/25/prompt-to-practice-what-autodesk-assistant-in-revit-does-well-today-and-how-to-check-its-work/",
           "official": true
         }
       ],
@@ -703,6 +708,150 @@
         "claude"
       ],
       "toolLabel": "Claude a Claude Code",
+      "sourceType": "official"
+    },
+    {
+      "id": "editorial-copilot-standalone-office",
+      "title": "Excel v Copilotu můžeš použít i bez předplatného Microsoft 365",
+      "summary": "Od 1. prosince Microsoft prodává Copilot samostatně a v jeho aplikaci zpřístupňuje práci s Excelem, Wordem a PowerPointem.",
+      "detail": "Rozšířila se možnost nákupu licencí Microsoft 365 Copilot a Copilot Business. Dostupnost funkcí v samostatných aplikacích Office a dalších službách se dál řídí jejich licencemi.",
+      "importance": "Tým bez předplatného Microsoft 365 může vyzkoušet tvorbu a úpravy souborů Office v jedné aplikaci.",
+      "application": "Ověř u správce dostupnost samostatného Copilotu. Pokud se v nabídce Nástroje zobrazí Excel Agent, zkus z demo výkazu vytvořit sešit s množstvím, jednotkovou cenou a součtem. V hotovém sešitu změň množství a ověř, že se součet přepočítá.",
+      "publishedAt": "2026-12-01",
+      "eventDate": null,
+      "status": "released",
+      "availability": "Microsoft uvádí komerční, vzdělávací, vládní a neziskové zákazníky. Dostupnost v ČR zatím neověřena.",
+      "pricing": "Placená licence Microsoft 365 Copilot nebo Microsoft 365 Copilot Business.",
+      "trust": 96,
+      "dimensions": { "practical": 76, "innovation": 52, "time": 62, "work": 82, "freshness": 89 },
+      "scoreReason": "Přístup k práci se soubory Office se rozšířil na týmy bez předplatného Microsoft 365.",
+      "categories": ["Microsoft Copilot", "Excel a kancelářské aplikace"],
+      "kind": "news",
+      "sources": [
+        {
+          "name": "Microsoft Copilot Blog · Samostatný nákup Copilotu",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-the-availability-of-copilot/4578077",
+          "official": true
+        },
+        {
+          "name": "Microsoft Partner Center · Podmínky nákupu",
+          "url": "https://learn.microsoft.com/en-gb/partner-center/announcements/2026-october",
+          "official": true
+        },
+        {
+          "name": "Microsoft Support · Práce s agenty Office",
+          "url": "https://support.microsoft.com/en-us/office/365-copilot-app/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot",
+          "official": true
+        }
+      ],
+      "origin": "editorial",
+      "verification": "Redakčně ověřeno v primárním zdroji",
+      "score": 69,
+      "platforms": ["other"],
+      "toolLabel": "Microsoft 365 Copilot",
+      "sourceType": "official"
+    },
+    {
+      "id": "editorial-google-workspace-mcp-drive",
+      "title": "Firemní asistent dohledá soubor přes oficiální připojení k Disku Google",
+      "summary": "Google začal zákazníkům Workspace zpřístupňovat vlastní MCP servery pro připojení asistentů k Disku, Dokumentům, Tabulkám a dalším službám.",
+      "detail": "Připojení používá OAuth a řídí se oprávněními uživatele a pravidly Workspace. Google zároveň zpřístupnil nástroje pro správu přístupu a záznamy o využití.",
+      "importance": "Správce nebo vývojář může dát firemnímu asistentovi přístup k dohledání dokumentů bez psaní vlastní integrace nad Diskem.",
+      "application": "V testovacím projektu Google Cloud nastav podle návodu připojení Disku jen pro čtení. Požádej asistenta o nalezení demo souboru „Předávací zápis B“ a vrácení odkazu. Otevři jej a potvrď, že vede na správnou revizi.",
+      "publishedAt": "2026-11-24",
+      "eventDate": null,
+      "status": "rolling_out",
+      "availability": "Google uvádí dvoutýdenní zavádění pro zákazníky Workspace. Nastavení vyžaduje projekt Google Cloud, klienta OAuth a nástroj s podporou MCP. Dostupnost v ČR zatím neověřena.",
+      "pricing": "Standardní úroveň je podle Googlu bez poplatku v rámci zveřejněných limitů.",
+      "trust": 95,
+      "dimensions": { "practical": 81, "innovation": 79, "time": 72, "work": 84, "freshness": 12 },
+      "scoreReason": "Dohledání dokumentu včetně odkazu má přímé využití při práci s revizemi. Připojení nejprve nastaví správce nebo vývojář.",
+      "categories": ["Automatizace", "AI agenti", "Produktivita"],
+      "kind": "news",
+      "sources": [
+        {
+          "name": "Google Workspace Updates · Dostupnost serverů MCP",
+          "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+          "official": true
+        },
+        {
+          "name": "Google for Developers · Nastavení připojení Workspace",
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "official": true
+        }
+      ],
+      "origin": "editorial",
+      "verification": "Redakčně ověřeno v primárním zdroji",
+      "score": 72,
+      "platforms": ["other"],
+      "toolLabel": "Google Workspace",
+      "sourceType": "official"
+    },
+    {
+      "id": "editorial-n8n-postgres-copy",
+      "title": "n8n vloží do PostgreSQL celý výkaz v jedné dávce",
+      "summary": "Předběžná verze n8n 3.4 přidává do uzlu Postgres volbu Load Rows With COPY, která vloží všechny řádky dávky, nebo žádný.",
+      "detail": "Při zapnuté volbě vrací uzel jeden souhrn s počtem vložených řádků. Volby pro přeskočení konfliktu a návrat hodnot z vybraných sloupců se nezobrazují.",
+      "importance": "Při importu větších výkazů do databáze můžeš po chybě opravit dávku a zopakovat ji bez zbylých řádků z neúspěšného pokusu.",
+      "application": "V testovacím workflow zapni v uzlu Postgres u operace Insert volbu Load Rows With COPY. Do prázdné testovací tabulky vlož tři řádky s různými ID. Pokus zopakuj v druhé prázdné tabulce s duplicitním ID v unikátním sloupci a porovnej očekávané počty tři a nula.",
+      "publishedAt": "2026-11-24",
+      "eventDate": null,
+      "status": "experimental",
+      "availability": "Zveřejněno jako předběžná verze n8n 3.4.0. Příklad vyžaduje testovací instanci n8n a databázi PostgreSQL s oprávněním k zápisu.",
+      "pricing": null,
+      "trust": 96,
+      "dimensions": { "practical": 82, "innovation": 64, "time": 76, "work": 77, "freshness": 12 },
+      "scoreReason": "Kontrola počtu řádků je užitečná při opakovaném importu výkazů. Přínos se týká týmů, které používají PostgreSQL.",
+      "categories": ["Automatizace", "Excel a kancelářské aplikace"],
+      "kind": "news",
+      "sources": [
+        {
+          "name": "n8n · Funkce v poznámkách k vydání 3.4",
+          "url": "https://docs.n8n.io/changelog/release-notes#n8n34",
+          "official": true
+        },
+        {
+          "name": "n8n · Předběžné vydání 3.4.0 na GitHubu",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n@3.4.0",
+          "official": true
+        }
+      ],
+      "origin": "editorial",
+      "verification": "Redakčně ověřeno v primárním zdroji",
+      "score": 69,
+      "platforms": ["other"],
+      "toolLabel": "n8n",
+      "sourceType": "official"
+    },
+    {
+      "id": "editorial-claude-artifacts-as-apps",
+      "title": "Nástroj vytvořený v Claude otevřeš jako aplikaci pro Windows nebo Mac",
+      "summary": "Claude postupně zpřístupňuje betu Install as app, která otevře podporovaný artefakt v samostatném okně a přidá mu vlastní ikonu.",
+      "detail": "Nainstalovaná aplikace se aktualizuje po úpravě artefaktu. Základní režim má oprávnění podobná prohlížeči. O další přístup si aplikace žádá zvlášť.",
+      "importance": "Malou kalkulačku nebo projektový přehled můžeš otevírat samostatně při práci v jiném programu.",
+      "application": "V počítačové aplikaci Claude si nech vytvořit artefakt pro výpočet plochy příčky ze šířky a výšky v metrech. Ověř v náhledu výsledek 9,90 m² pro rozměry 3,60 × 2,75 m. Pokud vidíš v nabídce Sdílet volbu Install as app, nainstaluj nástroj a zkontroluj stejný výsledek v samostatném okně.",
+      "publishedAt": "2026-11-24",
+      "eventDate": null,
+      "status": "experimental",
+      "availability": "Beta se zavádí ve všech tarifech Claude pro Windows a macOS, s výjimkou hybridního nasazení a organizací v režimu HIPAA-ready. K otevření aplikace potřebuješ internet a přihlášení. Enterprise betu zapíná vlastník. Dostupnost v ČR zatím neověřena.",
+      "pricing": "Požadavky, které aplikace odešle do Claude, se počítají do limitů tarifu.",
+      "trust": 96,
+      "dimensions": { "practical": 84, "innovation": 86, "time": 71, "work": 78, "freshness": 12 },
+      "scoreReason": "Opakovaně používaný nástroj má vlastní okno. Přínos závisí na dostupnosti bety a slučitelnosti artefaktu.",
+      "categories": ["Claude a Anthropic", "Produktivita", "Nové AI nástroje"],
+      "kind": "news",
+      "sources": [
+        {
+          "name": "Anthropic · Install as app pro artefakty Claude",
+          "url": "https://claude.com/resources/articles/install-as-app",
+          "official": true
+        }
+      ],
+      "origin": "editorial",
+      "verification": "Redakčně ověřeno v primárním zdroji",
+      "score": 74,
+      "platforms": ["claude"],
+      "toolLabel": "Claude",
       "sourceType": "official"
     }
   ],

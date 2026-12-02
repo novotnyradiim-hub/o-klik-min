@@ -85,6 +85,7 @@ export function featuredStory(items, now = new Date()) {
 }
 
 export function createMagazine({ state, escape, date, time, ranked, score, storyLink, icon, safeHttpsUrl, modern }) {
+  const currentStories = () => modern().filter(item => !item.archiveOnly);
   const platformFit = (platforms) => platforms.length > 0 && (state.magazinePlatform === 'all' || platforms.includes(state.magazinePlatform));
   const labels = (platforms) => platforms.map((platform) => `<span class="mag-provider" data-provider="${platform}">${platformNames[platform]}</span>`).join('');
   const storyLabels = (item) => articlePlatforms(item).map((platform) =>
@@ -101,7 +102,7 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
   const sectionFilter = () => `<div class="mag-controls">${platformControl()}</div>`;
 
   function hero() {
-    const item = featuredStory(modern());
+    const item = featuredStory(currentStories());
     const noStory = state.loading ? 'Načítáme hlavní novinku…' : state.error
       ? 'Novinky se nepodařilo načíst.' : 'Novinky, tipy a rozšíření pro ChatGPT a Claude.';
     return `<section class="mag-hero" aria-labelledby="hero-title"><div class="mag-hero-inner">
@@ -153,7 +154,7 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
   }
 
   function feed() {
-    const allStories = modern();
+    const allStories = currentStories();
     const selected = state.magazineNewsPlatform;
     const providerStories = selected === 'all' ? allStories : allStories.filter((item) => articlePlatforms(item).includes(selected));
     const period = state.magazinePeriod;

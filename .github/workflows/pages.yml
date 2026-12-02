@@ -79,9 +79,23 @@ jobs:
               ;;
           esac
 
+      - name: Zjistit, zda archiv obsahuje nové zdroje
+        id: news-coverage
+        if: github.event_name == 'push' && steps.load-archive.outputs.parent != ''
+        shell: bash
+        run: |
+          node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
+          import { newsSources } from './scripts/news-sources.mjs';
+          import { readArchive } from './scripts/public-news.mjs';
+          const checked = new Set((await readArchive()).sources.map(source => source.id));
+          console.log('refresh=' + newsSources.some(source => source.enabled && !checked.has(source.id)));
+          JS
+
       - name: Zkontrolovat novinky
         id: refresh
-        if: github.event_name != 'push' || steps.load-archive.outputs.parent == ''
+        if: github.event_name != 'push' || steps.load-archive.outputs.parent == '' || steps.news-coverage.outputs.refresh == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/update-news.mjs
 
       - name: Zkontrolovat trendy na GitHubu

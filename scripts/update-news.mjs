@@ -2,69 +2,16 @@ import { randomUUID } from 'node:crypto';
 import { rename, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
 import { collectSources, groupCandidates, withFreshness } from '../src/pipeline.mjs';
 import { archivePath, checkArchive, isoDate, readArchive, storyUrl } from './public-news.mjs';
 import { newsSources } from './news-sources.mjs';
+import { newsDecision } from './news-editor.mjs';
 
 const releaseSizeLimit = 12 * 1024 * 1024;
+const lookback = 14 * 86_400_000;
 const pr = /(?:[.-](?:rc|beta|alpha|dev|nightly|preview)(?:[.-]?\d+)?)(?:$|[.-])/iu;
-const productName = /\b(?:chatgpt|codex|gpt[-– ]?\d|gpt images?|gpt-realtime)\b/iu;
-const productUse = /\b(?:apps?|cod(?:e|ing)|desktop|docs?|documents?|excel|models?|projects?|release|research|skills?|updates?|workflows?)\b/iu;
-const documentary = /\b(?:adoption|backstage|conference|conversation with|funding|highlights|interview|livestream|meetup|partnership|policy|sponsorship|summit|testimonial)\b/iu;
-
-const workTopics = [
-  {
-    match: /\b(?:excel|spreadsheets?|workbooks?)\b/iu,
-    importance: 'V oznámení si ověříš, jaké práce s tabulkami se změna týká.',
-    application: 'Pokud se změna týká způsobu, jakým pracuješ s tabulkami, zkus postup na kopii sešitu a porovnej výpočty a výsledky.',
-  },
-  {
-    match: /\bpdfs?\b/iu,
-    importance: 'V oznámení si ověříš, co se mění při práci s PDF.',
-    application: 'Zkus popsanou změnu na veřejném technickém listu. Podle typu úlohy porovnej přečtený text, údaje v tabulce nebo výsledný soubor s originálem.',
-  },
-  {
-    match: /\b(?:documents?|google docs|word documents?)\b/iu,
-    importance: 'V oznámení si ověříš, jestli změnu využiješ u svých dokumentů.',
-    application: 'Najdi ve zdroji postup, který odpovídá tvé práci. Vyzkoušej ho na kopii krátkého dokumentu a zkontroluj výsledek.',
-  },
-  {
-    match: /\b(?:writing|drafting|drafts?|editing text)\b/iu,
-    importance: 'V oznámení si ověříš, co změna znamená pro psaní a úpravy textu.',
-    application: 'Pokud máš popsanou možnost k dispozici, vyzkoušej ji při úpravě krátkého textu a porovnej výsledek s původním zněním.',
-  },
-  {
-    match: /\b(?:build(?:ing)? (?:an? )?apps?|develop(?:ing)? (?:an? )?apps?|app (?:builder|building|development)|code generation)\b/iu,
-    importance: 'V oznámení si ověříš, který krok tvorby aplikace můžeš zkusit jinak.',
-    application: 'Najdi v originálu změnu, kterou můžeš využít při tvorbě aplikace, a vyzkoušej ji na malém testovacím projektu.',
-  },
-  {
-    match: /\b(?:automati[oz](?:e|ed|ing|ation)|workflows?|scheduled tasks?)\b/iu,
-    importance: 'V oznámení si ověříš, jestli změna pomůže s některým z tvých opakovaných úkolů.',
-    application: 'Vyber jeden ruční krok, kterého se změna podle zdroje týká. Vyzkoušej ho na vzorových datech a zkontroluj výsledek před zapojením do automatizace.',
-  },
-];
-
-const releaseCopy = {
-  importance: 'V poznámkách k vydání si ověříš, které změny se týkají tvého způsobu práce.',
-  application: 'Vyber v poznámkách jednu změnu, která se hodí pro tvůj projekt, a vyzkoušej ji na jeho testovací kopii.',
-};
-
-const announcementCopy = {
-  importance: 'V oficiálním zdroji si ověříš, co se mění a koho se to týká.',
-  application: 'Najdi ve zdroji jednu změnu, kterou máš k dispozici, a vyzkoušej ji na zkušebním zadání.',
-};
-
-function usefulTopic(candidate) {
-  const { title, description, sourceId, kind } = candidate;
-  if (documentary.test(title) && !productUse.test(title)) return false;
-  if (kind === 'video' && (!productUse.test(title + ' ' + description) || /\b(?:shorts?|livestream|livestreamed)\b/iu.test(title))) return false;
-  if (sourceId === 'openai' || sourceId === 'openai-youtube') {
-    return productName.test(title) || productName.test(description) && productUse.test(title);
-  }
-  return true;
-}
-
+const defaultCategories = { chatgpt: 'ChatGPT a OpenAI', claude: 'Claude a Anthropic', other: 'Nové AI nástroje' };
 function healthProblem(id, error) {
   const lastError = error?.name === 'TimeoutError' || error?.name === 'AbortError'
     ? 'Zdroj neodpověděl včas.'
@@ -72,12 +19,30 @@ function healthProblem(id, error) {
   return { id, ok: false, lastError, count: 0 };
 }
 
-async function releaseCandidates(source, fetcher, now) {
+async function releaseResponse(source, fetcher, token) {
+  const endpoint = new URL(source.url);
+  if (endpoint.origin !== 'https://api.github.com' || endpoint.pathname !== `/repos/${source.repository}/releases`) {
+    throw new Error('Neplatný zdroj GitHub Releases.');
+  }
+  const request = async () => fetcher(endpoint.href, {
+    redirect: 'error', signal: AbortSignal.timeout(12_000),
+    headers: {
+      accept: 'application/vnd.github+json', 'user-agent': 'o-klik-min-news',
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  let response = await request().catch(() => null);
+  if (!response || response.status >= 500) {
+    await response?.body?.cancel();
+    await wait(300);
+    response = await request();
+  }
+  return response;
+}
+
+async function releaseCandidates(source, fetcher, now, token) {
   try {
-    const response = await fetcher(source.url, {
-      redirect: 'error', signal: AbortSignal.timeout(12_000),
-      headers: { accept: 'application/vnd.github+json', 'user-agent': 'o-klik-min-news' },
-    });
+    const response = await releaseResponse(source, fetcher, token);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     if (!response.body) throw new Error('Prázdná odpověď GitHub Releases');
     let length = 0;
@@ -93,6 +58,9 @@ async function releaseCandidates(source, fetcher, now) {
     }
     const candidates = releases.flatMap((release) => {
       if (release.draft !== false || release.prerelease !== false || pr.test(release.tag_name) || !isoDate(release.published_at)) return [];
+      if (source.releaseTagPattern && !source.releaseTagPattern.test(release.tag_name)) return [];
+      const body = typeof release.body === 'string' ? release.body : '';
+      if (source.releaseBodyPattern && !source.releaseBodyPattern.test(body)) return [];
       const timestamp = Date.parse(release.published_at);
       if (timestamp > +now) return [];
       const url = storyUrl(release.html_url);
@@ -101,7 +69,7 @@ async function releaseCandidates(source, fetcher, now) {
       if (!title) return [];
       return [{
         title, url, publishedAt: new Date(timestamp).toISOString(),
-        description: (typeof release.body === 'string' ? release.body : '').slice(0, 1700),
+        description: body.slice(0, 10_000),
         sourceId: source.id, sourceName: source.name, official: true,
         kind: source.kind, priority: source.priority, version: release.tag_name,
       }];
@@ -114,35 +82,35 @@ async function releaseCandidates(source, fetcher, now) {
 
 function itemFor(group, config, now) {
   const primary = group.candidates[0];
-  const relevantWork = workTopics.find(({ match }) => match.test(primary.title) || match.test(primary.description));
-  const headlineWork = Boolean(relevantWork?.match.test(primary.title));
   const source = config.get(primary.sourceId);
-  const status = primary.version ? 'released' : 'unknown';
-  const trust = group.sources.some(link => link.official) ? 86 : 55;
-  const everydayValue = relevantWork ? (headlineWork ? 93 : 80) : primary.kind === 'video' ? 45 : 59;
-  const dimensions = { practical: everydayValue, innovation: relevantWork ? 68 : 52, time: relevantWork ? 72 : 40, work: everydayValue, freshness: 100 };
-  const { importance, application } = relevantWork ?? (primary.version ? releaseCopy : announcementCopy);
-  const textSource = headlineWork ? 'titulek' : 'popis';
-  const toolLabel = source.toolLabel || (/\bcodex\b/iu.test(primary.title) ? 'Codex' : /\bclaude code\b/iu.test(primary.title) ? 'Claude Code' : null);
+  const { workflow, status, availability } = primary.decision;
+  const { value, summary, title, importance, application, topic } = workflow;
+  const toolLabel = source.toolLabel || (/\bcodex\b/iu.test(primary.title) ? 'Codex' : /\bclaude code\b/iu.test(primary.title)
+    ? 'Claude Code' : source.platform === 'claude' ? 'Claude' : source.platform === 'chatgpt' ? 'ChatGPT' : null);
   return withFreshness({
-    id: group.id, title: primary.title, publishedAt: primary.publishedAt,
-    summary: null, detail: null, novelty: null, importance, application,
-    origin: 'official', sourceType: 'official', status, trust, dimensions, kind: primary.kind,
-    scoreReason: relevantWork ? `Hodnocení zohledňuje téma pro práci. Opírá se o ${textSource} zdroje.` : 'Hodnocení vychází z tématu a stáří zdroje.',
+    id: group.id, title, publishedAt: group.publishedAt,
+    summary, detail: null, novelty: null, importance, application,
+    origin: 'official', sourceType: 'official', status, trust: 86, kind: primary.kind,
+    dimensions: { practical: value, innovation: 45, time: value, work: value, freshness: 100 },
+    scoreReason: 'Hodnocení vychází z konkrétního pracovního postupu doloženého vydavatelem.',
     verification: 'Oficiální zdroj vydavatele',
-    eventDate: null, pricing: null, availability: null, region: null, tariff: null,
-    categories: [source.platform === 'claude' ? 'Claude a Anthropic' : 'ChatGPT a OpenAI'],
+    eventDate: null, pricing: null, availability, region: null, tariff: null,
+    categories: [...new Set([source.category ?? defaultCategories[source.platform], topic])],
     platforms: [...new Set(group.candidates.map(item => config.get(item.sourceId).platform))],
     toolLabel, sources: group.sources.filter(link => link.official),
     fingerprints: [...new Set(group.candidates.map(item => item.title))].slice(0, 8),
   }, now);
 }
 
-export async function collectNews(previous, { fetcher = globalThis.fetch, now = new Date(), config = newsSources, log = console.log } = {}) {
+export async function collectNews(previous, {
+  fetcher = globalThis.fetch, now = new Date(), config = newsSources, log = console.log, report, token,
+} = {}) {
   checkArchive(previous);
   const [feeds, ...repositories] = await Promise.all([
-    collectSources(config.filter(source => source.format === 'feed'), { now, fetcher, maxItemsPerSource: 20 }),
-    ...config.filter(source => source.format === 'github-releases').map(source => releaseCandidates(source, fetcher, now)),
+    collectSources(config.filter(source => source.format === 'feed'), {
+      now, fetcher, maxItemsPerSource: 20, richText: true, preserveFragment: true,
+    }),
+    ...config.filter(source => source.format === 'github-releases').map(source => releaseCandidates(source, fetcher, now, token)),
   ]);
   const internal = new Map(config.map(source => [source.id, source]));
   const allResults = [feeds, ...repositories];
@@ -163,22 +131,38 @@ export async function collectNews(previous, { fetcher = globalThis.fetch, now = 
       lastSuccessAt: source.ok ? checkedAt : previousChecks.get(source.id)?.lastSuccessAt ?? null,
     };
   });
-  const candidates = allResults.flatMap(result => result.candidates).filter(candidate => (
-    candidate.official && Date.parse(candidate.publishedAt) <= +now && usefulTopic(candidate)
-  )).map(candidate => ({ ...candidate, url: storyUrl(candidate.url) }));
-  const platforms = new Set(config.map(source => source.platform));
-  const groups = [...platforms].flatMap(platform => groupCandidates(
-    candidates.filter(candidate => internal.get(candidate.sourceId).platform === platform),
-    previous.items.filter(item => item.platforms.includes(platform)),
-  ));
+  const candidates = allResults.flatMap(result => result.candidates).flatMap(candidate => {
+    const timestamp = Date.parse(candidate.publishedAt);
+    const url = storyUrl(candidate.url);
+    if (!url || timestamp > +now || timestamp < +now - lookback) return [];
+    const source = internal.get(candidate.sourceId);
+    const decision = newsDecision(candidate, source);
+    report?.({ source: source.id, date: candidate.publishedAt, title: candidate.title, url, ...decision });
+    return decision.workflow ? [{ ...candidate, url, decision }] : [];
+  });
+  const groups = groupCandidates(candidates, previous.items, {
+    identifyUrl: storyUrl,
+    scopeFor: (item) => {
+      const source = internal.get(item.sourceId);
+      const platform = source?.platform ?? item.platforms?.[0];
+      return platform === 'other' ? source?.toolLabel ?? item.toolLabel : platform;
+    },
+  });
   const items = new Map(previous.items.map(item => [item.id, item]));
   for (const group of groups) {
     const existing = group.existing;
-    if (!existing) {
-      items.set(group.id, itemFor(group, internal, now));
-    } else if (group.hasNewSources) {
+    if (!existing?.summary) {
+      const item = itemFor(group, internal, now);
+      if (existing) {
+        item.publishedAt = existing.publishedAt;
+        item.platforms = [...new Set([...existing.platforms, ...item.platforms])];
+      }
+      items.set(group.id, item);
+    } else {
+      const platforms = [...new Set([...existing.platforms, ...group.candidates.map(item => internal.get(item.sourceId).platform)])];
+      if (!group.hasNewSources && platforms.length === existing.platforms.length) continue;
       items.set(group.id, {
-        ...existing, sources: group.sources,
+        ...existing, sources: group.sources, platforms,
         fingerprints: [...new Set([...(existing.fingerprints ?? [existing.title]), ...group.candidates.map(item => item.title)])].slice(0, 8),
       });
     }
@@ -191,7 +175,12 @@ export async function collectNews(previous, { fetcher = globalThis.fetch, now = 
 async function updateNews() {
   const probe = process.argv[2] === '--probe';
   if (process.argv.length > (probe ? 3 : 2)) throw new Error('Použití: node scripts/update-news.mjs [--probe]');
-  const archive = await collectNews(await readArchive());
+  const archive = await collectNews(await readArchive(), {
+    token: process.env.GITHUB_TOKEN,
+    report: probe ? ({ date, source, title, url, workflow, reason }) => {
+      console.log(`${date.slice(0, 10)} ${source} ${workflow ? 'PŘIJATO' : 'VYŘAZENO'} · ${title} · ${workflow?.title ?? reason} · ${url}`);
+    } : undefined,
+  });
   if (probe) return;
   const archiveFile = fileURLToPath(archivePath);
   const tempFile = archiveFile + '.' + randomUUID() + '.tmp';

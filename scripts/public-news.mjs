@@ -105,7 +105,7 @@ const readJson = async filename => JSON.parse(await readFile(filename, 'utf8'));
 export const readArchive = async (filename = archivePath) => checkArchive(await readJson(filename));
 
 export function storyUrl(url) {
-  const canonical = canonicalArticleUrl(url);
+  const canonical = canonicalArticleUrl(url, undefined, { preserveFragment: true });
   if (!canonical) return null;
   const equivalent = new URL(canonical);
   if (['www.openai.com', 'www.claude.com', 'www.anthropic.com', 'www.youtube.com'].includes(equivalent.hostname)) {
@@ -115,8 +115,9 @@ export function storyUrl(url) {
   if (equivalent.hostname === 'youtube.com' && equivalent.pathname === '/watch' && equivalent.searchParams.has('v')) {
     return 'https://youtube.com/watch?v=' + equivalent.searchParams.get('v');
   }
-  const hash = new URL(url).hash;
-  if (hash) equivalent.hash = hash;
+  if (equivalent.hostname === 'workspaceupdates.googleblog.com' && equivalent.searchParams.get('hl') === 'en') {
+    equivalent.searchParams.delete('hl');
+  }
   equivalent.pathname = equivalent.pathname.replace(/\/+$/u, '') || '/';
   return equivalent.href;
 }
@@ -146,6 +147,7 @@ function mergeNews(archive, editorial, now) {
     const { hidden, ...override } = editorial.overrides[item.id] ?? {};
     if (hidden) return [];
     const edited = { ...item, ...override };
+    if (edited.origin !== 'editorial' && !edited.summary) edited.archiveOnly = true;
     checkItem(edited, 'editorial.json změna ' + item.id);
     const refreshed = withFreshness(edited, now);
     if (override.score != null) refreshed.score = override.score;
@@ -173,13 +175,14 @@ export async function readPublicNews({ archiveFile = archivePath, editorialFile 
   const [archive, editorial] = await Promise.all([readArchive(archiveFile), readJson(editorialFile).then(checkEditorial)]);
   const { items, articleAliases } = mergeNews(archive, editorial, now);
   assert(items.length > 0, 'veřejný přehled je prázdný');
+  const current = items.filter(item => !item.archiveOnly);
   const total = newsSources.length;
   const ok = sourceInfo(archive).filter(source => source.ok).length;
   const today = pragueDate.format(now);
   return {
-    items, articleAliases, updatedAt: archive.lastCheckedAt, lastPublishedAt: items[0].publishedAt,
+    items, articleAliases, updatedAt: archive.lastCheckedAt, lastPublishedAt: current[0]?.publishedAt ?? null,
     sourceHealth: { total, ok }, lastRunStatus: archive.lastCheckedAt && (ok === total ? 'ok' : 'partial'),
-    dailyCount: items.filter(item => (item.publishedAt.includes('T') ? pragueDate.format(new Date(item.publishedAt)) : item.publishedAt) === today).length,
+    dailyCount: current.filter(item => (item.publishedAt.includes('T') ? pragueDate.format(new Date(item.publishedAt)) : item.publishedAt) === today).length,
     editorReady: false, mode: 'pages', scheduleEnabled: true,
   };
 }

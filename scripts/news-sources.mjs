@@ -5,6 +5,11 @@ const videoAndFeeds = new Map([
   ['claude-resources', { platform: 'claude' }],
   ['claude-youtube', { platform: 'claude' }],
   ['openai-youtube', { platform: 'chatgpt' }],
+  ['autodesk-aec', {
+    platform: 'other', toolLabel: 'Autodesk AEC', category: 'Revit, AutoCAD, BIM a stavebnictví',
+    publicUrl: 'https://www.autodesk.com/blogs/aec/',
+    titlePattern: /\b(?:Revit|Dynamo|Autodesk Assistant|(?:Autodesk|BIM) Content Catalog)\b/iu,
+  }],
 ]);
 
 const releaseFeeds = new Map([
@@ -12,15 +17,49 @@ const releaseFeeds = new Map([
   ['openai-codex', { repository: 'openai/codex', platform: 'chatgpt', toolLabel: 'Codex' }],
 ]);
 
-export const newsSources = catalog.flatMap((source) => {
-  if (videoAndFeeds.has(source.id)) return { ...source, ...videoAndFeeds.get(source.id), format: 'feed' };
-  const release = releaseFeeds.get(source.id);
-  if (!release) return [];
-
-  // The releases API gives the publication date even for an edited release.
-  return {
-    ...source, ...release, format: 'github-releases',
-    url: `https://api.github.com/repos/${release.repository}/releases?per_page=30`,
-    publicUrl: `https://github.com/${release.repository}/releases`,
-  };
+// The releases API gives the publication date even for an edited release.
+const githubReleases = ({ repository, ...source }) => ({
+  ...source, repository, format: 'github-releases',
+  url: `https://api.github.com/repos/${repository}/releases?per_page=30`,
+  publicUrl: `https://github.com/${repository}/releases`,
 });
+
+const workspaceUpdates = 'https://workspaceupdates.googleblog.com';
+const workspaceFeed = (id, label, toolLabel, priority) => ({
+  id, name: `Google Workspace Updates · ${label}`, toolLabel, category: 'Gemini a Google',
+  priority, official: true, enabled: true, platform: 'other', kind: 'news', format: 'feed',
+  url: `${workspaceUpdates}/feeds/posts/default/-/${encodeURIComponent(label)}?alt=rss`,
+  publicUrl: `${workspaceUpdates}/search/label/${encodeURIComponent(label)}`,
+});
+
+export const newsSources = [
+  ...catalog.flatMap((source) => {
+    if (videoAndFeeds.has(source.id)) return { ...source, ...videoAndFeeds.get(source.id), format: 'feed' };
+    const release = releaseFeeds.get(source.id);
+    return release ? githubReleases({ ...source, ...release }) : [];
+  }),
+  {
+    id: 'microsoft-copilot', name: 'Microsoft Copilot Blog', toolLabel: 'Microsoft Copilot',
+    category: 'Microsoft Copilot', priority: 94, official: true, enabled: true,
+    platform: 'other', kind: 'news', format: 'feed',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=microsoft-copilot-blog',
+    publicUrl: 'https://techcommunity.microsoft.com/category/microsoft-copilot',
+  },
+  {
+    id: 'microsoft-excel', name: 'Microsoft Excel Blog', toolLabel: 'Excel',
+    category: 'Excel a kancelářské aplikace', priority: 93, official: true, enabled: true,
+    platform: 'other', kind: 'news', format: 'feed',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=excelblog',
+    publicUrl: 'https://techcommunity.microsoft.com/category/microsoft365/blog/excelblog',
+  },
+  workspaceFeed('google-workspace-gemini', 'Gemini', 'Gemini', 91),
+  workspaceFeed('google-workspace-drive', 'Google Drive', 'Google Drive', 92),
+  workspaceFeed('google-workspace-sheets', 'Google Sheets', 'Google Sheets', 92),
+  githubReleases({
+    id: 'n8n-releases', name: 'n8n · vydání', toolLabel: 'n8n', category: 'Automatizace',
+    priority: 90, official: true, enabled: true, platform: 'other', kind: 'tool',
+    repository: 'n8n-io/n8n',
+    releaseTagPattern: /^n8n@\d+\.\d+\.\d+$/u,
+    releaseBodyPattern: /^### Features\s*$/imu,
+  }),
+];

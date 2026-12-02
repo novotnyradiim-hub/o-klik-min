@@ -96,13 +96,13 @@ function feedLink(entry) {
   return /^https?:\/\//iu.test(guid) ? guid : "";
 }
 
-export function canonicalArticleUrl(input, base) {
+export function canonicalArticleUrl(input, base, { preserveFragment = false } = {}) {
   if (typeof input !== "string" || !input || input.length > 2000) return null;
   try {
     const url = new URL(input, base);
     if (url.protocol === "http:" && isAllowedFeedUrl("https://" + url.hostname)) url.protocol = "https:";
     if (url.protocol !== "https:" || url.port || url.username || url.password || !isPublicHostname(url.hostname)) return null;
-    url.hash = "";
+    if (!preserveFragment) url.hash = "";
     for (const key of [...url.searchParams.keys()]) {
       if (/^(utm_.+|fbclid|gclid|msclkid|mc_cid|mc_eid|yclid|igshid|trk)$/iu.test(key)) url.searchParams.delete(key);
     }
@@ -133,9 +133,9 @@ function samePublisher(feedUrl, articleUrl) {
   ));
 }
 
-function feedItem(entry, source, now, richText) {
+function feedItem(entry, source, now, richText, preserveFragment) {
   const title = plainFeedText(tagText(entry, ["title", "atom:title", "rss:title"]), 240);
-  const url = canonicalArticleUrl(feedLink(entry), source.url);
+  const url = canonicalArticleUrl(feedLink(entry), source.url, { preserveFragment });
   let date = plainFeedText(tagText(entry, ["pubDate", "published", "atom:published", "dc:date", "date"]), 100);
   if (!date) date = plainFeedText(tagText(entry, ["updated", "atom:updated"]), 100);
   const timestamp = Date.parse(date);
@@ -144,7 +144,7 @@ function feedItem(entry, source, now, richText) {
   const contentTags = ["content:encoded", "content", "atom:content"];
   const description = plainFeedText(tagText(entry, richText ? [...contentTags, ...previewTags] : [...previewTags, ...contentTags]), 1700);
   if (topicFiltered.has(source.id) && !aiTopics.test(title + " " + description)) return null;
-  if (source.id === "autodesk-aec" && !aiTopics.test(title + " " + description) && !technicalWork.test(title)) return null;
+  if (source.id === "autodesk-aec" && !(source.titlePattern?.test(title) ?? (aiTopics.test(title + " " + description) || technicalWork.test(title)))) return null;
   const candidate = {
     title, url, description,
     publishedAt: new Date(timestamp).toISOString(),
@@ -184,13 +184,15 @@ function* entriesIn(xml) {
   }
 }
 
-export function parseFeed(xml, source, { now = new Date(), maxItemsPerSource = 12, richText = false } = {}) {
+export function parseFeed(xml, source, {
+  now = new Date(), maxItemsPerSource = 12, richText = false, preserveFragment = false,
+} = {}) {
   if (typeof xml !== "string" || xml.length > MAX_FEED_BYTES || !feedRoot(xml)) throw new Error("Odpověď nemá formát RSS nebo Atom.");
   const candidates = [];
   const seen = new Set();
   for (const entry of entriesIn(xml)) {
     if (entry.length > 150_000) continue;
-    const candidate = feedItem(entry, source, now, richText);
+    const candidate = feedItem(entry, source, now, richText, preserveFragment);
     if (!candidate || seen.has(candidate.url)) continue;
     seen.add(candidate.url);
     candidates.push(candidate);
@@ -286,7 +288,7 @@ async function fetchFeed(source, options) {
 
 export async function collectSources(sources, {
   fetcher = globalThis.fetch, now = new Date(), allowHosts, offset = 0,
-  maxItemsPerSource = 12, maxSources = 12, concurrency = 4, richText = false,
+  maxItemsPerSource = 12, maxSources = 12, concurrency = 4, richText = false, preserveFragment = false,
 } = {}) {
   const queue = sources.filter(({ enabled }) => enabled).sort((a, b) => b.priority - a.priority || asciiCompare(a.id, b.id));
   const start = queue.length ? ((Math.floor(offset) % queue.length) + queue.length) % queue.length : 0;
@@ -303,7 +305,7 @@ export async function collectSources(sources, {
         const resolvedSource = url === source.url ? source : {
           ...source, url, official: Boolean(source.official) && samePublisher(source.url, url),
         };
-        const candidates = parseFeed(xml, resolvedSource, { now, maxItemsPerSource: limit, richText });
+        const candidates = parseFeed(xml, resolvedSource, { now, maxItemsPerSource: limit, richText, preserveFragment });
         results[index] = {
           candidates, health: { id: source.id, ok: true, lastSuccessAt: new Date(now).toISOString(), lastError: null, count: candidates.length },
         };
@@ -354,16 +356,18 @@ function stableId(url) {
   return "p-" + hash.toString(16).padStart(16, "0");
 }
 
-function uniqueSources(sources) {
+function uniqueSources(sources, identifyUrl = canonicalArticleUrl) {
   const byUrl = new Map();
   for (const source of sources) {
-    const url = canonicalArticleUrl(source.url);
+    const url = identifyUrl(source.url);
     if (url && (!byUrl.has(url) || source.official)) byUrl.set(url, { name: source.name, url, official: Boolean(source.official) });
   }
   return [...byUrl.values()].sort((a, b) => Number(b.official) - Number(a.official));
 }
 
-export function groupCandidates(candidates, previousItems = []) {
+export function groupCandidates(candidates, previousItems = [], {
+  identifyUrl = canonicalArticleUrl, scopeFor = () => '',
+} = {}) {
   const groups = new Map();
   const byUrl = new Map();
   const byTerm = new Map();
@@ -378,34 +382,40 @@ export function groupCandidates(candidates, previousItems = []) {
     }
   };
   const matchingGroup = (reference) => {
-    if (reference.kind === "video") return null;
+    if (reference.kind === "video" || reference.exactOnly) return null;
     let best;
     const checked = new Set();
     for (const term of reference.fingerprint.terms) {
       for (const row of byTerm.get(term) ?? []) {
         if (checked.has(row.serial) || (best && row.serial >= best.serial)) continue;
         checked.add(row.serial);
-        if (equivalent(reference, row)) best = row;
+        if (!row.exactOnly && reference.scope === row.scope && equivalent(reference, row)) best = row;
       }
     }
     return best?.group ?? null;
   };
   for (const existing of previousItems) {
     const group = {
-      id: existing.id, existing, candidates: [], sources: uniqueSources(existing.sources ?? []),
+      id: existing.id, existing, candidates: [], sources: uniqueSources(existing.sources ?? [], identifyUrl),
       publishedAt: existing.publishedAt, priority: 0,
     };
     for (const source of group.sources) byUrl.set(source.url, group);
     for (const title of existing.fingerprints ?? [existing.title]) {
-      if (title) indexReference(group, { fingerprint: fingerprint(title), timestamp: Date.parse(existing.publishedAt), kind: existing.kind });
+      if (title) indexReference(group, {
+        fingerprint: fingerprint(title), timestamp: Date.parse(existing.publishedAt), kind: existing.kind,
+        scope: scopeFor(existing), exactOnly: /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/tag\//u.test(group.sources[0]?.url ?? ''),
+      });
     }
   }
 
   const ordered = [...candidates].sort((a, b) => b.priority - a.priority || asciiCompare(b.publishedAt, a.publishedAt) || asciiCompare(a.url, b.url));
   for (const candidate of ordered) {
-    const url = canonicalArticleUrl(candidate.url);
+    const url = identifyUrl(candidate.url);
     if (!url) continue;
-    const reference = { fingerprint: fingerprint(candidate.title), timestamp: Date.parse(candidate.publishedAt), kind: candidate.kind };
+    const reference = {
+      fingerprint: fingerprint(candidate.title), timestamp: Date.parse(candidate.publishedAt), kind: candidate.kind,
+      scope: scopeFor(candidate), exactOnly: Boolean(candidate.version),
+    };
     let group = byUrl.get(url) ?? matchingGroup(reference);
     if (!group) group = { id: stableId(url), existing: null, candidates: [], sources: [], publishedAt: candidate.publishedAt, priority: 0 };
     groups.set(group.id, group);
@@ -421,7 +431,7 @@ export function groupCandidates(candidates, previousItems = []) {
     group.sources = uniqueSources([
       ...group.sources,
       ...group.candidates.map((candidate) => ({ name: candidate.sourceName, url: candidate.url, official: candidate.official })),
-    ]);
+    ], identifyUrl);
     group.hasNewSources = group.sources.some((source) => !previousUrls.has(source.url));
   }
   const editorialTime = (group) => {
