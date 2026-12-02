@@ -70,6 +70,9 @@ jobs:
                 git show "$parent:video-guides.json" > data/video-guides.json
                 echo "videos=true" >> "$GITHUB_OUTPUT"
               fi
+              if git cat-file -e "$parent:weekly.json" 2>/dev/null; then
+                git show "$parent:weekly.json" > data/weekly-history.json
+              fi
               echo "parent=$parent" >> "$GITHUB_OUTPUT"
               ;;
             2)
@@ -132,6 +135,7 @@ jobs:
           test -s dist/data/digest.json
           test -s dist/data/github-trends.json
           test -s dist/data/video-guides.json
+          test -s dist/data/weekly.json
 
       - name: Nahrát sestavený web
         uses: actions/upload-pages-artifact@v5.0.0
@@ -166,11 +170,14 @@ jobs:
               git ls-tree "$ARCHIVE_PARENT" -- "$name"
             fi
           }
-          if [[ "$REFRESH_OUTCOME" == success || "$TRENDS_OUTCOME" == success || "$VIDEOS_OUTCOME" == success ]]; then
+          weekly_blob=$(git hash-object -w dist/data/weekly.json)
+          old_weekly_blob=$(git rev-parse --verify "${ARCHIVE_PARENT}:weekly.json" 2>/dev/null || true)
+          if [[ "$weekly_blob" != "$old_weekly_blob" || "$REFRESH_OUTCOME" == success || "$TRENDS_OUTCOME" == success || "$VIDEOS_OUTCOME" == success ]]; then
             news_blob=$(git hash-object -w data/news.json)
             tree=$(
               {
                 printf '100644 blob %s\tnews.json\n' "$news_blob"
+                printf '100644 blob %s\tweekly.json\n' "$weekly_blob"
                 optional_entry github-trends.json "$TRENDS_OUTCOME"
                 optional_entry video-guides.json "$VIDEOS_OUTCOME"
               } | git mktree

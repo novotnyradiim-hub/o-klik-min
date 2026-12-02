@@ -44,3 +44,11 @@ V repozitáři nastavte **Settings → Pages → Build and deployment → Source
 Ruční sběr spustíte přes **Actions → Publikace a novinky → Run workflow → main → Run workflow**. Úspěch ověřte v běhu a na webu podle času **Poslední úspěšná kontrola zdrojů**. Samostatně se zobrazuje datum poslední přidané zprávy.
 
 Ve stejném chatu v Codexu použijte „Uprav v O klik míň [změna] a publikuj ji.“ Při publikaci načtěte aktuální `origin/main`, zachovejte místní rozpracované změny, ověřte sestavení a testy, commitněte, pushněte a ověřte konkrétní běh i veřejný web. Příkaz „Aktualizuj novinky teď“ znamená ruční sběr a ověření výsledku online.
+
+## Praktické ukázky a týdenní vydání
+
+Praktické ukázky patří v `data/editorial.json` pod `tryIt` do konkrétního článku nebo jeho redakčního přepisu v `overrides`. Přidejte odhad v minutách, úkol, vstupy, nejvýše tři kroky, odkaz na ověřený zdroj a způsob kontroly výsledku. Jsou-li potřeba, přidejte `prompt`, odkaz na ukázkový soubor `input` nebo jeden `related` s typem `work` či `tip` a existujícím ID. Krátká dostupnost se zdrojem, volitelným štítkem a daty oznámení, zpřístupnění či zavádění patří pod `availabilityInfo`.
+
+Výběr vydání upravíte v `data/weekly-editorial.json` pod datem pondělí daného týdne. `publishedAt` je skutečné datum vydání. `intro` je volitelná úvodní věta, `news` vybírá nejvýše tři ID článků z daného týdne a `tip` jedno ID existujícího tipu. K položce můžete přidat `why` s vysvětlením přínosu. Chybějící výběr se doplní automaticky z dostupných dat. Pokud se dvě zprávy o stejné změně nespojí podle zdroje, názvu či funkce, přiřaďte jim stejné `editionKey` v redakčních datech.
+
+Automatický výběr používá právě uzavřený český týden podle poslední úspěšné kontroly zdrojů. Pokud pro něj nemá vhodný obsah, zůstane poslední vydání s původním datem. Větev `news-history` uchovává soubor `weekly.json` se zveřejněnými vydáními. Každé má vlastní odkaz ve tvaru `/o-klik-min/#tyden/RRRR-MM-DD`. Náhled veřejného webu s vydáním vytvoří `npm run build:pages`.

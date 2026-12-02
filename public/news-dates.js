@@ -8,7 +8,7 @@ export function pragueDay(value) {
   return Number.isFinite(date.valueOf()) ? pragueDate.format(date) : '';
 }
 
-function daysFrom(day, offset) {
+export function daysFrom(day, offset) {
   const date = new Date(day);
   date.setUTCDate(date.getUTCDate() + offset);
   return date.toISOString().slice(0, 10);

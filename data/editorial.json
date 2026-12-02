@@ -53,7 +53,32 @@
         "other"
       ],
       "toolLabel": "IBM Granite Docling",
-      "sourceType": "official"
+      "sourceType": "official",
+      "availabilityInfo": {
+        "label": "Veřejná ukázka",
+        "summary": "Veřejná ukázka od IBM na Hugging Face.",
+        "sourceUrl": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+        "releasedAt": "2026-11-30"
+      },
+      "tryIt": {
+        "minutes": 5,
+        "task": "Převeď srovnávací tabulku z veřejného PDF na Markdown.",
+        "needs": "Veřejný Docling Technical Report a ukázka IBM na Hugging Face.",
+        "steps": [
+          "Otevři technickou zprávu a ulož stranu 5 s tabulkou Table 1 jako samostatné PDF, případně udělej snímek stránky.",
+          "V ukázce Granite Docling nahraj soubor a klikni na Convert.",
+          "V náhledu najdi Table 1. Pokud chceš výsledek dál zpracovat, stáhni ho přes Download."
+        ],
+        "source": {
+          "label": "Otevřít ukázku IBM",
+          "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground"
+        },
+        "input": {
+          "label": "Stáhnout veřejné PDF z arXiv",
+          "url": "https://arxiv.org/pdf/2408.09869v5"
+        },
+        "check": "Porovnej záhlaví a desetinná čísla s PDF. U Intel Xeon při 16 vláknech zkontroluj hodnotu 1,57 strany za sekundu pro pypdfium."
+      }
     },
     {
       "id": "editorial-office-in-copilot",
@@ -114,7 +139,12 @@
         "other"
       ],
       "toolLabel": "Microsoft 365 Copilot",
-      "sourceType": "official"
+      "sourceType": "official",
+      "availabilityInfo": {
+        "summary": "Pro agenta Excel je potřeba licence Microsoft 365 Copilot a povolení ve firemním účtu.",
+        "sourceUrl": "https://support.microsoft.com/en-us/office/365-copilot-app/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot",
+        "announcedAt": "2026-11-17"
+      }
     },
     {
       "id": "editorial-revit-assistant-november",
@@ -620,7 +650,33 @@
         "claude"
       ],
       "toolLabel": "Claude",
-      "sourceType": "official"
+      "sourceType": "official",
+      "availabilityInfo": {
+        "label": "Team a Enterprise",
+        "summary": "Beta pro způsobilé organizace Team a Enterprise po zapnutí vlastníkem.",
+        "sourceUrl": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+        "announcedAt": "2026-11-30"
+      },
+      "tryIt": {
+        "minutes": 5,
+        "task": "Nech Claude v projektu připravit otázky k poptávce a kostru nabídky ve dvou vláknech.",
+        "needs": "Claude Team nebo Enterprise s betou Project coordinator zapnutou vlastníkem organizace. Zadání níže obsahuje smyšlené údaje.",
+        "steps": [
+          "V Claude otevři Projects a v kartě Chat založ nový projekt.",
+          "Do hlavního chatu projektu vlož zkopírovaný prompt.",
+          "Otevři obě vlákna a porovnej výstupy se zadáním."
+        ],
+        "source": {
+          "label": "Postup zapnutí a založení projektu od Anthropic",
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+        },
+        "prompt": "Založ dvě samostatná vlákna a spusť je souběžně. Společný podklad: zákazník poptává 12 m prosklené příčky a jedny dveře. Podklady neuvádějí výšku příčky, typ zasklení ani termín montáže. Vlákno 1: sepiš chybějící údaje a otázky k nacenění. Vlákno 2: připrav stručnou kostru nabídky s potvrzeným rozsahem a otevřenými body. Cenu, výšku ani termín nedoplňuj odhadem.",
+        "check": "V projektu najdeš dvě různá vlákna. Nabídka uvádí 12 m a jedny dveře, chybějící údaje označuje k doplnění a neobsahuje odhad ceny.",
+        "related": {
+          "type": "work",
+          "id": "quote-check"
+        }
+      }
     },
     {
       "id": "editorial-claude-unified-plugins",
@@ -664,7 +720,14 @@
         "claude"
       ],
       "toolLabel": "Claude",
-      "sourceType": "official"
+      "sourceType": "official",
+      "availabilityInfo": {
+        "label": "Postupné zavádění",
+        "summary": "Zavádění pro Claude Team od 30. listopadu. Enterprise má následovat v dalších týdnech.",
+        "sourceUrl": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
+        "announcedAt": "2026-11-30",
+        "rolloutAt": "2026-11-30"
+      }
     },
     {
       "id": "editorial-claude-skills-over-mcp",
@@ -749,7 +812,30 @@
       "score": 69,
       "platforms": ["other"],
       "toolLabel": "Microsoft 365 Copilot",
-      "sourceType": "official"
+      "sourceType": "official",
+      "availabilityInfo": {
+        "summary": "Microsoft od 1. prosince nabízí samostatnou licenci Copilot. Dostupnost v ČR zatím nepotvrzena.",
+        "uncertain": true,
+        "sourceUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-the-availability-of-copilot/4578077",
+        "announcedAt": "2026-12-01",
+        "releasedAt": "2026-12-01"
+      },
+      "tryIt": {
+        "minutes": 5,
+        "task": "Vytvoř v Excel Agentovi výkaz se vzorci a ověř přepočet po změně množství.",
+        "needs": "Přihlášený účet s licencí Microsoft 365 Copilot a přístupem k agentovi Excel. Vzorová čísla jsou v promptu.",
+        "steps": [
+          "V aplikaci Microsoft 365 Copilot vyber agenta Excel a vlož zkopírovaný prompt.",
+          "Otevři vytvořený sešit v Excelu a ověř, že sloupce a součet obsahují vzorce.",
+          "Změň množství dveří ze 2 na 3."
+        ],
+        "source": {
+          "label": "Návod pro práci s agentem Excel od Microsoftu",
+          "url": "https://support.microsoft.com/en-us/office/365-copilot-app/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot"
+        },
+        "prompt": "Vytvoř sešit Excel s tabulkou Položka, Množství, Jednotková cena v Kč a Cena celkem v Kč. Použij dvě zkušební položky: Příčka, 12, 1500 a Dveře, 2, 4500. Cenu položky vypočítej vzorcem množství × jednotková cena, pod tabulku dej součet obou cen pomocí vzorce. Použij běžné číselné buňky s měnou Kč a vynech DPH.",
+        "check": "Původní celková cena je 27 000 Kč. Po změně množství dveří na 3 musí vzorec vrátit 31 500 Kč."
+      }
     },
     {
       "id": "editorial-google-workspace-mcp-drive",

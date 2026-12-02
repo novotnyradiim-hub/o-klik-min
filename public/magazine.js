@@ -1,3 +1,4 @@
+import { availabilityLabel } from './availability.js';
 import { extensions } from './extensions.js';
 import { githubProjects, formatGitHubStars } from './github-content.js';
 import { inNewsPeriod, newsPeriod, pragueDay } from './news-dates.js';
@@ -84,7 +85,7 @@ export function featuredStory(items, now = new Date()) {
     || verified.toSorted(publicationOrder)[0];
 }
 
-export function createMagazine({ state, escape, date, time, ranked, score, storyLink, icon, safeHttpsUrl, modern }) {
+export function createMagazine({ state, escape, date, time, ranked, score, storyLink, icon, safeHttpsUrl, modern, weeklyLink, weeklyRange }) {
   const currentStories = () => modern().filter(item => !item.archiveOnly);
   const platformFit = (platforms) => platforms.length > 0 && (state.magazinePlatform === 'all' || platforms.includes(state.magazinePlatform));
   const labels = (platforms) => platforms.map((platform) => `<span class="mag-provider" data-provider="${platform}">${platformNames[platform]}</span>`).join('');
@@ -127,7 +128,8 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
       video && { label: 'Video návod', title: video.title, href: safeHttpsUrl(video.url), symbol: 'video' },
     ].filter(Boolean);
 
-    if (!links.length) return '<div data-mag-clicks hidden></div>';
+    const latest = state.weekly?.items[0];
+    if (!links.length && !latest) return '<div data-mag-clicks hidden></div>';
     return `<section class="mag-clicks" data-mag-clicks aria-labelledby="mag-clicks-title">
       <div class="mag-clicks-inner">
         <h2 id="mag-clicks-title">Stojí za klik</h2>
@@ -141,6 +143,7 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
             ${icon('chevron', 'mag-click-arrow')}
           </a>`).join('')}
         </div>
+        ${latest ? `<a class="mag-weekly-link" href="${weeklyLink(latest)}">${icon('calendar')}<span>Týden za 3 minuty</span><span class="mag-weekly-range">${escape(weeklyRange(latest))}</span>${icon('chevron')}</a>` : ''}
       </div>
     </section>`;
   }
@@ -176,7 +179,7 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
     const sourceType = item.sourceType === 'community' ? 'Komunitní tip' : item.sourceType === 'official' || source?.official ? 'Oficiální zdroj' : '';
     return `<article class="mag-story" data-story-id="${escape(item.id)}">
       <div class="mag-card-copy mag-list-copy">
-        <div class="mag-card-meta">${storyLabels(item)}<time datetime="${escape(item.publishedAt)}">${escape(date(item.publishedAt))}</time></div>
+        <div class="mag-card-meta">${storyLabels(item)}<time datetime="${escape(item.publishedAt)}">${escape(date(item.publishedAt))}</time>${availabilityLabel(item) ? `<span class="mag-availability-tag">${escape(availabilityLabel(item))}</span>` : ''}</div>
         <h2><a href="${storyLink(item)}">${escape(item.title)}</a></h2>
         <p>${escape(storyBenefit(item))}</p>
         ${sourceUrl ? `<div class="meta">${sourceType ? `<span>${sourceType} · </span>` : ''}<a class="text-link" href="${escape(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(source.name || 'Původní zdroj')}</a></div>` : ''}

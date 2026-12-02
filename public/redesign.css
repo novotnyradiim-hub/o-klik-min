@@ -590,3 +590,64 @@
 @media (prefers-reduced-motion: reduce) {
   .mag-hero :is(.mag-cta, .mag-hero-link), .brand-header .brand-nav a, .mag-video-link { transition: none; }
 }
+
+.brand-header-actions { display: flex; gap: 2px; }
+.brand-header-actions .icon-button { min-width: 44px; min-height: 44px; color: var(--ink); }
+.brand-header-actions .icon-button:hover,
+.brand-header-actions a[aria-current='page'] { color: var(--accent); }
+
+.mag-weekly-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 44px;
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 1px solid #d5c3f43b;
+  color: #ffe1be;
+  font-weight: 650;
+}
+.mag-weekly-link:hover { color: #fff0df; }
+.mag-weekly-range { color: #ded3eb; font-size: .85rem; font-weight: 450; }
+.mag-weekly-link .icon { width: 17px; height: 17px; flex-shrink: 0; }
+.mag-weekly-link:focus-visible { outline-color: #ffe1be; }
+.mag-weekly { max-width: 760px; }
+.mag-weekly .mag-detail-head > .meta { font-size: .88rem; }
+.mag-weekly .mag-detail-section h2 a:hover { color: var(--accent); }
+.mag-weekly .mag-detail-section > .meta { margin-bottom: 5px; }
+.mag-weekly > .mag-steps { margin-top: 18px; }
+
+.mag-article-availability { display: grid; gap: 5px; max-width: 70ch; margin-top: 15px; color: var(--muted); font-size: .9rem; }
+.mag-article-availability p { margin: 0; }
+.mag-article-availability .text-link { margin-inline-start: .35rem; }
+.mag-article-availability dl { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.mag-article-availability dl div { display: flex; gap: 6px; }
+.mag-article-availability dd { margin: 0; }
+.mag-availability-tag { color: var(--muted); font-size: .8rem; }
+.news-card > .mag-availability-tag { justify-self: start; }
+.mag-news-grid .mag-score-value { color: var(--ink); font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+.mag-exercise .steps { margin-block: 10px; }
+.mag-exercise .mag-secondary { margin-block: 8px; }
+.mag-exercise .source-links { margin-top: 10px; }
+
+#site-search { margin-bottom: 8px; }
+#site-search-status { margin-bottom: 8px; }
+.site-search-group { border-top: 1px solid var(--line); padding-block: 10px; }
+.site-search-group h3 { margin: 0 0 6px; color: var(--muted); font-size: .86rem; }
+.site-search-group ul { list-style: none; padding: 0; margin: 0; }
+.site-search-group li { padding: 7px 4px; }
+.site-search-group a { color: var(--ink); font-weight: 680; }
+.site-search-group a:hover { color: var(--accent); }
+.site-search-group p { margin: 2px 0 0; color: var(--muted); font-size: .87rem; }
+
+@media (min-width: 681px) and (max-width: 850px) {
+  .brand-header-inner, .brand-nav { gap: 10px; }
+}
+
+@media (max-width: 680px) {
+  .brand-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .brand-header-actions { grid-area: 1 / 2; }
+  .brand-nav { grid-row: 2; grid-column: 1 / -1; }
+  .mag-weekly-link { margin-top: 2px; }
+}
