@@ -289,14 +289,14 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
   function extensionsPage() {
     const visible = extensions.filter((item) => platformFit([item.tool]));
     return `<section class="mag-collection" aria-labelledby="rozsireni-heading">
-      ${sectionOpening('rozsireni-heading', 'Rozšíření', 'Rozšíření učí ChatGPT a Claude nové postupy nebo je propojí s dalšími službami.')}
+      ${sectionOpening('rozsireni-heading', 'Rozšíření', 'Pluginy sdružují nástroje, Skills popisují opakovatelné postupy a aplikace či konektory propojí ChatGPT nebo Claude s dalšími službami.')}
       ${sectionFilter()}
       <div class="mag-list">${visible.map((item) => row({ route: 'rozsireni', item, meta: extensionTags(item), summary: item.description })).join('')}</div>
       ${visible.length ? '' : '<p class="mag-empty" role="status">Pro tento nástroj zatím nemáme ověřené rozšíření.</p>'}
     </section>`;
   }
 
-  const extensionTags = (item) => `${labels([item.tool])}<span class="mag-card-status">${escape(item.type)}</span>`;
+  const extensionTags = (item) => `${labels([item.tool])}<span class="mag-provider">${escape(item.type)}</span>`;
   function extensionDetail(id) {
     const back = backLink('rozsireni', 'Všechna rozšíření');
     const item = extensions.find((extension) => extension.id === id);

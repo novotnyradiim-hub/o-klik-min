@@ -1,10 +1,10 @@
-const checkedAt = '2026-12-01';
+const checkedAt = '2026-12-02';
 
 export const extensions = [
   {
     id: 'chatgpt-sharepoint',
     tool: 'chatgpt',
-    type: 'Aplikace',
+    type: 'Připojená aplikace',
     title: 'SharePoint a pracovní OneDrive',
     description: 'Najdi podklady k zakázce nebo zápis z porady ve firemním SharePointu a nech si k odpovědi připojit odkazy na dokumenty.',
     example: 'Najdi poslední zápis z porady k zakázce Nová hala. Vypiš otevřené úkoly, odpovědné osoby a připoj odkaz na zápis.',
@@ -20,14 +20,14 @@ export const extensions = [
   {
     id: 'chatgpt-google-drive',
     tool: 'chatgpt',
-    type: 'Aplikace',
+    type: 'Připojená aplikace',
     title: 'Google Drive v ChatGPT',
     description: 'Vytáhni úkoly z posledního zápisu v Google Docs nebo si nech porovnat dva přístupné soubory v Disku.',
     example: 'Ze zápisu „Pondělní porada“ vypiš úkoly a termíny. U každého úkolu přidej odkaz na původní dokument.',
-    where: 'Nastavení → Pluginy → Google Drive',
+    where: 'Pluginy nebo Aplikace → Google Drive',
     permissions: 'Rozhodují oprávnění připojeného účtu a nastavení obou organizací. Úprava nebo sdílení souborů vyžadují dodatečná oprávnění.',
     steps: [
-      'V nastavení pluginů vyber Google Drive a spusť připojení účtu.',
+      'V nabídce Pluginy nebo Aplikace vyhledej Google Drive a zvol připojení účtu.',
       'Vyber pracovní účet a zkontroluj, ke kterým údajům a akcím žádá aplikace přístup.',
       'V konverzaci požádej o úkoly z konkrétního dokumentu a připojení odkazu na zdroj.',
     ],
@@ -36,7 +36,7 @@ export const extensions = [
   {
     id: 'chatgpt-workspace-skills',
     tool: 'chatgpt',
-    type: 'Skills',
+    type: 'Skill',
     title: 'Opakovatelný postup jako Skill',
     description: 'Ulož pravidla pro zápis z porady nebo kontrolu technického listu. ChatGPT je může znovu použít u stejného typu úkolu.',
     example: 'Vytvoř Skill, který z poznámek z porady vždy připraví zápis se stejnými částmi: rozhodnutí, úkoly, termíny a otevřené otázky.',
@@ -68,7 +68,7 @@ export const extensions = [
   {
     id: 'chatgpt-custom-mcp',
     tool: 'chatgpt',
-    type: 'MCP',
+    type: 'Aplikace přes MCP',
     title: 'Vlastní aplikace přes MCP',
     description: 'Připoj schválenou interní službu, třeba vyhledávání ve firemním katalogu, když vhodná aplikace v katalogu chybí.',
     example: 'Po připojení schváleného katalogu se zeptej na rozměry konkrétního výrobku a nech ChatGPT připojit odkaz na technický list.',
@@ -100,7 +100,7 @@ export const extensions = [
   {
     id: 'claude-skills',
     tool: 'claude',
-    type: 'Skills',
+    type: 'Skill',
     title: 'Skills pro vlastní šablony',
     description: 'Nauč Claude zapisovat zjištěné závady, vytvářet kontrolní seznamy nebo chystat prezentace podle opakovaného postupu.',
     example: 'Připrav Skill, který z poznámek z kontroly stavby vyplní kontrolní seznam s místem závady, popisem a termínem opravy.',
@@ -132,7 +132,7 @@ export const extensions = [
   {
     id: 'claude-interactive-connectors',
     tool: 'claude',
-    type: 'Konektor',
+    type: 'Interaktivní konektor',
     title: 'Interaktivní konektory v Claude',
     description: 'Podporovaná služba se může otevřít vedle konverzace. Výsledek pak prověříš přímo v jejím rozhraní.',
     example: 'Požádej Claude, aby přes podporovaný konektor zobrazil otevřené úkoly k projektu. V panelu zkontroluj termíny a odpovědné osoby.',
@@ -148,7 +148,7 @@ export const extensions = [
   {
     id: 'claude-remote-mcp',
     tool: 'claude',
-    type: 'MCP',
+    type: 'Konektor přes MCP',
     title: 'Vlastní vzdálený MCP konektor',
     description: 'Připoj schválený firemní nástroj, který má vlastní vzdálený MCP server. Claude pak může používat jeho povolené funkce.',
     example: 'Připoj schválenou znalostní bázi týmu a požádej Claude, aby dohledal aktuální postup reklamace a připojil odkaz na příslušný dokument.',
