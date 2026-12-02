@@ -1,10 +1,11 @@
-import { createGlobe, initialLongitude, projectCzechia } from './globe-render.js';
+import { initialLongitude, projectCzechia } from './globe-render.js';
+import { createGlobeWebGL } from './globe-webgl.js';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const slowDevice = navigator.connection?.saveData === true
   || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 2)
   || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 3);
-const lowerResolution = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 6)
+const lowerResolution = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 5)
   || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4);
 const mounts = new Map();
 let texturePromise;
@@ -12,17 +13,10 @@ let userPaused = false;
 
 function texture() {
   texturePromise ??= (async () => {
-    // Coastline mask from the public-domain Natural Earth 1:110m Land dataset (v5.1.2).
     const image = new Image();
-    image.src = new URL('./globe-land.png', import.meta.url).href;
+    image.src = new URL('./globe-coast-distance.png', import.meta.url).href;
     await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw Error('Canvas 2D');
-    context.drawImage(image, 0, 0);
-    return context.getImageData(0, 0, canvas.width, canvas.height);
+    return image;
   })();
   return texturePromise;
 }
@@ -36,15 +30,13 @@ function mount(host) {
   let disposed = false;
   let unavailable = false;
   let preparing = false;
-  let resolution = 0;
-  let frameCost = 0;
-  let draw;
+  let renderer;
+  const interval = lowerResolution ? 1000 / 30 : 1000 / 60;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'globe-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  const context = canvas.getContext('2d');
-  if (!context || slowDevice) return { update() {}, dispose() {} };
+  if (slowDevice || !window.WebGL2RenderingContext) return { update() {}, dispose() {} };
 
   const button = document.createElement('button');
   button.className = 'globe-control';
@@ -56,39 +48,40 @@ function mount(host) {
     return !disposed && visible && !document.hidden && !motion.matches && !unavailable;
   }
 
-  function currentResolution() {
+  function usePoster() {
+    unavailable = true;
+    update();
+  }
+
+  function draw() {
+    try { renderer.draw(longitude); }
+    catch { usePoster(); return; }
+    const marker = projectCzechia(longitude);
+    host.style.setProperty('--globe-marker-x', `${(marker.x * 100).toFixed(3)}%`);
+    host.style.setProperty('--globe-marker-y', `${(marker.y * 100).toFixed(3)}%`);
+    host.style.setProperty('--globe-marker-opacity', marker.opacity.toFixed(3));
+  }
+
+  function resizeCanvas() {
+    if (!renderer || unavailable || disposed) return;
     const width = Math.min(host.clientWidth, host.clientHeight || host.clientWidth);
-    const ratio = Math.min(lowerResolution ? 1.25 : 1.6, window.devicePixelRatio || 1);
-    return Math.max(240, Math.min(lowerResolution ? 640 : 832, Math.round(width * ratio / 8) * 8));
+    const ratio = Math.min(window.devicePixelRatio || 1, 3);
+    const limit = lowerResolution ? 1280 : 2560;
+    const size = Math.max(256, Math.min(limit, Math.round(width * ratio * 1.25 / 8) * 8));
+    if (canvas.width === size && canvas.height === size) return;
+    canvas.width = size;
+    canvas.height = size;
+    draw();
   }
 
   async function prepare() {
     if (preparing || !canAnimate()) return;
     preparing = true;
-    await new Promise((resolve) => {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(resolve, { timeout: 800 });
-      else window.setTimeout(resolve, 130);
-    });
     try {
+      const image = await texture();
       if (!canAnimate()) return;
-      const { data, width, height } = await texture();
-      if (!canAnimate()) return;
-      resolution = currentResolution();
-      const render = createGlobe(resolution, data, width, height);
-      canvas.width = resolution;
-      canvas.height = resolution;
-      const frameData = context.createImageData(resolution, resolution);
-      draw = () => {
-        const start = performance.now();
-        render(longitude, frameData.data);
-        context.putImageData(frameData, 0, 0);
-        const marker = projectCzechia(longitude);
-        host.style.setProperty('--globe-marker-x', `${(marker.x * 100).toFixed(3)}%`);
-        host.style.setProperty('--globe-marker-y', `${(marker.y * 100).toFixed(3)}%`);
-        host.style.setProperty('--globe-marker-opacity', marker.opacity.toFixed(3));
-        frameCost = performance.now() - start;
-      };
-      draw();
+      renderer = createGlobeWebGL(canvas, image);
+      resizeCanvas();
     } catch {
       unavailable = true;
     } finally {
@@ -99,20 +92,19 @@ function mount(host) {
 
   function animate(time) {
     frame = 0;
-    if (!canAnimate() || userPaused) return;
+    if (!renderer || !canAnimate() || userPaused) return;
     if (!previousTime) previousTime = time;
     const elapsed = time - previousTime;
-    const interval = Math.max(resolution >= 680 ? 42 : 30, frameCost * 2.5);
-    if (elapsed >= interval) {
+    if (elapsed >= interval - 1) {
       longitude = (longitude + Math.min(elapsed, 100) * 360 / 78_000) % 360;
       previousTime = time;
       draw();
     }
-    frame = requestAnimationFrame(animate);
+    if (canAnimate()) frame = requestAnimationFrame(animate);
   }
 
   function update() {
-    const liveGraphic = Boolean(draw) && !motion.matches && !unavailable;
+    const liveGraphic = Boolean(renderer) && !motion.matches && !unavailable;
     host.classList.toggle('globe-is-live', liveGraphic);
     button.hidden = !liveGraphic;
     const label = userPaused ? 'Spustit otáčení Země' : 'Pozastavit otáčení Země';
@@ -121,8 +113,8 @@ function mount(host) {
     button.title = label;
 
     const active = canAnimate();
-    if (active && (!draw || resolution !== currentResolution())) void prepare();
-    const rotating = active && !userPaused && Boolean(draw);
+    if (active && !renderer) void prepare();
+    const rotating = active && !userPaused && liveGraphic;
     host.classList.toggle('globe-is-rotating', rotating);
     if (rotating) {
       if (!frame) frame = requestAnimationFrame(animate);
@@ -137,6 +129,7 @@ function mount(host) {
     userPaused = !userPaused;
     update();
   });
+  canvas.addEventListener('webglcontextlost', usePoster);
 
   let intersection;
   if ('IntersectionObserver' in window) {
@@ -147,16 +140,16 @@ function mount(host) {
     intersection.observe(host);
   }
 
+  function queueResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resizeCanvas, 120);
+  }
   let resize;
   if ('ResizeObserver' in window) {
-    resize = new ResizeObserver(() => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        if (draw && resolution !== currentResolution()) void prepare();
-      }, 160);
-    });
+    resize = new ResizeObserver(queueResize);
     resize.observe(host);
   }
+  window.addEventListener('resize', queueResize);
 
   update();
   return {
@@ -165,8 +158,10 @@ function mount(host) {
       disposed = true;
       cancelAnimationFrame(frame);
       clearTimeout(resizeTimer);
+      window.removeEventListener('resize', queueResize);
       intersection?.disconnect();
       resize?.disconnect();
+      renderer?.dispose();
     },
   };
 }

@@ -186,11 +186,6 @@
   --globe-control-bottom: 80px;
 }
 
-.mag-hero .globe-poster, .mag-hero .globe-canvas {
-  filter: drop-shadow(0 0 27px #a36bed39) drop-shadow(0 17px 36px #f3826025);
-  mask-image: radial-gradient(ellipse at center, #000 55%, #000e 64%, transparent 76%);
-}
-
 .brand-main[data-view='home'] > :is(.mag-feed, .mag-collection) {
   width: min(var(--site-width), calc(100% - var(--site-padding) * 2));
   margin: 0 auto;
