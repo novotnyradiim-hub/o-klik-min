@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Načíst kód
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
 
       - name: Ověřit aktuální verzi kódu
         shell: bash
@@ -79,11 +81,18 @@ jobs:
               ;;
           esac
 
-      - name: Zjistit, zda archiv obsahuje nové zdroje
+      - name: Zjistit, zda se změnil sběr novinek
         id: news-coverage
         if: github.event_name == 'push' && steps.load-archive.outputs.parent != ''
+        env:
+          PREVIOUS_MAIN: ${{ github.event.before }}
         shell: bash
         run: |
+          if ! git cat-file -e "$PREVIOUS_MAIN^{commit}" 2>/dev/null ||
+            ! git diff --quiet "$PREVIOUS_MAIN" "$GITHUB_SHA" -- scripts/news-sources.mjs scripts/news-editor.mjs scripts/update-news.mjs; then
+            echo 'refresh=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
           import { newsSources } from './scripts/news-sources.mjs';
           import { readArchive } from './scripts/public-news.mjs';

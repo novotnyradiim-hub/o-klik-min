@@ -29,6 +29,7 @@ const workflows = [
     summary: 'Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.',
     importance: 'Vlastnosti produktu, jako dodavatel a certifikace, můžeš držet společně a číst je z jedné hodnoty.',
     application: 'V betaverzi vytvoř na kopii ceníku z jednoho řádku entitu, získej ve vedlejší buňce pole Dodavatel a porovnej ho se zdrojem.',
+    conditions: 'Microsoft funkci zavádí v kanálu Beta programu Microsoft 365 Insider na Windows, Macu a v Excelu pro web.',
   },
   {
     source: /^microsoft-copilot$/u,
@@ -112,6 +113,7 @@ const workflows = [
     summary: 'Nová verze Autodesk Content Catalogu je ve veřejné testovací verzi.',
     importance: 'BIM tým může vyzkoušet vyhledávání a opakované použití sdílených rodin.',
     application: 'V testovací knihovně vyhledej jednu známou rodinu a ověř, zda najdeš správnou verzi a vidíš očekávaná oprávnění.',
+    conditions: 'Testovací verzi nejprve povolí správce Content Catalog Hubu v knihovně Autodesk Forma.',
   },
   {
     source: /^autodesk-/u,
@@ -165,12 +167,9 @@ function sourceStatus(signal, version) {
   return null;
 }
 
-function availability(signal) {
+function regionAvailability(signal) {
   if (/\b(?:only in (?:the )?(?:u\.?s\.?a?|united states)|(?:u\.?s\.?a?|united states) only)\b/iu.test(signal)) {
     return 'Zdroj uvádí dostupnost pouze v USA.';
-  }
-  if (/\brolling out to (?:Microsoft 365 )?Insiders\b/iu.test(signal)) {
-    return 'Microsoft funkci postupně zpřístupňuje účastníkům programu Microsoft 365 Insider. Dostupnost v ČR zatím neověřena.';
   }
   return 'Dostupnost v ČR zatím neověřena.';
 }
@@ -191,10 +190,11 @@ export function newsDecision(candidate, source) {
       && (!rule.platform || source.platform === rule.platform) && rule.match.test(statement));
     if (workflow) {
       const evidence = candidate.version ? statement : [statement, ...statements.slice(index + 1, index + 3)].join(' ');
+      const version = candidate.version ? `Vydání ${candidate.version}.` : null;
       return {
         workflow,
         status: sourceStatus(statement, candidate.version) ?? sourceStatus(candidate.title) ?? sourceStatus(evidence) ?? 'unknown',
-        availability: availability(candidate.title + ' ' + evidence),
+        availability: [version, workflow.conditions, regionAvailability(candidate.title + ' ' + evidence)].filter(Boolean).join(' '),
       };
     }
   }

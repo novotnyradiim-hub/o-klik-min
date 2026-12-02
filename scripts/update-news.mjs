@@ -9,6 +9,7 @@ import { newsSources } from './news-sources.mjs';
 import { newsDecision } from './news-editor.mjs';
 
 const releaseSizeLimit = 12 * 1024 * 1024;
+const reviewedFields = ['title', 'summary', 'importance', 'application', 'status', 'availability'];
 const lookback = 14 * 86_400_000;
 const pr = /(?:[.-](?:rc|beta|alpha|dev|nightly|preview)(?:[.-]?\d+)?)(?:$|[.-])/iu;
 const defaultCategories = { chatgpt: 'ChatGPT a OpenAI', claude: 'Claude a Anthropic', other: 'Nové AI nástroje' };
@@ -151,11 +152,13 @@ export async function collectNews(previous, {
   const items = new Map(previous.items.map(item => [item.id, item]));
   for (const group of groups) {
     const existing = group.existing;
-    if (!existing?.summary) {
-      const item = itemFor(group, internal, now);
+    const item = itemFor(group, internal, now);
+    const exactPrimary = existing && group.candidates[0].url === storyUrl(existing.sources[0].url);
+    if (!existing?.summary || exactPrimary && reviewedFields.some(field => item[field] !== existing[field])) {
       if (existing) {
         item.publishedAt = existing.publishedAt;
         item.platforms = [...new Set([...existing.platforms, ...item.platforms])];
+        item.fingerprints = [...new Set([...(existing.fingerprints ?? [existing.title]), ...item.fingerprints])].slice(0, 8);
       }
       items.set(group.id, item);
     } else {
