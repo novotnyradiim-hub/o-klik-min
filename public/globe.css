@@ -21,8 +21,8 @@
 .hero-globe[data-globe]::after {
   position: absolute;
   z-index: 1;
-  left: 54.141%;
-  top: 27.439%;
+  left: 43.322%;
+  top: 24.286%;
   width: clamp(5px, .75vw, 8px);
   aspect-ratio: 1;
   border-radius: 50%;

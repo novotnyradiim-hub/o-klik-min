@@ -101,8 +101,7 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
 
   const sectionFilter = () => `<div class="mag-controls">${platformControl()}</div>`;
 
-  function hero() {
-    const item = featuredStory(currentStories());
+  function hero(item) {
     const noStory = state.loading ? 'Načítáme hlavní novinku…' : state.error
       ? 'Novinky se nepodařilo načíst.' : 'Novinky, tipy a rozšíření pro ChatGPT a Claude.';
     return `<section class="mag-hero" aria-labelledby="hero-title"><div class="mag-hero-inner">
@@ -114,8 +113,41 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
           <a class="mag-hero-link" href="#prehled">Všechny novinky</a>
         </div>
       </div>
-      <div class="hero-globe" data-globe><img class="globe-poster" src="./globe-poster.png" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="hero-globe" data-globe><img class="globe-poster" src="./globe-poster.webp" width="1280" height="1280" alt="" decoding="async" fetchpriority="high"></div>
     </div></section>`;
+  }
+
+  function clicks(featured = featuredStory(currentStories())) {
+    const story = featuredStory(currentStories().filter((item) => item.id !== featured?.id));
+    const tip = tipItems()[0];
+    const video = videoItems().sort(publicationOrder)[0];
+    const links = [
+      story && { label: 'Další novinka', title: story.title, href: storyLink(story), symbol: 'news' },
+      tip && { label: 'Tip k vyzkoušení', title: tip.title, href: itemLink('tipy', tip.id), symbol: 'spark' },
+      video && { label: 'Video návod', title: video.title, href: safeHttpsUrl(video.url), symbol: 'video' },
+    ].filter(Boolean);
+
+    if (!links.length) return '<div data-mag-clicks hidden></div>';
+    return `<section class="mag-clicks" data-mag-clicks aria-labelledby="mag-clicks-title">
+      <div class="mag-clicks-inner">
+        <h2 id="mag-clicks-title">Stojí za klik</h2>
+        <div class="mag-clicks-grid">${links.map(({ label, title, href, symbol }) => `
+          <a class="mag-click" href="${escape(href)}"${symbol === 'video' ? ' referrerpolicy="no-referrer"' : ''}>
+            <span class="mag-click-icon">${icon(symbol)}</span>
+            <span class="mag-click-copy">
+              <span class="mag-click-type">${label}</span>
+              <span class="mag-click-title">${escape(title)}</span>
+            </span>
+            ${icon('chevron', 'mag-click-arrow')}
+          </a>`).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function home() {
+    const story = featuredStory(currentStories());
+    return hero(story) + clicks(story);
   }
 
   function sourceState(allStories) {
@@ -379,11 +411,14 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
     </a></article>`;
   }
 
+  function videoItems() {
+    return (state.videoGuides?.items || [])
+      .filter((item) => Object.hasOwn(videoPlatforms, item.platform) && safeHttpsUrl(item.url) && safeHttpsUrl(item.thumbnail));
+  }
+
   function videoResults() {
     const popular = state.videosSort === 'popular';
-    const items = (state.videoGuides?.items || [])
-      .filter((item) => Object.hasOwn(videoPlatforms, item.platform) && safeHttpsUrl(item.url) && safeHttpsUrl(item.thumbnail)
-        && (!popular || Number.isSafeInteger(item.views)))
+    const items = videoItems().filter((item) => !popular || Number.isSafeInteger(item.views))
       .sort((a, b) => (popular ? b.views - a.views : 0) || publicationOrder(a, b));
     let body;
     if (items.length) body = `<div class="mag-video-grid">${items.map(videoCard).join('')}</div>`;
@@ -407,6 +442,6 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
     </section>`;
   }
 
-  return { home: hero, feed, tipsPage, tipDetail, tipNavigation, extensionsPage, extensionDetail,
+  return { home, clicks, feed, tipsPage, tipDetail, tipNavigation, extensionsPage, extensionDetail,
     githubPage, githubDetail, githubTrends, videoPage, videoResults, storyLabels, scoreMarkup, votesFor };
 }

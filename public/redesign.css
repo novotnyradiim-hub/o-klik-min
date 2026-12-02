@@ -54,6 +54,8 @@
 .brand-nav a { font-size: .89rem; font-weight: 530; }
 .brand-nav a[aria-current='page'] { font-weight: 670; }
 
+.brand-workspace:has(.brand-main[data-view='home']) { --site-width: 1120px; }
+
 .brand-workspace:has(.brand-main[data-view='home']) .brand-header {
   position: relative;
   color-scheme: dark;
@@ -88,25 +90,26 @@
   z-index: -1;
   inset: calc(-1 * var(--masthead-height) - 1px) 0 0;
   background:
-    linear-gradient(to bottom, transparent 78%, #111017 100%),
-    radial-gradient(ellipse at 80% 47%, #3b25676b, transparent 49%),
-    radial-gradient(ellipse at 69% 86%, #a6583b3d, transparent 36%),
-    radial-gradient(ellipse at 76% 10%, #33224d40, transparent 48%),
-    #100e18;
+    linear-gradient(to bottom, transparent 78%, #12111b 100%),
+    radial-gradient(ellipse at 80% 45%, #36215760, transparent 48%),
+    radial-gradient(ellipse at 66% 81%, #83503d37, transparent 34%),
+    radial-gradient(ellipse at 70% 8%, #31224336, transparent 48%),
+    #12101b;
   pointer-events: none;
   content: '';
 }
 
 .mag-hero-inner {
+  --hero-min-height: clamp(510px, max(36vw, calc(100svh - var(--masthead-height) - 190px)), 680px);
   width: min(var(--site-width), calc(100% - var(--site-padding) * 2));
-  min-height: clamp(560px, max(46vw, calc(100svh - var(--masthead-height) - 92px)), 790px);
+  min-height: var(--hero-min-height);
   grid-template-columns: minmax(0, 1fr);
   margin-inline: auto;
 }
 
 .mag-hero-copy {
-  width: min(54%, 660px);
-  padding: clamp(86px, 7vw, 118px) 0 clamp(104px, 8vw, 136px);
+  width: min(52%, 570px);
+  padding: clamp(58px, 6vw, 100px) 0 42px;
 }
 
 .mag-hero-meta {
@@ -114,7 +117,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .45rem .75rem;
-  margin: 0 0 21px;
+  margin: 0 0 18px;
   color: #ccc2dc;
   font-size: .89rem;
   font-weight: 520;
@@ -125,7 +128,7 @@
 
 .mag-hero-copy h1 {
   max-width: 16ch;
-  font-size: clamp(2.85rem, 5.08vw, 4.85rem);
+  font-size: clamp(2.7rem, 4.45vw, 4.45rem);
   font-weight: 715;
   line-height: 1.05;
   letter-spacing: -.018em;
@@ -138,7 +141,7 @@
 
 .mag-hero-summary {
   max-width: 39ch;
-  margin: 22px 0 27px;
+  margin: 19px 0 23px;
   color: #d3cadf;
   font-size: clamp(1.025rem, 1.45vw, 1.22rem);
   line-height: 1.55;
@@ -176,14 +179,82 @@
 .mag-hero-link:hover { color: #fff; text-decoration-line: underline; }
 
 .mag-hero .hero-globe {
-  inset: 49% max(-58px, -4vw) auto auto;
-  width: clamp(420px, 55vw, 735px);
+  inset: 55% auto auto 73.3%;
+  width: min(clamp(410px, 53vw, 696px), calc(var(--hero-min-height) * 1.12));
   height: auto;
   aspect-ratio: 1;
   opacity: 1;
-  transform: translateY(-50%);
-  --globe-control-right: 64px;
-  --globe-control-bottom: 80px;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(90deg, #0008 5%, black 26%);
+  --globe-control-right: 51px;
+  --globe-control-bottom: 65px;
+}
+
+.mag-clicks[hidden] { display: none; }
+
+.mag-clicks {
+  color-scheme: dark;
+  color: #e7e0f1;
+  background: #12111b;
+  border-top: 1px solid #d5c3f418;
+}
+
+.mag-clicks-inner {
+  width: min(var(--site-width), calc(100% - var(--site-padding) * 2));
+  margin-inline: auto;
+  padding-block: 18px 22px;
+}
+
+.mag-clicks-inner h2 {
+  margin: 0 0 12px;
+  color: #bdb1cc;
+  font-size: .79rem;
+  font-weight: 630;
+}
+
+.mag-clicks-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.mag-click {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 52px;
+  gap: 12px;
+  padding-inline: clamp(13px, 2vw, 25px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.mag-clicks-grid > :first-child { padding-inline-start: 0; }
+.mag-clicks-grid > :last-child { padding-inline-end: 0; }
+.mag-clicks-grid > * + * { border-inline-start: 1px solid #d5c3f423; }
+
+.mag-click:hover .mag-click-title { color: #ffd2b8; }
+.mag-click:focus-visible { outline: 2px solid #f3bb9a; outline-offset: -2px; border-radius: 6px; }
+
+.mag-click-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #ae8bea38;
+  border-radius: 9px;
+  color: #cab0ff;
+  background: #34284c80;
+}
+
+.mag-click-icon .icon { width: 17px; height: 17px; }
+.mag-click-copy { display: grid; min-width: 0; gap: 4px; }
+.mag-click-type { font-size: .78rem; font-weight: 670; }
+.mag-click-title { color: #b8accb; font-size: .79rem; line-height: 1.35; overflow-wrap: anywhere; }
+.mag-click-arrow { width: 15px; height: 15px; color: #b69adf; }
+
+@media (min-width: 681px) {
+  .brand-workspace:has(.brand-main[data-view='home']) { --masthead-height: 62px; }
 }
 
 .brand-main[data-view='home'] > :is(.mag-feed, .mag-collection) {
@@ -438,7 +509,7 @@
 .brand-footer-inner nav { gap: 2px 18px; }
 
 @media (max-width: 950px) {
-  .mag-hero .hero-globe { width: 56vw; --globe-control-right: 45px; --globe-control-bottom: 58px; }
+  .mag-hero .hero-globe { width: 55vw; --globe-control-right: 33px; --globe-control-bottom: 49px; }
   .mag-hero-copy { width: 54%; }
   .mag-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -457,16 +528,22 @@
     max-width: calc(100% + var(--site-padding));
     margin-top: 2px;
     transform: none;
+    mask-image: none;
     --globe-control-right: 26px;
     --globe-control-bottom: 30px;
   }
   .mag-hero::before {
     background:
-      linear-gradient(to bottom, transparent 83%, #111017),
-      radial-gradient(ellipse at 67% 71%, #402d6e8f, transparent 56%),
-      radial-gradient(ellipse at 23% 86%, #a85a4045, transparent 38%),
-      #100e18;
+      linear-gradient(to bottom, transparent 83%, #12111b),
+      radial-gradient(ellipse at 67% 71%, #402d6e70, transparent 56%),
+      radial-gradient(ellipse at 23% 86%, #a85a4035, transparent 38%),
+      #12101b;
   }
+  .mag-clicks-inner { padding-block: 17px 19px; }
+  .mag-clicks-inner h2 { margin-bottom: 5px; }
+  .mag-clicks-grid { grid-auto-flow: row; }
+  .mag-clicks-grid > .mag-click { padding: 10px 0; border-inline-start: 0; }
+  .mag-clicks-grid > * + * { border-top: 1px solid #d5c3f423; }
 }
 
 @media (max-width: 680px) {

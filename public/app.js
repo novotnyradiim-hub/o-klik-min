@@ -146,9 +146,9 @@ function routeChanged(focus = true) {
   }
   if (state.route === 'novinka' && state.routeId) void loadArticle(state.routeId);
   if (state.route === 'zdroje' && !state.sources) void loadSources();
-  if (state.route === 'tipy' && (changed || !state.tips)) void loadTips();
+  if ((state.route === 'tipy' && (changed || !state.tips)) || (state.route === 'home' && !state.tips)) void loadTips();
   if (state.route === 'github' && !state.routeId && !state.githubTrends) void loadGitHubTrends();
-  if (state.route === 'videa' && !state.videoGuides) void loadVideos();
+  if (['videa', 'home'].includes(state.route) && !state.videoGuides) void loadVideos();
   product.route();
 }
 
@@ -472,6 +472,16 @@ function replaceResults() {
   if (results && builders[state.route]) results.innerHTML = builders[state.route]();
 }
 
+function replaceHomeClicks() {
+  const section = main.querySelector('[data-mag-clicks]');
+  if (!section) return;
+  const focused = section.querySelector('.mag-click:focus')?.getAttribute('href');
+  section.outerHTML = magazine.clicks();
+  if (focused) {
+    [...main.querySelectorAll('.mag-click')].find((item) => item.getAttribute('href') === focused)?.focus({ preventScroll: true });
+  }
+}
+
 async function loadDigest() {
   try {
     const data = await api('digest');
@@ -502,7 +512,7 @@ async function loadTips() {
       const focusedPlatform = main.querySelector('.mag-platform:focus-visible')?.dataset.platform;
       render();
       if (focusedPlatform) main.querySelector(`.mag-platform[data-platform="${focusedPlatform}"]`)?.focus({ preventScroll: true });
-    }
+    } else if (state.route === 'home') replaceHomeClicks();
   }
 }
 
@@ -535,6 +545,7 @@ async function loadVideos() {
     state.videosError = true;
   } finally {
     state.videosLoading = false;
+    if (state.route === 'home') replaceHomeClicks();
     const results = main.querySelector('[data-video-results]');
     if (results) results.outerHTML = magazine.videoResults();
   }

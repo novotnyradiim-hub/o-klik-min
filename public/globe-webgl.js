@@ -9,7 +9,8 @@ void main() {
 const fragmentSource = `#version 300 es
 precision highp float;
 
-uniform sampler2D u_coast;
+uniform sampler2D u_surface;
+uniform sampler2D u_clouds;
 uniform vec2 u_size;
 uniform float u_turn;
 out vec4 color;
@@ -42,37 +43,35 @@ void main() {
   float geoZ = z * cos(latitude) - localY * sin(latitude);
   float east = atan(localX, geoZ);
 
-  // R8 stores the signed distance with byte 128 on the shoreline.
   vec2 mapUV = vec2(east / (2.0 * pi) + 0.5 + u_turn, 0.5 - north / pi);
-  float signedDistance = texture(u_coast, mapUV).r - (128.0 / 255.0);
-  float coastWidth = clamp(0.54 * fwidth(signedDistance), 0.65 / 255.0, 0.26);
-  float land = smoothstep(-coastWidth, coastWidth, signedDistance);
+  vec3 earth = texture(u_surface, mapUV).rgb;
+  float luma = dot(earth, vec3(0.28, 0.58, 0.14));
+  float water = smoothstep(0.045, 0.22, earth.b - max(earth.r, earth.g));
+  float daylight = smoothstep(-0.38, 0.94, dot(normal, normalize(vec3(-0.2, 0.66, 0.72))));
+  float violet = pow(max(dot(normal, normalize(vec3(0.50, 0.80, 0.40))), 0.0), 3.0);
+  float copper = pow(max(dot(normal, normalize(vec3(-0.54, -0.71, 0.23))), 0.0), 4.0);
+  vec3 terrain = mix(earth, vec3(luma), 0.58);
+  vec3 ground = vec3(0.024, 0.021, 0.034) + terrain * vec3(0.66, 0.60, 0.67);
+  vec3 ocean = vec3(0.024, 0.022, 0.051) + luma * vec3(0.09, 0.10, 0.19);
+  vec3 surface = mix(ground, ocean, water) * mix(0.23, 1.0, daylight);
 
-  float violetLight = pow(max(dot(normal, normalize(vec3(0.43, 0.58, 0.69))), 0.0), 4.0);
-  float copperLight = pow(max(dot(normal, normalize(vec3(-0.74, -0.60, 0.25))), 0.0), 5.0);
-  float sweepX = p.x - 0.19;
-  float coolSweep = bell((p.y - (0.72 - sweepX * sweepX * 0.47)) / 0.16)
-    * smoothstep(-0.49, 0.67, p.x);
-  float warmX = p.x + 0.17;
-  float warmSweep = bell((p.y - (-0.68 + warmX * warmX * 0.39)) / 0.074)
-    * (1.0 - smoothstep(-0.32, 0.81, p.x));
+  float cloud = smoothstep(0.16, 0.88, texture(u_clouds, mapUV).r);
+  vec3 cloudLight = mix(vec3(0.11, 0.083, 0.16), vec3(0.62, 0.60, 0.69), daylight);
+  surface = mix(surface, cloudLight, cloud * 0.66);
+  surface *= mix(0.62, 1.0, smoothstep(0.0, 0.42, z));
+  surface += violet * vec3(0.044, 0.019, 0.089) + copper * vec3(0.074, 0.027, 0.013);
 
-  vec3 ocean = vec3(0.048, 0.038, 0.092) + violetLight * vec3(0.092, 0.049, 0.230);
-  vec3 ground = vec3(0.151, 0.110, 0.279) + violetLight * vec3(0.134, 0.079, 0.289);
-  float shading = smoothstep(0.0, 0.55, z);
-  vec3 surface = mix(ocean, ground, land) * mix(0.73, 1.0, shading)
-    + copperLight * vec3(0.205, 0.071, 0.044)
-    + coolSweep * vec3(0.026, 0.017, 0.078)
-    + warmSweep * vec3(0.119, 0.039, 0.014);
-
-  float rimTone = smoothstep(0.13, 0.83, 0.49 + p.y * 0.62 + p.x * 0.22);
-  vec3 rimColor = mix(vec3(1.0, 0.42, 0.21), vec3(0.56, 0.24, 1.0), rimTone);
-  float rimLight = 0.32 + 0.68 * smoothstep(0.13, 0.92, abs(p.y * 0.82 + p.x * 0.34));
-  surface += rimColor * rimLight * bell((distanceFromCenter - 0.994) / 0.0085);
+  float rimTone = smoothstep(0.10, 0.78, 0.49 + p.y * 0.69 + p.x * 0.13);
+  vec3 rimColor = mix(vec3(0.99, 0.45, 0.25), vec3(0.62, 0.32, 1.0), rimTone);
+  float upperArc = pow(max(p.y + p.x * 0.27, 0.0), 0.9);
+  float lowerArc = pow(max(-p.y - p.x * 0.43, 0.0), 0.9);
+  float rimLight = clamp(0.19 + 0.65 * upperArc + 0.77 * lowerArc, 0.0, 1.0);
+  surface += rimColor * rimLight * (0.75 * bell((distanceFromCenter - 0.994) / 0.0058)
+    + 0.15 * bell((distanceFromCenter - 0.976) / 0.021));
 
   float outside = max(0.0, distanceFromCenter - 1.0);
   float air = (1.0 - coverage) * rimLight
-    * (0.35 * bell(outside / 0.020) + 0.055 * bell(outside / 0.082));
+    * (0.25 * bell(outside / 0.016) + 0.07 * bell(outside / 0.069));
   float opacity = coverage + air;
   color = vec4((surface * coverage + rimColor * air) / max(opacity, 0.00001), opacity);
 }
@@ -106,7 +105,7 @@ function textureSource(image, maxSize) {
   return copy;
 }
 
-export function createGlobeWebGL(canvas, image) {
+export function createGlobeWebGL(canvas, { surface, clouds }) {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     antialias: false,
@@ -119,14 +118,14 @@ export function createGlobeWebGL(canvas, image) {
   if (!program) throw new Error('Globe program allocation failed.');
   let vertex;
   let fragment;
-  let coast;
+  const textures = [];
   let disposed = false;
 
   function dispose() {
     if (disposed) return;
     disposed = true;
     gl.useProgram(null);
-    if (coast) gl.deleteTexture(coast);
+    for (const texture of textures) gl.deleteTexture(texture);
     gl.deleteProgram(program);
   }
 
@@ -140,24 +139,32 @@ export function createGlobeWebGL(canvas, image) {
       throw new Error(`Globe program link failed. ${gl.getProgramInfoLog(program) || ''}`);
     }
 
-    coast = gl.createTexture();
-    if (!coast) throw new Error('Globe texture allocation failed.');
-    const source = textureSource(image, gl.getParameter(gl.MAX_TEXTURE_SIZE));
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, coast);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, source);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (gl.getError() !== gl.NO_ERROR) throw new Error('Globe texture upload failed.');
+    const maxSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    function upload(image, unit, internalFormat, format) {
+      const texture = gl.createTexture();
+      if (!texture) throw new Error('Globe texture allocation failed.');
+      textures.push(texture);
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, format, gl.UNSIGNED_BYTE, textureSource(image, maxSize));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      if (gl.getError() !== gl.NO_ERROR) throw new Error('Globe texture upload failed.');
+    }
+
+    upload(surface, 0, gl.RGB8, gl.RGB);
+    upload(clouds, 1, gl.R8, gl.RED);
 
     const size = gl.getUniformLocation(program, 'u_size');
     const turn = gl.getUniformLocation(program, 'u_turn');
     gl.useProgram(program);
-    gl.uniform1i(gl.getUniformLocation(program, 'u_coast'), 0);
+    gl.uniform1i(gl.getUniformLocation(program, 'u_surface'), 0);
+    gl.uniform1i(gl.getUniformLocation(program, 'u_clouds'), 1);
 
     return {
       draw(longitude) {

@@ -8,7 +8,7 @@ const tiltSin = Math.sin(tilt);
 const globeRadius = 0.398;
 const globeCenterY = 0.48;
 
-export const initialLongitude = 16;
+export const initialLongitude = 42;
 
 const limit = (value) => Math.max(0, Math.min(1, value));
 

@@ -2,23 +2,31 @@ import { initialLongitude, projectCzechia } from './globe-render.js';
 import { createGlobeWebGL } from './globe-webgl.js';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const compactViewport = window.matchMedia('(max-width: 760px)');
 const slowDevice = navigator.connection?.saveData === true
   || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 2)
   || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 3);
 const lowerResolution = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 5)
   || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4);
 const mounts = new Map();
-let texturePromise;
+const surfaceTextures = new Map();
+let cloudTexture;
 let userPaused = false;
 
-function texture() {
-  texturePromise ??= (async () => {
-    const image = new Image();
-    image.src = new URL('./globe-coast-distance.png', import.meta.url).href;
-    await image.decode();
-    return image;
-  })();
-  return texturePromise;
+async function loadTexture(path) {
+  const image = new Image();
+  image.src = new URL(path, import.meta.url).href;
+  await image.decode();
+  return image;
+}
+
+async function textures(compact) {
+  if (!surfaceTextures.has(compact)) {
+    surfaceTextures.set(compact, loadTexture(compact ? './globe-surface-2048.webp' : './globe-surface-4096.webp'));
+  }
+  cloudTexture ??= loadTexture('./globe-clouds.webp');
+  const [surface, clouds] = await Promise.all([surfaceTextures.get(compact), cloudTexture]);
+  return { surface, clouds };
 }
 
 function mount(host) {
@@ -31,7 +39,6 @@ function mount(host) {
   let unavailable = false;
   let preparing = false;
   let renderer;
-  const interval = lowerResolution ? 1000 / 30 : 1000 / 60;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'globe-canvas';
@@ -65,9 +72,10 @@ function mount(host) {
   function resizeCanvas() {
     if (!renderer || unavailable || disposed) return;
     const width = Math.min(host.clientWidth, host.clientHeight || host.clientWidth);
-    const ratio = Math.min(window.devicePixelRatio || 1, 3);
-    const limit = lowerResolution ? 1280 : 2560;
-    const size = Math.max(256, Math.min(limit, Math.round(width * ratio * 1.25 / 8) * 8));
+    const compact = compactViewport.matches || lowerResolution;
+    const ratio = Math.min(window.devicePixelRatio || 1, compact ? 2 : 2.5);
+    const limit = compact ? 1120 : 2200;
+    const size = Math.max(256, Math.min(limit, Math.round(width * ratio * 1.18 / 8) * 8));
     if (canvas.width === size && canvas.height === size) return;
     canvas.width = size;
     canvas.height = size;
@@ -78,9 +86,9 @@ function mount(host) {
     if (preparing || !canAnimate()) return;
     preparing = true;
     try {
-      const image = await texture();
+      const assets = await textures(compactViewport.matches || lowerResolution);
       if (!canAnimate()) return;
-      renderer = createGlobeWebGL(canvas, image);
+      renderer = createGlobeWebGL(canvas, assets);
       resizeCanvas();
     } catch {
       unavailable = true;
@@ -95,7 +103,8 @@ function mount(host) {
     if (!renderer || !canAnimate() || userPaused) return;
     if (!previousTime) previousTime = time;
     const elapsed = time - previousTime;
-    if (elapsed >= interval - 1) {
+    const fps = compactViewport.matches || lowerResolution ? 30 : 60;
+    if (elapsed >= 1000 / fps - 1) {
       longitude = (longitude + Math.min(elapsed, 100) * 360 / 78_000) % 360;
       previousTime = time;
       draw();
