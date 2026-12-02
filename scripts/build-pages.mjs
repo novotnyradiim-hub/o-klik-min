@@ -1,4 +1,4 @@
-import { cp, lstat, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seedTips } from '../src/tip-seeds.mjs';
@@ -10,6 +10,7 @@ const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const publicDir = resolve(root, 'public');
 const output = resolve(root, 'dist');
 const outputData = resolve(output, 'data');
+const promoFile = 'o-klik-min-promo-original.mp4';
 const [digest, sources, trends, videos, html] = await Promise.all([
   readPublicNews(), readPublicSources(), readGitHubTrends(), readVideoGuides(), readFile(resolve(publicDir, 'index.html'), 'utf8'),
 ]);
@@ -37,6 +38,7 @@ await mkdir(outputData, { recursive: true });
 
 const writeJson = (name, value) => writeFile(resolve(outputData, name), JSON.stringify(value) + '\n');
 await Promise.all([
+  copyFile(resolve(root, 'media', promoFile), resolve(output, 'media', promoFile)),
   writeFile(resolve(output, 'index.html'), pagesHtml),
   writeFile(resolve(output, '.nojekyll'), ''),
   writeJson('digest.json', digest),

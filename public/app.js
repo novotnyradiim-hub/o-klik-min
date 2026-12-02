@@ -658,7 +658,7 @@ function showDialog(title, body) {
 }
 
 function playPromo() {
-  const source = './media/o-klik-min-promo.mp4';
+  const source = publicPages ? './media/o-klik-min-promo-original.mp4' : './media/o-klik-min-promo.mp4';
   showDialog('O klik míň za minutu', `
     <video class="brand-promo-player" controls playsinline preload="none" poster="./media/o-klik-min-promo.webp"></video>
     <p class="brand-promo-error" hidden>Video se nepodařilo načíst. <a href="${source}">Otevřít MP4</a></p>
