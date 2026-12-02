@@ -41,6 +41,53 @@
   gap: 20px;
 }
 
+.brand-header-start {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 54px);
+}
+
+.brand-promo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 40px;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid light-dark(#e2c6bd, #68495b);
+  border-radius: 999px;
+  background: light-dark(#f8ece8, #2b202d);
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.brand-promo:hover { background: light-dark(#f2e0db, #3c2b39); }
+
+.brand-promo-icon {
+  border: solid transparent;
+  border-width: 5px 0 5px 9px;
+  border-left-color: currentColor;
+}
+
+dialog:has(.brand-promo-player) {
+  max-width: min(calc(100vw - 24px), 960px, calc(150dvh - 70px));
+  padding: clamp(10px, 2vw, 19px);
+}
+
+.brand-promo-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #100d18;
+}
+
+.brand-promo-error { margin: .75rem 0 0; }
+.brand-promo-error a { color: var(--accent); text-decoration: underline; }
+
 .brand-wordmark {
   width: auto;
   color: var(--ink);
@@ -253,8 +300,13 @@
 .mag-click-title { color: #b8accb; font-size: .79rem; line-height: 1.35; overflow-wrap: anywhere; }
 .mag-click-arrow { width: 15px; height: 15px; color: #b69adf; }
 
-@media (min-width: 681px) {
+@media (min-width: 821px) {
   .brand-workspace:has(.brand-main[data-view='home']) { --masthead-height: 62px; }
+}
+
+@media (821px <= width <= 950px) {
+  .brand-header-inner, .brand-header-start { gap: 16px; }
+  .brand-nav { gap: 12px; }
 }
 
 .brand-main[data-view='home'] > :is(.mag-feed, .mag-collection) {
@@ -546,10 +598,12 @@
   .mag-clicks-grid > * + * { border-top: 1px solid #d5c3f423; }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 820px) {
   :root { --masthead-height: 97px; }
   .brand-header-inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; }
+  .brand-header-start { width: 100%; justify-content: space-between; gap: 12px; }
   .brand-wordmark { justify-content: start; min-height: 52px; }
+  .brand-promo { min-height: 44px; }
   .brand-nav {
     display: grid;
     grid-auto-flow: column;

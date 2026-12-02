@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { readFile, mkdir, readdir } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { readFile, mkdir, readdir, stat } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
@@ -17,6 +18,7 @@ const contentTypes = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
 };
 
@@ -66,6 +68,26 @@ const publicEditions = new Map([
   ['/data/video-guides.json', readVideoGuides],
 ]);
 
+async function videoAsset(request, path) {
+  const file = await stat(path);
+  if (!file.isFile()) return new Response('Not found', { status: 404 });
+  const headers = { 'Content-Type': contentTypes['.mp4'], 'Accept-Ranges': 'bytes' };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  if (request.method === 'GET' && range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, file.size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(file.size - 1, Number(range[2])) : file.size - 1;
+    if (start > end || !file.size) {
+      return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${file.size}` } });
+    }
+    return new Response(Readable.toWeb(createReadStream(path, { start, end })), {
+      status: 206,
+      headers: { ...headers, 'Content-Length': String(end - start + 1), 'Content-Range': `bytes ${start}-${end}/${file.size}` },
+    });
+  }
+  const body = request.method === 'HEAD' ? null : Readable.toWeb(createReadStream(path));
+  return new Response(body, { headers: { ...headers, 'Content-Length': String(file.size) } });
+}
+
 const assets = {
   async fetch(request) {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
@@ -81,6 +103,7 @@ const assets = {
     const path = resolve(assetPath, `.${pathname === '/' ? '/index.html' : pathname}`);
     if (!path.startsWith(`${assetPath}${sep}`) || !contentTypes[extname(path)]) return new Response('Not found', { status: 404 });
     try {
+      if (extname(path) === '.mp4') return await videoAsset(request, path);
       const file = await readFile(path);
       return new Response(request.method === 'HEAD' ? null : file, {
         headers: { 'Content-Type': contentTypes[extname(path)], 'Content-Length': String(file.byteLength) },

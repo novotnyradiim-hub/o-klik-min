@@ -159,7 +159,11 @@ function renderShell() {
     : ['github', 'videa'].includes(state.route) ? state.route : '';
   document.body.dataset.page = state.route;
   if (!toolbar.firstElementChild) {
-    toolbar.innerHTML = `<div class="brand-header-inner" id="home"><a class="brand-wordmark" href="#home" aria-label="O klik míň, úvod"><img class="brand-mark" src="./icon.svg" width="32" height="32" alt=""><span>O klik míň</span></a>
+    toolbar.innerHTML = `<div class="brand-header-inner" id="home">
+      <div class="brand-header-start">
+        <a class="brand-wordmark" href="#home" aria-label="O klik míň, úvod"><img class="brand-mark" src="./icon.svg" width="32" height="32" alt=""><span>O klik míň</span></a>
+        <button class="brand-promo" type="button" data-action="play-promo" aria-haspopup="dialog"><span class="brand-promo-icon" aria-hidden="true"></span>Jak to funguje</button>
+      </div>
       <nav class="brand-nav" aria-label="Hlavní navigace">${nav.map(([key, label]) => `<a href="#${key}">${label}</a>`).join('')}</nav></div>`;
   }
   toolbar.querySelectorAll('.brand-nav a').forEach((link) => {
@@ -653,6 +657,25 @@ function showDialog(title, body) {
   if (!modal.open) modal.showModal();
 }
 
+function playPromo() {
+  const source = './media/o-klik-min-promo.mp4';
+  showDialog('O klik míň za minutu', `
+    <video class="brand-promo-player" controls playsinline preload="none" poster="./media/o-klik-min-promo.webp"></video>
+    <p class="brand-promo-error" hidden>Video se nepodařilo načíst. <a href="${source}">Otevřít MP4</a></p>
+  `);
+  const player = modal.querySelector('.brand-promo-player');
+  const error = modal.querySelector('.brand-promo-error');
+  player.addEventListener('error', () => { error.hidden = false; });
+  modal.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    player.remove();
+  }, { once: true });
+  player.src = source;
+  void player.play().catch(() => {});
+}
+
 function preferences() {
   const total = Object.keys(dimensions).reduce((sum, key) => sum + Number(state.weights[key] || 0), 0);
   showDialog('Moje preference', `<form id="preferences-form"><p>Váhy se přepočítají poměrně. Nastavení se uloží na tomto zařízení.</p><label>Pracovní profil<select name="workProfile"><option value="">Bez pracovního profilu</option>${Object.keys(workProfiles).map((profile) => `<option ${state.workProfile === profile ? 'selected' : ''}>${escape(profile)}</option>`).join('')}</select></label><div class="weights">${Object.entries(dimensions).map(([key, label]) => `<label>${label}<output id="out-${key}">${Number(state.weights[key]) || 0}</output><input type="range" name="${key}" min="0" max="100" value="${Number(state.weights[key]) || 0}"></label>`).join('')}</div><p class="meta" id="weights-total">Součet vah ${total}</p><fieldset><legend>Sledované nástroje a témata</legend><div class="follow-options">${categories.filter((key) => key !== 'TOP novinky').map((category) => `<label class="check-label"><input type="checkbox" name="followed" value="${escape(category)}" ${state.followed.includes(category) ? 'checked' : ''}>${escape(category)}</label>`).join('')}</div></fieldset><p class="error-text" data-form-error hidden></p><div class="dialog-actions"><button class="button" type="button" data-action="reset-weights">Výchozí váhy</button><button class="button primary">Uložit preference</button></div></form>`);
@@ -764,6 +787,7 @@ const actions = {
   },
   refresh, retry: loadDigest, 'retry-tips': loadTips, sources: loadSources, preferences, suggest,
   'close-modal': () => modal.close(),
+  'play-promo': playPromo,
   save: (_button, id) => { toastMessage(toggle(state.saved, 'saved', id) ? 'Novinka byla uložena.' : 'Novinka byla odebrána z uložených.'); render(); focusAction('save', id); },
   read: (_button, id) => { toggle(state.read, 'read', id); render(); focusAction('read', id); },
   share: (_button, id) => shareArticle(id), vote,
