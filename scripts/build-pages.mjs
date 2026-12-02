@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { seedTips } from '../src/tip-seeds.mjs';
 import { readGitHubTrends } from './github-trends.mjs';
 import { readPublicNews, readPublicSources } from './public-news.mjs';
+import { readWeeklyEditions } from './weekly-editions.mjs';
 import { readVideoGuides } from './video-guides.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -13,6 +14,7 @@ const outputData = resolve(output, 'data');
 const [digest, sources, trends, videos, html] = await Promise.all([
   readPublicNews(), readPublicSources(), readGitHubTrends(), readVideoGuides(), readFile(resolve(publicDir, 'index.html'), 'utf8'),
 ]);
+const weekly = await readWeeklyEditions(digest);
 const pagesHtml = html.replace('<head>', '<head>\n    <meta name="public-pages" content="true">');
 if (pagesHtml === html) throw new Error('Public template must contain a head element.');
 
@@ -40,6 +42,7 @@ await Promise.all([
   writeFile(resolve(output, 'index.html'), pagesHtml),
   writeFile(resolve(output, '.nojekyll'), ''),
   writeJson('digest.json', digest),
+  writeJson('weekly.json', weekly),
   writeJson('tips.json', { items: seedTips }),
   writeJson('sources.json', sources),
   writeJson('github-trends.json', trends),

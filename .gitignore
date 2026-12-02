@@ -6,3 +6,5 @@ node_modules/
 .data/
 wrangler.local.jsonc
 /dist/
+
+/data/weekly-history.json

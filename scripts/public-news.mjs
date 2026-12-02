@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { canonicalArticleUrl, STATUSES, withFreshness } from '../src/pipeline.mjs';
+import { workTips } from '../public/content.js';
+import { seedTips } from '../src/tip-seeds.mjs';
 import { newsSources } from './news-sources.mjs';
 
 export const archivePath = new URL('../data/news.json', import.meta.url);
@@ -11,13 +13,19 @@ const editorialTextFields = [
   'title', 'summary', 'detail', 'novelty', 'importance', 'application',
   'scoreReason', 'availability', 'pricing', 'region', 'tariff', 'toolLabel',
 ];
-const editorialFields = new Set([...editorialTextFields, 'hidden', 'platforms', 'status', 'eventDate', 'score', 'dimensions', 'feature']);
+const editorialFields = new Set([...editorialTextFields, 'hidden', 'platforms', 'status', 'eventDate', 'score', 'dimensions', 'feature', 'tryIt', 'availabilityInfo', 'editionKey']);
 
 const object = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const text = (value, limit = 2000) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
 const score = value => Number.isInteger(value) && value >= 0 && value <= 100;
 const id = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(value);
 const sorted = (left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt) || left.id.localeCompare(right.id, 'en');
+const relatedIds = {
+  work: new Set(workTips.map(item => item.id)),
+  tip: new Set(seedTips.map(item => item.id)),
+};
+const https = value => Boolean(canonicalArticleUrl(value)?.startsWith('https://'));
+const exerciseLink = value => object(value) && text(value.label, 150) && https(value.url);
 const validPlatforms = value => Array.isArray(value) && value.length > 0 && new Set(value).size === value.length && value.every(platform => platforms.has(platform));
 
 export function isoDate(value) {
@@ -50,6 +58,24 @@ function checkItem(item, location) {
   assert(item.eventDate == null || isoDate(item.eventDate), location + '.eventDate');
   assert(item.verification == null || text(item.verification, 400), location + '.verification');
   assert(item.feature == null || (object(item.feature) && ['service', 'name', 'howTo'].every(key => item.feature[key] == null || text(item.feature[key], 2000))), location + '.feature');
+  const availability = item.availabilityInfo;
+  if (availability != null) {
+    assert(object(availability) && text(availability.summary, 500) && https(availability.sourceUrl), location + '.availabilityInfo');
+    assert(availability.label == null || text(availability.label, 32) && !availability.uncertain, location + '.availabilityInfo.label');
+    assert(availability.uncertain == null || typeof availability.uncertain === 'boolean', location + '.availabilityInfo.uncertain');
+    assert(['announcedAt', 'releasedAt', 'rolloutAt'].every(key => availability[key] == null || isoDate(availability[key])), location + '.availabilityInfo dates');
+  }
+  const exercise = item.tryIt;
+  if (exercise != null) {
+    assert(object(exercise) && Number.isInteger(exercise.minutes) && exercise.minutes > 0 && exercise.minutes <= 30, location + '.tryIt.minutes');
+    assert(['task', 'needs', 'check'].every(key => text(exercise[key], 500)), location + '.tryIt text');
+    assert(Array.isArray(exercise.steps) && exercise.steps.length > 0 && exercise.steps.length <= 3 && exercise.steps.every(step => text(step, 350)), location + '.tryIt.steps');
+    assert(exerciseLink(exercise.source) && (exercise.input == null || exerciseLink(exercise.input)), location + '.tryIt links');
+    assert(exercise.prompt == null || text(exercise.prompt), location + '.tryIt.prompt');
+    const related = exercise.related;
+    assert(related == null || object(related) && Object.hasOwn(relatedIds, related.type) && relatedIds[related.type].has(related.id), location + '.tryIt.related');
+  }
+  assert(item.editionKey == null || id(item.editionKey), location + '.editionKey');
   assert(item.fingerprints == null || (Array.isArray(item.fingerprints) && item.fingerprints.length <= 8 && item.fingerprints.every(value => text(value, 240))), location + '.fingerprints');
 }
 

@@ -1,0 +1,26 @@
+{
+  "editions": {
+    "2026-11-30": {
+      "publishedAt": "2026-12-02",
+      "intro": "Tři novinky pro práci s nabídkami, PDF a Excelem a jeden postup pro opakované poptávky.",
+      "news": [
+        {
+          "id": "editorial-claude-parallel-projects",
+          "why": "V jednom projektu si necháš souběžně připravit otázky k poptávce a kostru nabídky."
+        },
+        {
+          "id": "editorial-granite-docling-v2",
+          "why": "Veřejná ukázka IBM ti ukáže, jestli z PDF dostaneš použitelnou tabulku pro další práci."
+        },
+        {
+          "id": "editorial-copilot-standalone-office",
+          "why": "Tým bez předplatného Microsoft 365 může prověřit samostatnou licenci pro práci se soubory Office v Copilotu."
+        }
+      ],
+      "tip": {
+        "id": "promptovna-projekt-pro-nabidky",
+        "why": "Projekt s uloženými instrukcemi a podklady ušetří nastavování při každé další nabídce."
+      }
+    }
+  }
+}

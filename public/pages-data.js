@@ -2,6 +2,7 @@ import { inNewsPeriod, newsPeriod } from './news-dates.js';
 
 const pending = new Map();
 const urls = {
+  weekly: new URL('./data/weekly.json', import.meta.url),
   digest: new URL('./data/digest.json', import.meta.url),
   tips: new URL('./data/tips.json', import.meta.url),
   sources: new URL('./data/sources.json', import.meta.url),
