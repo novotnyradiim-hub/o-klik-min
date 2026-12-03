@@ -2,6 +2,54 @@
   "version": 1,
   "items": [
     {
+      "id": "p-e590024a1ba6eb49",
+      "title": "Úpravy přímo v tabulkách",
+      "publishedAt": "2026-12-02T21:48:09.000Z",
+      "summary": "Změna přidává nebo rozšiřuje úpravy v tabulkách.",
+      "detail": null,
+      "novelty": null,
+      "importance": "Pravidelnou aktualizaci tabulky můžeš řešit přímo v sešitu.",
+      "application": "Na zkušební kopii změň jednu vstupní hodnotu a ověř, že se správně přepočítají navazující vzorce.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "rolling_out",
+      "trust": 86,
+      "kind": "news",
+      "dimensions": {
+        "practical": 95,
+        "innovation": 45,
+        "time": 95,
+        "work": 95,
+        "freshness": 95
+      },
+      "scoreReason": "Hodnocení vychází z konkrétního pracovního postupu doloženého vydavatelem.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": "Dostupnost v ČR zatím neověřena.",
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Gemini a Google",
+        "Excel a kancelářské aplikace"
+      ],
+      "platforms": [
+        "other"
+      ],
+      "toolLabel": "Google Sheets",
+      "sources": [
+        {
+          "name": "Google Workspace Updates · Google Sheets",
+          "url": "https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Create and import scatter charts with straight and smooth lines in Google Sheets"
+      ],
+      "score": 83
+    },
+    {
       "id": "p-f07a404b6eaea1c2",
       "title": "0.173.0",
       "publishedAt": "2026-12-02T02:16:28.000Z",
@@ -188,6 +236,54 @@
         "Cooking with Codex: Ep. 2"
       ],
       "score": 51
+    },
+    {
+      "id": "p-174954a80c2a8599",
+      "title": "Microsoft rozšiřuje možnosti pořízení Copilotu",
+      "publishedAt": "2026-12-01T19:00:00.000Z",
+      "summary": "Microsoft popisuje pořízení Copilotu bez předplatného Microsoft 365.",
+      "detail": null,
+      "novelty": null,
+      "importance": "Při výběru nástroje do kanceláře lze samostatnou nabídku porovnat s firemní licencí.",
+      "application": "Na stránce Microsoftu ověř, zda je nabídka dostupná pro tvůj účet a obsahuje nástroje, které používáš v Excelu nebo Wordu.",
+      "origin": "official",
+      "sourceType": "official",
+      "status": "unknown",
+      "trust": 86,
+      "kind": "news",
+      "dimensions": {
+        "practical": 82,
+        "innovation": 45,
+        "time": 82,
+        "work": 82,
+        "freshness": 83
+      },
+      "scoreReason": "Hodnocení vychází z konkrétního pracovního postupu doloženého vydavatelem.",
+      "verification": "Oficiální zdroj vydavatele",
+      "eventDate": null,
+      "pricing": null,
+      "availability": "Dostupnost v ČR zatím neověřena.",
+      "region": null,
+      "tariff": null,
+      "categories": [
+        "Microsoft Copilot",
+        "Excel a kancelářské aplikace"
+      ],
+      "platforms": [
+        "other"
+      ],
+      "toolLabel": "Microsoft Copilot",
+      "sources": [
+        {
+          "name": "Microsoft Copilot Blog",
+          "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/expanding-the-availability-of-copilot/ba-p/4578077",
+          "official": true
+        }
+      ],
+      "fingerprints": [
+        "Expanding the availability of Copilot"
+      ],
+      "score": 72
     },
     {
       "id": "p-ce62500968732c3e",
@@ -3623,98 +3719,98 @@
       "score": 67
     }
   ],
-  "lastCheckedAt": "2026-12-02T09:02:50.563Z",
-  "lastPublishedAt": "2026-12-02T02:16:28.000Z",
+  "lastCheckedAt": "2026-12-03T07:38:49.364Z",
+  "lastPublishedAt": "2026-12-02T21:48:09.000Z",
   "sources": [
     {
       "id": "openai",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "claude-resources",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Claude · návody a zdroje",
       "url": "https://claude.com/resources/articles/rss.xml",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "claude-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 15,
       "name": "Claude · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV03SRZXJEz-hchIAogeJOg",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "openai-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 15,
       "name": "OpenAI · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "microsoft-copilot",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Microsoft Copilot Blog",
       "url": "https://techcommunity.microsoft.com/category/microsoft-copilot",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "microsoft-excel",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Microsoft Excel Blog",
       "url": "https://techcommunity.microsoft.com/category/microsoft365/blog/excelblog",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "google-workspace-drive",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Google Drive",
       "url": "https://workspaceupdates.googleblog.com/search/label/Google%20Drive",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "google-workspace-sheets",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Google Sheets",
       "url": "https://workspaceupdates.googleblog.com/search/label/Google%20Sheets",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "google-workspace-gemini",
       "ok": true,
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Gemini",
       "url": "https://workspaceupdates.googleblog.com/search/label/Gemini",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "anthropic-code",
@@ -3723,18 +3819,18 @@
       "lastError": null,
       "name": "Anthropic · Claude Code",
       "url": "https://github.com/anthropics/claude-code/releases",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z",
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "openai-codex",
       "ok": true,
-      "count": 3,
+      "count": 1,
       "lastError": null,
       "name": "OpenAI · Codex",
       "url": "https://github.com/openai/codex/releases",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z",
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
     },
     {
       "id": "n8n-releases",
@@ -3743,8 +3839,8 @@
       "lastError": null,
       "name": "n8n · vydání",
       "url": "https://github.com/n8n-io/n8n/releases",
-      "lastAttemptAt": "2026-12-02T09:02:50.563Z",
-      "lastSuccessAt": "2026-12-02T09:02:50.563Z"
+      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
     }
   ]
 }
