@@ -3719,98 +3719,98 @@
       "score": 67
     }
   ],
-  "lastCheckedAt": "2026-12-03T07:38:49.364Z",
+  "lastCheckedAt": "2026-12-04T06:18:04.015Z",
   "lastPublishedAt": "2026-12-02T21:48:09.000Z",
   "sources": [
     {
       "id": "openai",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "claude-resources",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Claude · návody a zdroje",
       "url": "https://claude.com/resources/articles/rss.xml",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "claude-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 15,
       "name": "Claude · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV03SRZXJEz-hchIAogeJOg",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "openai-youtube",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 15,
       "name": "OpenAI · YouTube",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "microsoft-copilot",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Microsoft Copilot Blog",
       "url": "https://techcommunity.microsoft.com/category/microsoft-copilot",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "microsoft-excel",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Microsoft Excel Blog",
       "url": "https://techcommunity.microsoft.com/category/microsoft365/blog/excelblog",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "google-workspace-drive",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Google Drive",
       "url": "https://workspaceupdates.googleblog.com/search/label/Google%20Drive",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "google-workspace-sheets",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Google Sheets",
       "url": "https://workspaceupdates.googleblog.com/search/label/Google%20Sheets",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "google-workspace-gemini",
       "ok": true,
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z",
       "lastError": null,
       "count": 20,
       "name": "Google Workspace Updates · Gemini",
       "url": "https://workspaceupdates.googleblog.com/search/label/Gemini",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "anthropic-code",
@@ -3819,18 +3819,18 @@
       "lastError": null,
       "name": "Anthropic · Claude Code",
       "url": "https://github.com/anthropics/claude-code/releases",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "openai-codex",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "lastError": null,
       "name": "OpenAI · Codex",
       "url": "https://github.com/openai/codex/releases",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z"
     },
     {
       "id": "n8n-releases",
@@ -3839,8 +3839,8 @@
       "lastError": null,
       "name": "n8n · vydání",
       "url": "https://github.com/n8n-io/n8n/releases",
-      "lastAttemptAt": "2026-12-03T07:38:49.364Z",
-      "lastSuccessAt": "2026-12-03T07:38:49.364Z"
+      "lastAttemptAt": "2026-12-04T06:18:04.015Z",
+      "lastSuccessAt": "2026-12-04T06:18:04.015Z"
     }
   ]
 }

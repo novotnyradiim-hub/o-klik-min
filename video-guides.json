@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-03T07:38:58.845Z",
+  "checkedAt": "2026-12-04T06:18:13.019Z",
   "sources": {
     "openai": {
-      "checkedAt": "2026-12-03T07:38:58.845Z",
+      "checkedAt": "2026-12-04T06:18:13.019Z",
       "items": [
         {
           "id": "yt-1u0hTd86_HU",
@@ -68,7 +68,7 @@
       ]
     },
     "claude": {
-      "checkedAt": "2026-12-03T07:38:58.845Z",
+      "checkedAt": "2026-12-04T06:18:13.019Z",
       "items": [
         {
           "id": "yt-8Aoq6mJeAXI",
@@ -79,13 +79,13 @@
           "url": "https://www.youtube.com/watch?v=8Aoq6mJeAXI",
           "publishedAt": "2026-11-24T17:01:50.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg",
-          "views": 94452,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 95841,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         }
       ]
     },
     "ai-v-kostce": {
-      "checkedAt": "2026-12-03T07:38:58.845Z",
+      "checkedAt": "2026-12-04T06:18:13.019Z",
       "items": [
         {
           "id": "yt-k1KBD0AHx2s",
@@ -96,8 +96,8 @@
           "url": "https://www.youtube.com/watch?v=k1KBD0AHx2s",
           "publishedAt": "2026-11-17T18:25:05.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/k1KBD0AHx2s/hqdefault.jpg",
-          "views": 7499,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 7629,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         },
         {
           "id": "yt-x8c60lZ0D7Q",
@@ -108,8 +108,8 @@
           "url": "https://www.youtube.com/watch?v=x8c60lZ0D7Q",
           "publishedAt": "2026-11-24T18:05:01.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/x8c60lZ0D7Q/hqdefault.jpg",
-          "views": 3456,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 3555,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         },
         {
           "id": "yt-gui8WwsOcrs",
@@ -120,8 +120,8 @@
           "url": "https://www.youtube.com/watch?v=gui8WwsOcrs",
           "publishedAt": "2026-11-25T08:51:46.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/gui8WwsOcrs/hqdefault.jpg",
-          "views": 1126,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 1162,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         },
         {
           "id": "yt-7VtfzlA7LCw",
@@ -132,8 +132,8 @@
           "url": "https://www.youtube.com/watch?v=7VtfzlA7LCw",
           "publishedAt": "2026-10-28T09:00:09.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/7VtfzlA7LCw/hqdefault.jpg",
-          "views": 909,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 910,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         },
         {
           "id": "yt-NX0xN3W6ros",
@@ -145,7 +145,7 @@
           "publishedAt": "2026-11-18T07:00:07.000Z",
           "thumbnail": "https://i3.ytimg.com/vi/NX0xN3W6ros/hqdefault.jpg",
           "views": 640,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         },
         {
           "id": "yt-Ow3UCj9_7e4",
@@ -156,13 +156,13 @@
           "url": "https://www.youtube.com/watch?v=Ow3UCj9_7e4",
           "publishedAt": "2026-11-25T08:48:53.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/Ow3UCj9_7e4/hqdefault.jpg",
-          "views": 577,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 583,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         }
       ]
     },
     "pavel-minar": {
-      "checkedAt": "2026-12-03T07:38:58.845Z",
+      "checkedAt": "2026-12-04T06:18:13.019Z",
       "items": [
         {
           "id": "yt-mjtySOJQmKw",
@@ -173,8 +173,8 @@
           "url": "https://www.youtube.com/watch?v=mjtySOJQmKw",
           "publishedAt": "2026-10-26T11:39:52.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/mjtySOJQmKw/hqdefault.jpg",
-          "views": 1096,
-          "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
+          "views": 1106,
+          "viewsCheckedAt": "2026-12-04T06:18:13.019Z"
         }
       ]
     }
