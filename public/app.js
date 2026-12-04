@@ -2,6 +2,7 @@ import { prompts, workTips } from './content.js';
 import { createProduct } from './product.js';
 import { articlePlatforms, createMagazine, firstSentence, newsPeriods } from './magazine.js';
 import { pagesApi } from './pages-data.js';
+import { dailyProvider, dailyStatusPanel } from './daily.js';
 
 const glyphs = {
   pulse: 'M2 12h5l3-7 4 14 3-7h5', home: 'm3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 21v-7h6v7',
@@ -74,6 +75,7 @@ const state = {
   tips: null, tipsLoading: false, tipsError: false, tipsOther: fromStorage('tips-other', false) === true,
   githubTrends: null, githubTrendsLoading: false, githubTrendsError: false,
   videoGuides: null, videosLoading: false, videosError: false, videosSort: 'newest',
+  dailyEditorial: null, dailyStatus: null, dailyStatusLoaded: false, dailyStatusError: false,
   articleReturn: null, theme: fromStorage('theme', 'dark'), weights: { ...defaultWeights, ...fromStorage('weights', {}) }, followed: list(fromStorage('followed', [])),
   workProfile: fromStorage('workProfile', ''),
   saved: new Set(list(fromStorage('saved', []))), read: new Set(list(fromStorage('read', []))), promptSaved: new Set(list(fromStorage('prompt-saved', []))),
@@ -351,8 +353,18 @@ function promptCards(items) {
   return `<p class="result-count" role="status">${items.length} promptů</p><div class="card-grid">${items.map((item) => `<article class="panel library-card"><div class="news-card-top"><span class="tile-icon purple">${icon('prompt')}</span><button class="icon-button bare" data-action="save-prompt" data-id="${escape(item.id)}" aria-pressed="${state.promptSaved.has(item.id)}" aria-label="${state.promptSaved.has(item.id) ? 'Odebrat prompt z uložených' : 'Uložit prompt'}">${icon('bookmark')}</button></div><span class="mini-label">${escape(item.category)} · ${escape(item.difficulty)}</span><h2><a href="#prompty/${part(item.id)}">${escape(item.title)}</a></h2><p>${escape(item.description)}</p><a class="text-link" href="#prompty/${part(item.id)}">Upravit a zkopírovat</a></article>`).join('')}</div>`;
 }
 
+function promptItems() {
+  const generated = list(state.dailyEditorial?.prompts).filter(item => typeof item.body === 'string' && safeHttpsUrl(item.url)).map(item => ({
+    id: item.id, title: item.title, description: item.summary, text: item.body, category: dailyProvider(item.platform),
+    model: dailyProvider(item.platform), difficulty: 'Praktický prompt', sourceUrl: item.url, sourceName: item.source,
+    sourceDate: item.publishedAt, usageExample: item.usageExample,
+  }));
+  const ids = new Set(generated.map(item => item.id));
+  return [...generated, ...prompts.filter(item => !ids.has(item.id))];
+}
+
 function promptResults() {
-  return promptCards(prompts.filter((item) => (!state.promptCategory || item.category === state.promptCategory) && searchable(state.promptSearch, [item.title, item.description, item.text, item.category])));
+  return promptCards(promptItems().filter((item) => (!state.promptCategory || item.category === state.promptCategory) && searchable(state.promptSearch, [item.title, item.description, item.text, item.category])));
 }
 
 const labels = (items) => [...new Set(items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, 'cs')).map((category) => [category, category]);
@@ -365,17 +377,22 @@ function promptText(item) {
 function promptDetail(item) {
   const keys = [...new Set([...item.text.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)].map((match) => match[1]))];
   const variables = keys.map((key) => list(item.variables).find((variable) => variable.key === key) || { key, label: cap(key.replace(/[_-]/g, ' ')), placeholder: '' });
+  const source = safeHttpsUrl(item.sourceUrl);
+  const example = item.usageExample ? `<h2>Příklad použití</h2><p>${escape(item.usageExample)}</p>`
+    : item.exampleInput || item.exampleOutput ? `<h2>Příklad použití</h2><h3>Vstup</h3><div class="example">${escape(item.exampleInput)}</div><h3>Očekávaný výstup</h3><div class="example">${escape(item.exampleOutput)}</div>` : '';
+  const evidence = source ? `<h${example ? '3' : '2'}>Podklad pro prompt</h${example ? '3' : '2'}><a class="text-link" href="${escape(source)}" target="_blank" rel="noopener noreferrer">${escape(item.sourceName || new URL(source).hostname)}</a>${isDate(item.sourceDate) ? `<p class="meta">Zveřejněno ${escape(date(item.sourceDate))}</p>` : ''}` : '';
   return `<a class="text-link back-link" href="#prompty">Knihovna promptů</a>${titleBlock(item.category, item.title, item.description)}
     <div class="detail-columns"><section class="panel prompt-main"><div class="section-heading"><div><h2>Text promptu</h2><p>${escape(item.model)} · ${escape(item.difficulty)}</p></div><button class="button primary" data-action="copy-prompt" data-id="${escape(item.id)}">${icon('copy')} Zkopírovat</button></div>
     ${variables.length ? `<div class="variables"><h3>Doplňte vlastní hodnoty</h3>${variables.map((variable) => `<label>${escape(variable.label)}<input type="text" data-variable="${escape(variable.key)}" data-prompt="${escape(item.id)}" value="${escape(state.promptValues[item.id]?.[variable.key] || '')}" placeholder="${escape(variable.placeholder)}" maxlength="2500"></label>`).join('')}</div>` : ''}
     <pre id="prompt-preview">${escape(promptText(item))}</pre><button class="button" data-action="save-prompt" data-id="${escape(item.id)}" aria-pressed="${state.promptSaved.has(item.id)}">${icon('bookmark')} ${state.promptSaved.has(item.id) ? 'Uloženo' : 'Uložit prompt'}</button></section>
-    <aside class="panel prompt-examples"><h2>Příklad použití</h2><h3>Vstup</h3><div class="example">${escape(item.exampleInput)}</div><h3>Očekávaný výstup</h3><div class="example">${escape(item.exampleOutput)}</div></aside></div>`;
+    ${example || evidence ? `<aside class="panel prompt-examples">${example}${evidence}</aside>` : ''}</div>`;
 }
 
 function library() {
-  const item = prompts.find((prompt) => prompt.id === state.routeId);
+  const items = promptItems();
+  const item = items.find((prompt) => prompt.id === state.routeId);
   if (item) return promptDetail(item);
-  return `${titleBlock('', 'Prompty', 'Uprav si proměnné a zkopíruj hotové zadání do svého AI nástroje.')}${magazine.tipNavigation()}${filters('prompt-search', 'Hledat prompty', state.promptSearch, 'Hledat v promptech', [['prompt-category', 'Kategorie promptů', 'Všechny kategorie', labels(prompts), state.promptCategory]])}<div id="results">${promptResults()}</div>`;
+  return `${titleBlock('', 'Prompty', 'Uprav si proměnné a zkopíruj hotové zadání do svého AI nástroje.')}${magazine.tipNavigation()}${filters('prompt-search', 'Hledat prompty', state.promptSearch, 'Hledat v promptech', [['prompt-category', 'Kategorie promptů', 'Všechny kategorie', labels(items), state.promptCategory]])}<div id="results">${promptResults()}</div>`;
 }
 
 function workResults() {
@@ -390,12 +407,14 @@ function work() {
 }
 
 function radar() {
-  const items = ranked(modern().filter((item) => item.feature || ['tool', 'feature'].includes(item.kind)), 'newest');
+  const dailyFeatures = new Map(list(state.dailyEditorial?.features).filter(item => item.articleId).map(item => [item.articleId, item]));
+  const items = ranked(modern().filter((item) => dailyFeatures.has(item.id) || item.feature || ['tool', 'feature'].includes(item.kind)), 'newest');
   return `${titleBlock('Novinky produktů', 'Radar funkcí', 'Aktualizace AI služeb, jejich dostupnost, tarify a postupy použití.')}${notice()}
     ${items.length ? `<div class="card-grid">${items.map((item) => {
+      const daily = dailyFeatures.get(item.id);
       const feature = item.feature || {};
-      const doc = safeUrl(feature.docUrl || feature.documentationUrl || feature.officialUrl) || safeUrl(list(item.sources).find((source) => source.official)?.url);
-      return `<article class="panel library-card radar-card"><div class="news-card-top"><span class="tile-icon coral">${icon('radar')}</span><span class="tag">${escape(statuses[item.status] || 'Stav se ověřuje')}</span></div><span class="mini-label">${escape(feature.service || sourceName(item))}</span><h2><a href="${storyLink(item)}">${escape(feature.name || item.title)}</a></h2><p>${escape(item.summary)}</p><dl class="facts"><div><dt>Představení</dt><dd>${escape(date(feature.releasedAt || item.eventDate || item.publishedAt))}</dd></div><div><dt>Dostupnost</dt><dd>${escape(item.availability || 'Neověřeno')}</dd></div><div><dt>Tarif</dt><dd>${escape(feature.tariff || item.pricing || 'Neověřeno')}</dd></div></dl><div class="card-actions"><a class="text-link" href="${storyLink(item)}">Detail a použití</a>${doc ? `<a class="text-link" href="${escape(doc)}" target="_blank" rel="noopener noreferrer">Oficiální informace</a>` : ''}</div></article>`;
+      const doc = safeHttpsUrl(daily?.url) || safeUrl(feature.docUrl || feature.documentationUrl || feature.officialUrl) || safeUrl(list(item.sources).find((source) => source.official)?.url);
+      return `<article class="panel library-card radar-card"><div class="news-card-top"><span class="tile-icon coral">${icon('radar')}</span><span class="tag">${escape(statuses[item.status] || 'Stav se ověřuje')}</span></div><span class="mini-label">${escape(feature.service || sourceName(item))}</span><h2><a href="${storyLink(item)}">${escape(daily?.title || feature.name || item.title)}</a></h2><p>${escape(daily?.summary || item.summary)}</p><dl class="facts"><div><dt>Představení</dt><dd>${escape(date(daily?.publishedAt || feature.releasedAt || item.eventDate || item.publishedAt))}</dd></div><div><dt>Dostupnost</dt><dd>${escape(daily?.availability || item.availability || 'Neověřeno')}</dd></div><div><dt>Tarif</dt><dd>${escape(daily?.pricing || feature.tariff || item.pricing || 'Neověřeno')}</dd></div></dl><div class="card-actions"><a class="text-link" href="${storyLink(item)}">Detail a použití</a>${doc ? `<a class="text-link" href="${escape(doc)}" target="_blank" rel="noopener noreferrer">Oficiální informace</a>` : ''}</div></article>`;
     }).join('')}</div>` : `<div class="panel">${empty('Zatím žádné zpracované funkce', 'Po aktualizaci tady najdete vlastnosti nástrojů a ověřené odkazy.', '<a class="text-link" href="#zdroje">Zkontrolovat zdroje</a>', 'radar')}</div>`}`;
 }
 
@@ -403,16 +422,20 @@ function savedPage() {
   const articles = [...state.saved].map(lookup).filter(Boolean);
   const pending = [...state.saved].filter((id) => !lookup(id) && !state.missingDetails.has(id));
   pending.forEach((id) => { if (!state.pendingDetails.has(id)) void loadArticle(id); });
-  const savedPrompts = prompts.filter((item) => state.promptSaved.has(item.id));
+  const savedPrompts = promptItems().filter((item) => state.promptSaved.has(item.id));
   return `${titleBlock('Na tomto zařízení', 'Oblíbené', 'Uložené novinky, prompty a funkce najdete na jednom místě.')}${product.favoriteFeatures()}${cardHeading('Novinky')}${articles.length ? `<div class="card-grid">${articles.map(storyCard).join('')}</div>` : `<div class="panel">${empty(pending.length ? 'Načítám uložené novinky' : 'Žádné uložené novinky', 'Uložení najdete u novinky i v jejím detailu.', '<a class="text-link" href="#novinky">Procházet novinky</a>', 'bookmark')}</div>`}
     ${pending.length ? '' : [...state.saved].filter((id) => state.missingDetails.has(id) && !lookup(id)).map((id) => `<div class="notice"><span>Uloženou novinku se nepodařilo načíst.</span><button class="text-button" data-action="save" data-id="${escape(id)}">Odebrat z uložených</button></div>`).join('')}
     <section class="section-space">${cardHeading('Prompty')}${savedPrompts.length ? promptCards(savedPrompts) : `<div class="panel">${empty('Žádné uložené prompty', 'Uložte si šablonu z knihovny promptů.', '<a class="text-link" href="#prompty">Otevřít knihovnu</a>', 'prompt')}</div>`}</section>`;
 }
 
+const dailyPanel = () => dailyStatusPanel({ state, escape, date, time, safeHttpsUrl });
+const publicPeriodLinks = () => publicPages ? `<nav class="daily-links" aria-label="Přehledy a funkce">
+  <a class="text-link" href="#obdobi/7d">Týdenní přehled</a><a class="text-link" href="#obdobi/30d">Měsíční přehled</a>
+  <a class="text-link" href="#radar">Nové funkce</a><a class="text-link" href="#funkce">Žebříček funkcí</a></nav>` : '';
+
 function sourceList() {
   const items = state.sources;
-  const hint = publicPages ? 'Kontrola zdrojů je naplánovaná každý den na 06:17 českého času.'
-    : state.digest?.scheduleEnabled === false ? 'Časový plán se zapne po připojení cloudového plánovače.' : 'Hlavní vydání je naplánované na 6:00 českého času.';
+  const hint = state.digest?.scheduleEnabled === false ? 'Časový plán se zapne po připojení cloudového plánovače.' : 'Hlavní vydání je naplánované na 6:00 českého času.';
   const sourceActions = publicPages ? '' : `<div class="toolbar-actions"><button class="button" type="button" data-action="refresh" ${state.refreshing ? 'disabled' : ''}>${icon('refresh', state.refreshing ? 'spin' : '')} ${state.refreshing ? 'Aktualizuji' : 'Aktualizovat'}</button><button class="button" type="button" data-action="suggest">${icon('plus')} Navrhnout zdroj</button></div>`;
   const updated = state.digest?.updatedAt;
   const nextRefresh = state.digest?.nextRefreshAt;
@@ -421,8 +444,10 @@ function sourceList() {
   const method = publicPages
     ? 'Automatické položky vycházejí z původních zdrojů. Česká vysvětlení a hodnocení přínosu doplňuje redakce podle dostupných podkladů.'
     : 'Příspěvky ze sociálních sítí lze doporučit odkazem. Automatický sběr využívá dostupné oficiální kanály a veřejné zdroje s povoleným přístupem.';
-  return `${titleBlock('Transparentnost', 'Zdroje a ověření', 'Ověřitelné odkazy vedou přímo na původní publikaci.')}
-    <div class="panel source-panel"><div class="section-heading"><div><h2>Sběr a zpracování</h2><p>${hint}</p></div>${sourceActions}</div><dl class="facts"><div><dt>${publicPages ? 'Poslední úspěšná kontrola zdrojů' : 'Poslední úspěšná aktualizace'}</dt><dd>${sourceTime(updated)}</dd></div>${publicPages && newestStory ? `<div><dt>Datum nejnovější zprávy</dt><dd>${escape(date(newestStory))}</dd></div>` : ''}${nextRefresh ? `<div><dt>Nejbližší ruční aktualizace</dt><dd>${sourceTime(nextRefresh)}</dd></div>` : ''}</dl><p>O klik míň upřednostňuje oficiální zdroje, RSS a Atom. Shodná hlášení seskupuje a v detailu uvádí míru ověření. U novinek bez doložené dostupnosti nebo tarifu zůstává stav neověřený.</p><p>${method}</p></div>
+  const collectionDetails = publicPages ? (newestStory ? `<div><dt>Datum nejnovější zprávy</dt><dd>${escape(date(newestStory))}</dd></div>` : '')
+    : `<div><dt>Poslední úspěšná aktualizace</dt><dd>${sourceTime(updated)}</dd></div>${nextRefresh ? `<div><dt>Nejbližší ruční aktualizace</dt><dd>${sourceTime(nextRefresh)}</dd></div>` : ''}`;
+  return `${titleBlock('Transparentnost', 'Zdroje a ověření', 'Ověřitelné odkazy vedou přímo na původní publikaci.')}${dailyPanel()}
+    <div class="panel source-panel"><div class="section-heading"><div><h2>Sběr a zpracování</h2>${publicPages ? '' : `<p>${hint}</p>`}</div>${sourceActions}</div>${collectionDetails ? `<dl class="facts">${collectionDetails}</dl>` : ''}<p>O klik míň upřednostňuje oficiální zdroje, RSS a Atom. Shodná hlášení seskupuje a v detailu uvádí míru ověření. U novinek bez doložené dostupnosti nebo tarifu zůstává stav neověřený.</p><p>${method}</p></div>
     <section class="panel source-panel">${cardHeading('Katalog zdrojů')}${items === null ? '<p>Načítám zdroje…</p>' : items === false ? '<p>Katalog zdrojů se nepodařilo načíst. <button class="text-button" data-action="sources">Zkusit znovu</button></p>' : items.length ? `<ul class="source-list">${items.map((source) => `<li><div><strong>${escape(source.name)}</strong><div class="meta">${source.official ? 'Oficiální zdroj' : 'Oborové médium'}${source.lastSuccessAt ? ` · Naposledy dostupný ${escape(date(source.lastSuccessAt))}, ${escape(time(source.lastSuccessAt))}` : ' · Čeká na první sběr'}</div></div>${source.lastError ? '<span class="tag issue">Výpadek</span>' : source.lastSuccessAt ? '<span class="tag">Dostupný</span>' : ''}</li>`).join('')}</ul>` : '<p>Zatím tu nejsou aktivní zdroje.</p>'}</section>`;
 }
 
@@ -451,7 +476,7 @@ function skeleton() {
   return '<div class="loading" aria-label="Načítám obsah" role="status"><div class="skeleton loading-title"></div><div class="skeleton loading-hero"></div><div class="skeleton loading-card"></div></div>';
 }
 
-const pages = { home: () => magazine.home(), prehled: () => magazine.feed(),
+const pages = { home: () => magazine.home() + publicPeriodLinks() + dailyPanel(), prehled: () => magazine.feed() + publicPeriodLinks(),
   tipy: () => state.routeId ? magazine.tipDetail(state.routeId) : magazine.tipsPage(),
   rozsireni: () => state.routeId ? magazine.extensionDetail(state.routeId) : magazine.extensionsPage(),
   github: () => state.routeId ? magazine.githubDetail(state.routeId) : magazine.githubPage(),
@@ -484,6 +509,23 @@ function replaceHomeClicks() {
   if (focused) {
     [...main.querySelectorAll('.mag-click')].find((item) => item.getAttribute('href') === focused)?.focus({ preventScroll: true });
   }
+}
+
+async function loadDailyStatus() {
+  try { state.dailyStatus = await pagesApi('daily-status'); }
+  catch { state.dailyStatusError = true; }
+  finally {
+    state.dailyStatusLoaded = true;
+    const panel = main.querySelector('[data-daily-status]');
+    if (panel) panel.outerHTML = dailyPanel();
+  }
+}
+
+async function loadDailyEditorial() {
+  try { state.dailyEditorial = await pagesApi('daily-editorial'); }
+  catch { return; }
+  if (state.route === 'home') replaceHomeClicks();
+  else if (['prompty', 'radar', 'funkce', 'obdobi', 'ulozene'].includes(state.route)) render();
 }
 
 async function loadDigest() {
@@ -793,7 +835,7 @@ const actions = {
   share: (_button, id) => shareArticle(id), vote,
   'save-prompt': (_button, id) => { toastMessage(toggle(state.promptSaved, 'prompt-saved', id) ? 'Prompt byl uložen.' : 'Prompt byl odebrán z uložených.'); render(); focusAction('save-prompt', id); },
   'copy-prompt': (_button, id) => {
-    const item = prompts.find((prompt) => prompt.id === id);
+    const item = promptItems().find((prompt) => prompt.id === id);
     if (item) void copyPrompt(promptText(item));
   },
   'copy-tip-prompt': (_button, id) => {
@@ -903,7 +945,7 @@ document.addEventListener('input', ({ target }) => {
   if (target.id === 'prompt-search') { state.promptSearch = target.value; replaceResults(); }
   if (target.dataset.variable) {
     const id = target.dataset.prompt;
-    const item = prompts.find((prompt) => prompt.id === id);
+    const item = promptItems().find((prompt) => prompt.id === id);
     if (!item) return;
     state.promptValues[id] ||= {};
     state.promptValues[id][target.dataset.variable] = target.value;
@@ -940,4 +982,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 theme();
 routeChanged(false);
 void loadDigest();
-if (!publicPages) void loadCommunity();
+if (publicPages) {
+  void loadDailyStatus();
+  void loadDailyEditorial();
+} else void loadCommunity();

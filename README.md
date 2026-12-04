@@ -27,7 +27,8 @@ Sestavení vytvoří statický výstup v `dist/` pro GitHub Pages. Veřejný web
 | Automatický sběr pro Teď frčí v AI | [scripts/github-trends.mjs](scripts/github-trends.mjs) |
 | Ručně přidané video návody | [src/video-seeds.mjs](src/video-seeds.mjs) |
 | Sledované kanály a automatický sběr videí | [scripts/video-guides.mjs](scripts/video-guides.mjs) |
-| Automatický archiv | Soubor `news.json` ve větvi `news-history`. Běh načítá pracovní kopii do `data/news.json`. |
+| Denní prompty, tipy, funkce, výběr a přehledy | [scripts/update-daily.mjs](scripts/update-daily.mjs) |
+| Automatický archiv | Ověřené novinky, videa, trendy, denní vydání a stav ve větvi `news-history`. |
 
 Při ručním doplnění novinky zachovejte skutečné datum publikace a přímý odkaz na originál. Pro překlad automaticky získané položky upravte redakční data s původním odkazem, aby se obě verze spojily. U samostatného tipu doplňte jméno autora, přímý veřejný odkaz a české shrnutí, které lze ověřit ze zdroje.
 
@@ -39,8 +40,12 @@ Denní workflow aktualizuje **Video návody** z veřejných kanálů YouTube vč
 
 ## Publikace a sběr
 
-V repozitáři nastavte **Settings → Pages → Build and deployment → Source → GitHub Actions**. Workflow [Publikace a novinky](.github/workflows/pages.yml) sestaví web po pushi do `main`. Sběr spouští denně v **06:17 českého času** (`Europe/Prague`) a jeho výsledek přímo publikuje. U prvního nasazení založí archiv. Při výpadku jednotlivých zdrojů pokračuje s dostupnými kanály. Při výpadku všech zdrojů nebo neplatných datech zůstane nasazená poslední funkční verze. GitHub Pages a sběr používají veřejné zdroje a přístup GitHub Actions bez placeného API.
+V repozitáři je pro GitHub Pages nastaven zdroj **GitHub Actions**. Workflow [Publikace a novinky](.github/workflows/pages.yml) sestaví web po pushi do `main`. Denní sběr je naplánován na **06:15 v časovém pásmu Europe/Prague**. Pokud chybí úspěšný denní běh, workflow kontrolu zopakuje v **07:25** a **08:35**. GitHub může čas startu posunout podle dostupnosti běžců. Počítač ani ChatGPT či Codex nemusí běžet.
 
-Ruční sběr spustíte přes **Actions → Publikace a novinky → Run workflow → main → Run workflow**. Úspěch ověřte v běhu a na webu podle času **Poslední úspěšná kontrola zdrojů**. Samostatně se zobrazuje datum poslední přidané zprávy.
+Workflow kontroluje veřejné primární zdroje, prioritně vydavatele ChatGPT a Claude. Sběr zachovává datum z originálu, ověřuje odkazy a odstraňuje duplicity. Při malém množství doložených změn může vyjít kratší vydání. Web se nasazuje přímo v tomtéž workflow. Archiv se ukládá po úspěšném nasazení a workflow kontroluje, zda živý web obsluhuje jeho konkrétní vydání.
+
+Volitelná redakční úprava pomocí Gemini používá pouze GitHub Actions secret `GEMINI_FREE_TIER_API_KEY` z projektu Google AI Studio s tarifem Free a bez aktivní fakturace. Bez klíče, při překročení limitu nebo neplatném výstupu vydání zpracují pravidla a připravené praktické postupy. Stavový panel uvádí použitý režim. [Ceník Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing)
+
+Ruční sběr spustíte přes **Actions → Publikace a novinky → Run workflow → main → Run workflow**. Web uvádí poslední úspěšný sběr, počty nově zveřejněných položek, další plánovaný čas a případné výpadky. Při selhání sběru se zobrazí poslední dostupný obsah a stav chyby. Podrobnosti jsou v logu a v přehledu příslušného běhu. GitHub posílá upozornění na neúspěchy podle [nastavení oznámení](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs).
 
 Ve stejném chatu v Codexu použijte „Uprav v O klik míň [změna] a publikuj ji.“ Při publikaci načtěte aktuální `origin/main`, zachovejte místní rozpracované změny, ověřte sestavení a testy, commitněte, pushněte a ověřte konkrétní běh i veřejný web. Příkaz „Aktualizuj novinky teď“ znamená ruční sběr a ověření výsledku online.

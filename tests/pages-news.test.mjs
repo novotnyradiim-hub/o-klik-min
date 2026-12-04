@@ -99,6 +99,29 @@ test('same canonical article across platforms keeps its archive ID and both plat
   assert.equal(after.items[0].sources.length, 1);
 });
 
+test('collects a documented tool update only when its official permalink responds', async () => {
+  const source = newsSources.find(entry => entry.id === 'openai-release-notes');
+  const verified = 'https://openai.com/products/release-notes/chatgpt-memory';
+  const unavailable = 'https://openai.com/products/release-notes/codex-voice';
+  const requests = [];
+  const archive = await run(empty, (url, options) => {
+    requests.push(url);
+    if (url === source.url) {
+      return rss(
+        ['ChatGPT memory for shared workspaces', verified, oldDate, 'ChatGPT memory is now available in shared workspaces.'],
+        ['Codex voice on mobile', unavailable, oldDate, 'Codex voice is now available on mobile.'],
+      );
+    }
+    if (url === verified) return new Response(null, { status: options.method === 'HEAD' ? 405 : 206 });
+    if (url === unavailable) return Response.redirect('https://unlisted-site.com/not-a-publisher');
+    throw new Error('Unexpected request: ' + url);
+  }, now, { config: [source], verifyLinks: true });
+  assert.equal(archive.items.length, 1);
+  assert.equal(archive.items[0].sources[0].url, verified);
+  assert.equal(archive.items[0].status, 'released');
+  assert.ok(!requests.some(url => url.includes('unlisted-site.com')));
+});
+
 test('an accepted development keeps official beta and regional limits with the original publication time', async () => {
   const archive = await run(empty, () => rss(
     ['ChatGPT adds ability to edit Excel workbooks', articleLink, oldDate, 'This feature is in public beta and available only in the United States.'],

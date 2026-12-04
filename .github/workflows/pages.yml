@@ -4,7 +4,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '15 6 * * *'
+      timezone: Europe/Prague
+    - cron: '25 7 * * *'
+      timezone: Europe/Prague
+    - cron: '35 8 * * *'
       timezone: Europe/Prague
   workflow_dispatch:
 
@@ -18,25 +22,57 @@ permissions:
 env:
   ARCHIVE_REF: refs/heads/news-history
   MAIN_REF: refs/heads/main
+  ARCHIVE_FILES: news.json github-trends.json video-guides.json daily-editorial.json daily-status.json
 
 jobs:
   build:
     name: Kontrola zdrojů a sestavení
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
-      contents: write
+      actions: read
+      contents: read
       pages: read
     outputs:
-      archive: ${{ steps.store-archive.outputs.commit }}
+      publish: ${{ steps.retry.outputs.skip != 'true' }}
+      archive_parent: ${{ steps.load-archive.outputs.parent }}
+      failed: ${{ steps.checks.outputs.failed }}
+      publication_attempt: ${{ steps.build-pages.outputs.attempt }}
     steps:
+      - name: Zjistit, zda je potřeba záložní běh
+        id: retry
+        if: github.event_name == 'schedule' && github.event.schedule != '15 6 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: Europe/Prague
+        shell: bash
+        run: |
+          today=$(date +%F)
+          if ! runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs" \
+            -f branch=main -f status=success -f "created=>=$today" -F per_page=100 \
+            --jq '.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch") | .run_started_at'); then
+            echo "::warning::Předchozí běhy se nepodařilo ověřit, kontrola zdrojů proběhne znovu."
+            exit 0
+          fi
+          while IFS= read -r started; do
+            [[ -n "$started" ]] || continue
+            local_start=$(date -d "$started" '+%F %H:%M')
+            if [[ "$local_start" == "$today "* && "$local_start" > "$today 06:14" ]]; then
+              echo 'skip=true' >> "$GITHUB_OUTPUT"
+              echo 'Dnešní kontrola zdrojů a publikace už proběhly.' >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done <<< "$runs"
+
       - name: Načíst kód
+        if: steps.retry.outputs.skip != 'true'
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
 
       - name: Ověřit aktuální verzi kódu
+        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
           latest=$(git ls-remote --exit-code origin "$MAIN_REF" | cut -f1)
@@ -46,40 +82,45 @@ jobs:
           fi
 
       - name: Připravit Node.js
+        if: steps.retry.outputs.skip != 'true'
         uses: actions/setup-node@v7.1.0
         with:
           node-version: 24
           package-manager-cache: false
 
-      - name: Načíst archiv
+      - name: Načíst archiv a připravit výchozí data
         id: load-archive
+        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
-          status=0
-          git ls-remote --exit-code origin "$ARCHIVE_REF" >/dev/null || status=$?
-          case "$status" in
-            0)
-              git fetch --no-tags --depth=1 origin "$ARCHIVE_REF"
-              parent=$(git rev-parse FETCH_HEAD)
-              git show "$parent:news.json" > data/news.json
-              if git cat-file -e "$parent:github-trends.json" 2>/dev/null; then
-                git show "$parent:github-trends.json" > data/github-trends.json
-                echo "trends=true" >> "$GITHUB_OUTPUT"
+          parent=$(git ls-remote origin "$ARCHIVE_REF" | cut -f1)
+          if [[ -n "$parent" ]]; then
+            git fetch --no-tags --depth=1 origin "$ARCHIVE_REF"
+            parent=$(git rev-parse FETCH_HEAD)
+            git cat-file -e "$parent:news.json"
+            for file in $ARCHIVE_FILES; do
+              if git cat-file -e "$parent:$file" 2>/dev/null; then
+                git show "$parent:$file" > "data/$file"
               fi
-              if git cat-file -e "$parent:video-guides.json" 2>/dev/null; then
-                git show "$parent:video-guides.json" > data/video-guides.json
-                echo "videos=true" >> "$GITHUB_OUTPUT"
-              fi
-              echo "parent=$parent" >> "$GITHUB_OUTPUT"
-              ;;
-            2)
-              echo "Větev news-history zatím neexistuje. Proběhne první sběr."
-              ;;
-            *)
-              echo "::error::Nepodařilo se zjistit stav archivu."
-              exit "$status"
-              ;;
-          esac
+            done
+            echo "parent=$parent" >> "$GITHUB_OUTPUT"
+            if git cat-file -e "$parent:github-trends.json" 2>/dev/null; then
+              echo 'trends=true' >> "$GITHUB_OUTPUT"
+            fi
+            if git cat-file -e "$parent:video-guides.json" 2>/dev/null; then
+              echo 'videos=true' >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "Větev news-history zatím neexistuje. Proběhne první sběr."
+          fi
+          baseline="$RUNNER_TEMP/daily-before"
+          mkdir -p "$baseline"
+          for file in $ARCHIVE_FILES; do
+            if [[ -f "data/$file" ]]; then
+              cp "data/$file" "$baseline/"
+            fi
+          done
+          echo "DAILY_BASELINE_DIR=$baseline" >> "$GITHUB_ENV"
 
       - name: Zjistit, zda se změnil sběr novinek
         id: news-coverage
@@ -102,14 +143,15 @@ jobs:
 
       - name: Zkontrolovat novinky
         id: refresh
-        if: github.event_name != 'push' || steps.load-archive.outputs.parent == '' || steps.news-coverage.outputs.refresh == 'true'
+        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.parent == '' || steps.news-coverage.outputs.refresh == 'true')
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/update-news.mjs
 
       - name: Zkontrolovat trendy na GitHubu
         id: trends
-        if: github.event_name != 'push' || steps.load-archive.outputs.trends != 'true'
+        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.trends != 'true')
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -117,14 +159,79 @@ jobs:
 
       - name: Zkontrolovat video návody
         id: videos
-        if: github.event_name != 'push' || steps.load-archive.outputs.videos != 'true'
+        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.videos != 'true')
         continue-on-error: true
         run: node scripts/video-guides.mjs
 
+      - name: Obnovit data z kontrol, které selhaly
+        if: steps.retry.outputs.skip != 'true' && (steps.refresh.outcome == 'failure' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure')
+        env:
+          NEWS_OUTCOME: ${{ steps.refresh.outcome }}
+          TRENDS_OUTCOME: ${{ steps.trends.outcome }}
+          VIDEOS_OUTCOME: ${{ steps.videos.outcome }}
+        shell: bash
+        run: |
+          for check in "news.json:$NEWS_OUTCOME" "github-trends.json:$TRENDS_OUTCOME" "video-guides.json:$VIDEOS_OUTCOME"; do
+            file=${check%%:*}
+            if [[ "${check#*:}" == failure ]]; then
+              if [[ -f "$DAILY_BASELINE_DIR/$file" ]]; then
+                cp "$DAILY_BASELINE_DIR/$file" "data/$file"
+              else
+                rm -f "data/$file"
+              fi
+            fi
+          done
+
+      - name: Zpracovat denní vydání
+        id: editorial
+        if: steps.retry.outputs.skip != 'true' && steps.refresh.outcome == 'success'
+        continue-on-error: true
+        env:
+          GEMINI_FREE_TIER_API_KEY: ${{ secrets.GEMINI_FREE_TIER_API_KEY }}
+        run: node scripts/update-daily.mjs
+
+      - name: Obnovit předchozí vydání po chybě
+        if: steps.editorial.outcome == 'failure'
+        shell: bash
+        run: |
+          if [[ -f "$DAILY_BASELINE_DIR/daily-editorial.json" ]]; then
+            cp "$DAILY_BASELINE_DIR/daily-editorial.json" data/daily-editorial.json
+          else
+            rm -f data/daily-editorial.json
+          fi
+
+      - name: Zapsat stav aktualizace
+        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.refresh.outcome != 'skipped' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure')
+        env:
+          NEWS_OUTCOME: ${{ steps.refresh.outcome }}
+          TRENDS_OUTCOME: ${{ steps.trends.outcome }}
+          VIDEOS_OUTCOME: ${{ steps.videos.outcome }}
+          EDITORIAL_OUTCOME: ${{ steps.editorial.outcome }}
+        run: node scripts/daily-status.mjs
+
+      - name: Vyhodnotit průběh kontroly
+        id: checks
+        if: steps.retry.outputs.skip != 'true'
+        env:
+          NEWS_OUTCOME: ${{ steps.refresh.outcome }}
+          TRENDS_OUTCOME: ${{ steps.trends.outcome }}
+          VIDEOS_OUTCOME: ${{ steps.videos.outcome }}
+          EDITORIAL_OUTCOME: ${{ steps.editorial.outcome }}
+        shell: bash
+        run: |
+          if [[ "$NEWS_OUTCOME" == failure || "$TRENDS_OUTCOME" == failure ||
+            "$VIDEOS_OUTCOME" == failure || "$EDITORIAL_OUTCOME" == failure ]]; then
+            echo 'failed=true' >> "$GITHUB_OUTPUT"
+            echo 'Část kontroly selhala. Web zveřejní poslední ověřená data a stav chyby.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Zjistit cestu GitHub Pages
+        if: steps.retry.outputs.skip != 'true'
         uses: actions/configure-pages@v6.0.0
 
       - name: Ověřit data a sestavit web
+        id: build-pages
+        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
           node scripts/build-pages.mjs
@@ -132,81 +239,64 @@ jobs:
           test -s dist/data/digest.json
           test -s dist/data/github-trends.json
           test -s dist/data/video-guides.json
+          test -s dist/data/daily-status.json
+          jq -n --arg runId "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" --arg commit "$GITHUB_SHA" \
+            '{runId: $runId, attempt: $attempt, commit: $commit}' > dist/data/publication.json
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/daily-archive"
+          for file in $ARCHIVE_FILES; do
+            if [[ -f "data/$file" ]]; then
+              cp "data/$file" "$RUNNER_TEMP/daily-archive/"
+            fi
+          done
 
       - name: Nahrát sestavený web
+        if: steps.retry.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
 
-      - name: Uložit ověřený archiv
-        id: store-archive
-        env:
-          ARCHIVE_PARENT: ${{ steps.load-archive.outputs.parent }}
-          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
-          TRENDS_OUTCOME: ${{ steps.trends.outcome }}
-          VIDEOS_OUTCOME: ${{ steps.videos.outcome }}
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        shell: bash
-        run: |
-          latest=$(git ls-remote --exit-code origin "$MAIN_REF" | cut -f1)
-          if [[ "$latest" != "$GITHUB_SHA" ]]; then
-            echo "::error::V main je novější verze. Tento výstup se nenasadí."
-            exit 1
-          fi
-          commit=$ARCHIVE_PARENT
-          optional_entry() {
-            local name=$1 outcome=$2 blob
-            if [[ "$outcome" == success ]]; then
-              blob=$(git hash-object -w "data/$name")
-              printf '100644 blob %s\t%s\n' "$blob" "$name"
-            elif [[ -n "$ARCHIVE_PARENT" ]]; then
-              git ls-tree "$ARCHIVE_PARENT" -- "$name"
-            fi
-          }
-          if [[ "$REFRESH_OUTCOME" == success || "$TRENDS_OUTCOME" == success || "$VIDEOS_OUTCOME" == success ]]; then
-            news_blob=$(git hash-object -w data/news.json)
-            tree=$(
-              {
-                printf '100644 blob %s\tnews.json\n' "$news_blob"
-                optional_entry github-trends.json "$TRENDS_OUTCOME"
-                optional_entry video-guides.json "$VIDEOS_OUTCOME"
-              } | git mktree
-            )
-            parents=()
-            if [[ -n "$ARCHIVE_PARENT" ]]; then
-              parents=(-p "$ARCHIVE_PARENT")
-            fi
-            commit=$(git commit-tree "$tree" "${parents[@]}" -m "Kontrola zdrojů $GITHUB_RUN_ID")
-            git push origin "$commit:$ARCHIVE_REF"
-          fi
-          test -n "$commit"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Předat archiv k uložení po zveřejnění
+        if: steps.retry.outputs.skip != 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: daily-archive
+          path: ${{ runner.temp }}/daily-archive
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
 
   deploy:
     name: Zveřejnění webu
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Načíst verzi kódu
+        uses: actions/checkout@v7.0.1
+
+      - name: Načíst připravený archiv
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: daily-archive
+          path: ${{ runner.temp }}/daily-archive
+
       - name: Ověřit verzi webu a archivu
         env:
-          GH_TOKEN: ${{ github.token }}
-          EXPECTED_ARCHIVE: ${{ needs.build.outputs.archive }}
+          ARCHIVE_PARENT: ${{ needs.build.outputs.archive_parent }}
         shell: bash
         run: |
-          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          archive=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/news-history" --jq .object.sha)
-          if [[ "$latest" != "$GITHUB_SHA" || "$archive" != "$EXPECTED_ARCHIVE" ]]; then
+          latest=$(git ls-remote --exit-code origin "$MAIN_REF" | cut -f1)
+          archive=$(git ls-remote origin "$ARCHIVE_REF" | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" || "$archive" != "$ARCHIVE_PARENT" ]]; then
             echo "::error::Kód nebo archiv už má novější verzi. Tento výstup se nenasadí."
             exit 1
           fi
@@ -214,3 +304,65 @@ jobs:
       - name: Nasadit na GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+
+      - name: Uložit archiv zveřejněných dat
+        env:
+          ARCHIVE_PARENT: ${{ needs.build.outputs.archive_parent }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        shell: bash
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/daily-archive.index"
+          parents=()
+          if [[ -n "$ARCHIVE_PARENT" ]]; then
+            git fetch --no-tags --depth=1 origin "$ARCHIVE_REF"
+            if [[ "$(git rev-parse FETCH_HEAD)" != "$ARCHIVE_PARENT" ]]; then
+              echo "::error::Archiv se během nasazování změnil."
+              exit 1
+            fi
+            git read-tree "$ARCHIVE_PARENT"
+            parents=(-p "$ARCHIVE_PARENT")
+          else
+            git read-tree --empty
+          fi
+          for file in $ARCHIVE_FILES; do
+            path="$RUNNER_TEMP/daily-archive/$file"
+            if [[ -f "$path" ]]; then
+              blob=$(git hash-object -w "$path")
+              git update-index --add --cacheinfo "100644,$blob,$file"
+            fi
+          done
+          tree=$(git write-tree)
+          if [[ -n "$ARCHIVE_PARENT" && "$tree" == "$(git rev-parse "$ARCHIVE_PARENT^{tree}")" ]]; then
+            exit 0
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Kontrola zdrojů $GITHUB_RUN_ID")
+          git push origin "$commit:$ARCHIVE_REF"
+
+      - name: Ověřit výsledek na živém webu
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          PUBLICATION_ATTEMPT: ${{ needs.build.outputs.publication_attempt }}
+        shell: bash
+        run: |
+          url="${PAGE_URL%/}/data/publication.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for delay in 1 2 3 5 8 13 21 21; do
+            if curl --fail --silent --show-error --max-time 10 "$url" |
+              jq -e --arg runId "$GITHUB_RUN_ID" --arg attempt "$PUBLICATION_ATTEMPT" --arg commit "$GITHUB_SHA" \
+                '.runId == $runId and .attempt == $attempt and .commit == $commit' >/dev/null; then
+              echo 'Živý web vrací data z tohoto běhu.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::error::Živý web ještě nevrátil data nasazená tímto během."
+          exit 1
+
+      - name: Upozornit na chybu aktualizace
+        if: needs.build.outputs.failed == 'true'
+        shell: bash
+        run: |
+          echo "::error::Aktualizace je neúplná. Web zobrazuje stav chyby a poslední ověřená data. Zkontrolujte logy sběru."
+          exit 1

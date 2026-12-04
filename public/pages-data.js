@@ -7,6 +7,8 @@ const urls = {
   sources: new URL('./data/sources.json', import.meta.url),
   'github-trends': new URL('./data/github-trends.json', import.meta.url),
   'video-guides': new URL('./data/video-guides.json', import.meta.url),
+  'daily-editorial': new URL('./data/daily-editorial.json', import.meta.url),
+  'daily-status': new URL('./data/daily-status.json', import.meta.url),
 };
 
 function readData(name) {

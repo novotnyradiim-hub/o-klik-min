@@ -2,6 +2,11 @@ const marketing = /\b(?:behind the scenes|case stud(?:y|ies)|community stories|c
 const consumer = /\b(?:apple watch|gift cards?|movies? (?:and )?showtimes?|shopping assistant|sports scores?|tickets? (?:nearby|for concerts)|wallpapers?)\b/iu;
 const change = /\b(?:add(?:s|ed|ing)?|allow(?:s|ed|ing)?|available|enable(?:s|d)?|introduc(?:e[sd]?|ing)|launch(?:es|ed|ing)?|new|now|preview|releas(?:e[sd]?|ing)|roll(?:s|ed|ing)? out|support(?:s|ed)?)\b/iu;
 
+const productUpdates = new Set(['openai-release-notes', 'claude-blog']);
+const productTopic = /\b(?:chatgpt|claude|codex|gpt-[\d.]+|desktop app|mobile app|file uploads?|memory|voice|projects?|canvas|search|connectors?|skills|workspaces?|artifacts?|models?|spreadsheets?|attachments?|workflows?)\b/iu;
+const releaseFeature = /^\s*(?:[-*+]\s+|\d+\.\s+)?(?:added|introduced|enabled|now supports?)\s+([^\n]{16,220})/imu;
+const commercial = /\b(?:acquisitions?|appoints?|partnership|funding|finances|pricing|discounts?|healthcare|clinical|medical|national security|frontier risks?|watermarking|encryption)\b/iu;
+
 const workflows = [
   {
     source: /^google-workspace-/u,
@@ -155,6 +160,39 @@ function regionAvailability(signal) {
   return 'Dostupnost v ČR zatím neověřena.';
 }
 
+function documentedUpdate(candidate, source, statements) {
+  if (!['chatgpt', 'claude'].includes(source.platform) || commercial.test(candidate.title)) return null;
+  const tool = source.toolLabel || (source.platform === 'claude' ? 'Claude' : 'OpenAI');
+  if (candidate.version) {
+    const feature = String(candidate.description ?? '').match(releaseFeature)?.[1]?.trim();
+    if (!feature || commercial.test(feature) || !productTopic.test(feature)) return null;
+    return {
+      workflow: {
+        title: `${tool} ${candidate.version}: ${feature.replace(/[`*]/gu, '').replace(/[.!]$/u, '')}`.slice(0, 235),
+        summary: `Poznámky k vydání ${candidate.version} uvádějí novou nebo rozšířenou funkci. Podrobnosti jsou v seznamu změn vydavatele.`,
+        topic: 'AI programování', value: 77,
+      },
+      status: sourceStatus(feature, candidate.version),
+      availability: `Vydání ${candidate.version}. ${regionAvailability(feature)}`,
+    };
+  }
+  if (!productUpdates.has(source.id) || !productTopic.test(candidate.title)) return null;
+  const evidence = statements.find(statement => change.test(statement) && productTopic.test(statement)
+    && !commercial.test(statement) && !/\b(?:could someday|might|no longer|partnering|plans? to explore)\b/iu.test(statement));
+  if (!evidence) return null;
+  const status = sourceStatus(evidence) ?? sourceStatus(candidate.title);
+  if (!status && !/\b(?:announc(?:e[sd]?|ing)|added|introduc(?:e[sd]?|ing)|launch(?:es|ed|ing)?|releas(?:e[sd]?|ing)|new ways to|now supports?)\b/iu.test(evidence)) return null;
+  return {
+    workflow: {
+      title: candidate.title.slice(0, 235),
+      summary: `${tool} popisuje produktovou změnu. Přesný popis a podmínky zavádění jsou v oznámení vydavatele.`,
+      topic: 'Produktivita', value: 76,
+    },
+    status: status ?? 'unknown',
+    availability: regionAvailability(evidence),
+  };
+}
+
 export function newsDecision(candidate, source) {
   if (!candidate.official) return { reason: 'Chybí informace přímo od vydavatele.' };
   if (marketing.test(candidate.title) || consumer.test(candidate.title) || /\/customer-stories\//u.test(candidate.url)
@@ -178,5 +216,6 @@ export function newsDecision(candidate, source) {
       };
     }
   }
-  return { reason: 'Zdroj nedokládá konkrétní změnu pracovního postupu.' };
+  return documentedUpdate(candidate, source, statements)
+    ?? { reason: 'Zdroj nedokládá konkrétní změnu pracovního postupu.' };
 }

@@ -1,7 +1,38 @@
 import { strict as assert } from 'node:assert';
 import test from 'node:test';
+import { dailyStatusPanel, dailyTiming } from '../public/daily.js';
 import { articlePlatforms, createMagazine, featuredStory } from '../public/magazine.js';
 import { inNewsPeriod, newsPeriod, pragueDay } from '../public/news-dates.js';
+
+test('denní plán drží 06:15 v Praze při změně času a opakuje zmeškaný běh', () => {
+  assert.equal(dailyTiming({}, new Date('2026-03-29T04:14:00Z')).next.toISOString(), '2026-03-29T04:15:00.000Z');
+  assert.equal(dailyTiming({}, new Date('2026-10-25T05:14:00Z')).next.toISOString(), '2026-10-25T05:15:00.000Z');
+  const status = { lastSuccess: { checkedAt: '2026-03-28T05:20:00Z' } };
+  const retry = dailyTiming(status, new Date('2026-03-29T04:30:00Z'));
+  assert.equal(retry.retry, true);
+  assert.equal(retry.next.toISOString(), '2026-03-29T05:25:00.000Z');
+  assert.equal(retry.stale, false);
+  assert.equal(dailyTiming(status, new Date('2026-03-29T05:26:00Z')).next.toISOString(), '2026-03-29T06:35:00.000Z');
+  assert.equal(dailyTiming(status, new Date('2026-03-29T07:36:00Z')).stale, true);
+  status.lastSuccess.checkedAt = '2026-03-29T04:20:00Z';
+  assert.equal(dailyTiming(status, new Date('2026-03-29T04:30:00Z')).next.toISOString(), '2026-03-30T04:15:00.000Z');
+});
+
+test('panel rozlišuje neúspěšný pokus od posledního vydání a zobrazuje i nulové počty', () => {
+  const state = { publicPages: true, dailyStatusLoaded: true, dailyStatus: {
+    lastSuccess: { checkedAt: '2026-10-24T04:20:00Z', counts: { news: 0, videos: 2 } },
+    lastAttempt: { checkedAt: '2026-10-25T06:20:00Z', outcome: 'error', warnings: ['Chybí klíč <Gemini>.'],
+      runUrl: 'https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/10' },
+  } };
+  const html = dailyStatusPanel({ state, date: String, time: String, now: new Date('2026-10-25T08:36:00Z'),
+    escape: value => String(value).replaceAll('<', '&lt;'), safeHttpsUrl: url => url?.startsWith('https://') ? url : '' });
+  assert.match(html, /Poslední aktualizace selhala/);
+  assert.match(html, /Obsah je zastaralý/);
+  assert.match(html, /Novinky<\/dt><dd>0<\/dd>/);
+  assert.match(html, /Videa<\/dt><dd>2<\/dd>/);
+  assert.match(html, /Chybí klíč &lt;Gemini>/);
+  assert.match(html, /actions\/runs\/10/);
+});
 
 test('datum zprávy a začátek týdne respektují půlnoc v Praze po změně času', () => {
   const now = new Date('2026-03-29T22:30:00Z');

@@ -34,6 +34,20 @@ export const newsSources = [
     return release ? githubReleases({ ...source, ...release }) : [];
   }),
   {
+    id: 'openai-release-notes', name: 'OpenAI · poznámky k vydáním',
+    category: 'ChatGPT a OpenAI', priority: 102, official: true, enabled: true,
+    platform: 'chatgpt', kind: 'news', format: 'feed',
+    url: 'https://openai.com/products/release-notes/rss.xml',
+    publicUrl: 'https://openai.com/products/release-notes/',
+  },
+  {
+    id: 'claude-blog', name: 'Claude · produktové novinky', toolLabel: 'Claude',
+    category: 'Claude a Anthropic', priority: 101, official: true, enabled: true,
+    platform: 'claude', kind: 'news', format: 'feed',
+    url: 'https://claude.com/blog/rss.xml',
+    publicUrl: 'https://claude.com/blog',
+  },
+  {
     id: 'microsoft-copilot', name: 'Microsoft Copilot Blog', toolLabel: 'Microsoft Copilot',
     category: 'Microsoft Copilot', priority: 94, official: true, enabled: true,
     platform: 'other', kind: 'news', format: 'feed',

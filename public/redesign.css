@@ -300,6 +300,42 @@ dialog:has(.brand-promo-player) {
 .mag-click-title { color: #b8accb; font-size: .79rem; line-height: 1.35; overflow-wrap: anywhere; }
 .mag-click-arrow { width: 15px; height: 15px; color: #b69adf; }
 
+.daily-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-block: 24px;
+}
+
+.daily-status {
+  display: grid;
+  gap: 14px;
+  margin-block: 24px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--mag-radius);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.brand-main[data-view='home'] > :is(.daily-status, .daily-links) {
+  width: min(var(--site-width), calc(100% - var(--site-padding) * 2));
+  margin-inline: auto;
+}
+
+.daily-status-head, .daily-status-facts, .daily-status-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; }
+.daily-status h2 { margin: 0; font-size: 1.05rem; }
+.daily-status :is(dl, dd, p) { margin: 0; }
+.daily-status dt { color: var(--muted); font-size: .79rem; }
+.daily-status dd { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.daily-status-result { font-size: .85rem; }
+.daily-status-result:is([data-tone='stale'], [data-tone='partial']) { color: var(--accent); }
+.daily-status-result[data-tone='error'] { color: light-dark(#a02543, #ff9aaf); }
+.daily-status-warnings { margin: 0; padding-inline-start: 1.2em; color: var(--text); font-size: .87rem; }
+.daily-status-counts { border-top: 1px solid var(--line); padding-top: 10px; }
+.daily-status > a { justify-self: start; }
+.daily-summary p { margin-block: 3px 10px; }
+
 @media (min-width: 821px) {
   .brand-workspace:has(.brand-main[data-view='home']) { --masthead-height: 62px; }
 }

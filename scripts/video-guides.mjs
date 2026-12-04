@@ -17,6 +17,7 @@ const feeds = [
   { id: 'ai-v-kostce', name: 'AI v kostce', channel: 'UCbGD49lLTJkCZJal3Doikog' },
   { id: 'pavel-minar', name: 'Pavel Minář', channel: 'UCTli1bRIJXBn9ukrcQdhCcA' },
 ];
+export const videoFeedCount = feeds.length;
 const aiTopics = [
   { match: /\bchatgpt\b/iu, label: 'ChatGPT' },
   { match: /\byour dot\b/iu, label: 'dot' },
@@ -197,7 +198,9 @@ async function readArchive(archivePath = defaultArchive) {
   }
 }
 
-export async function collectVideoGuides(previous, { fetcher = globalThis.fetch, now = new Date(), log = console.log } = {}) {
+export async function collectVideoGuides(previous, {
+  fetcher = globalThis.fetch, now = new Date(), log = console.log, newLimit = Infinity,
+} = {}) {
   validateArchive(previous);
   if (previous.checkedAt && Date.parse(previous.checkedAt) > +now) throw new Error('Archiv již obsahuje novější kontrolu videonávodů.');
   const checkedAt = now.toISOString();
@@ -206,6 +209,13 @@ export async function collectVideoGuides(previous, { fetcher = globalThis.fetch,
     throw new Error('Kontrola všech kanálů YouTube selhala. Poslední archiv je k dispozici.');
   }
 
+  const known = new Set([
+    ...Object.values(previous.sources).flatMap(source => source.items.map(item => item.id)),
+    ...videoSeeds.map(seed => videoSource(seed.url)?.key),
+  ]);
+  const discovered = results.flatMap(result => result.status === 'fulfilled' ? result.value : [])
+    .filter(item => !known.has(item.id)).sort(newest);
+  const selected = new Set([...new Set(discovered.map(item => item.id))].slice(0, newLimit));
   const sources = { ...previous.sources };
   for (const [index, result] of results.entries()) {
     const { id, name } = feeds[index];
@@ -215,6 +225,7 @@ export async function collectVideoGuides(previous, { fetcher = globalThis.fetch,
     }
     const observed = new Map((sources[id]?.items ?? []).map((item) => [item.id, item]));
     for (const item of result.value) {
+      if (!known.has(item.id) && !selected.has(item.id)) continue;
       const older = observed.get(item.id);
       const counts = item.views === undefined && older?.views !== undefined
         ? { views: older.views, viewsCheckedAt: older.viewsCheckedAt } : {};
@@ -252,7 +263,7 @@ export async function readVideoGuides({ archivePath = defaultArchive, now = new 
 }
 
 async function updateArchive() {
-  const archive = await collectVideoGuides(await readArchive());
+  const archive = await collectVideoGuides(await readArchive(), { newLimit: 5 });
   const temporary = `${defaultArchive}.${randomUUID()}.tmp`;
   try {
     await writeFile(temporary, JSON.stringify(archive, null, 2) + '\n', { flag: 'wx' });

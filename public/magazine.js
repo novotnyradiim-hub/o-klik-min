@@ -121,11 +121,16 @@ export function createMagazine({ state, escape, date, time, ranked, score, story
     const story = featuredStory(currentStories().filter((item) => item.id !== featured?.id));
     const tip = tipItems()[0];
     const video = videoItems().sort(publicationOrder)[0];
-    const links = [
+    const picks = (Array.isArray(state.dailyEditorial?.picks) ? state.dailyEditorial.picks : []).map(item => ({
+      label: item.kind === 'video' ? 'Video návod' : 'Z denního výběru', title: item.title,
+      href: safeHttpsUrl(item.url), symbol: item.kind === 'video' ? 'video' : 'link',
+    })).filter(item => item.title && item.href);
+    const links = [...new Map([
+      ...picks,
       story && { label: 'Další novinka', title: story.title, href: storyLink(story), symbol: 'news' },
       tip && { label: 'Tip k vyzkoušení', title: tip.title, href: itemLink('tipy', tip.id), symbol: 'spark' },
       video && { label: 'Video návod', title: video.title, href: safeHttpsUrl(video.url), symbol: 'video' },
-    ].filter(Boolean);
+    ].filter(item => item?.href).map(item => [item.href, item])).values()].slice(0, 3);
 
     if (!links.length) return '<div data-mag-clicks hidden></div>';
     return `<section class="mag-clicks" data-mag-clicks aria-labelledby="mag-clicks-title">

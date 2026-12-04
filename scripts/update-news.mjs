@@ -3,6 +3,7 @@ import { rename, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
+import { isAllowedFeedUrl } from '../src/catalog.mjs';
 import { collectSources, groupCandidates, withFreshness } from '../src/pipeline.mjs';
 import { archivePath, checkArchive, isoDate, readArchive, storyUrl } from './public-news.mjs';
 import { newsSources } from './news-sources.mjs';
@@ -11,6 +12,11 @@ import { newsDecision } from './news-editor.mjs';
 const releaseSizeLimit = 12 * 1024 * 1024;
 const reviewedFields = ['title', 'summary', 'importance', 'application', 'status', 'availability'];
 const lookback = 14 * 86_400_000;
+const dailyLimit = 15;
+const publisherHosts = [
+  'help.openai.com', 'developers.openai.com', 'chatgpt.com', 'www.anthropic.com', 'anthropic.com',
+  'code.claude.com', 'support.claude.com', 'support.anthropic.com',
+];
 const pr = /(?:[.-](?:rc|beta|alpha|dev|nightly|preview)(?:[.-]?\d+)?)(?:$|[.-])/iu;
 const defaultCategories = { chatgpt: 'ChatGPT a OpenAI', claude: 'Claude a Anthropic', other: 'Nové AI nástroje' };
 function healthProblem(id, error) {
@@ -81,6 +87,66 @@ async function releaseCandidates(source, fetcher, now, token) {
   }
 }
 
+async function checkPublisherLink(input, fetcher) {
+  let url = new URL(input);
+  let method = 'HEAD';
+  const signal = AbortSignal.timeout(8_000);
+  try {
+    for (let hop = 0; hop < 6; hop += 1) {
+      if (!isAllowedFeedUrl(url.origin + '/', publisherHosts)) return false;
+      const requestUrl = url.href;
+      const response = await fetcher(requestUrl, {
+        method, signal, redirect: 'manual',
+        headers: method === 'GET' ? { range: 'bytes=0-2047' } : {},
+      });
+      await response.body?.cancel();
+      if (response.ok) return true;
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
+        const location = response.headers.get('location');
+        const target = location && storyUrl(new URL(location, requestUrl).href);
+        if (!target) return false;
+        url = new URL(target);
+      } else if (method === 'HEAD' && [403, 405, 501].includes(response.status)) {
+        method = 'GET';
+      } else {
+        return false;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+async function selectGroups(groups, fetcher, log) {
+  const selected = groups.filter(group => group.existing);
+  const fresh = groups.filter(group => !group.existing);
+  let added = 0;
+  for (let start = 0; start < fresh.length && added < dailyLimit; start += 8) {
+    const batch = fresh.slice(start, start + 8);
+    const verified = await Promise.all(batch.map(async group => {
+      if (!fetcher) return group;
+      const results = await Promise.all(group.candidates.map(async candidate => ({
+        candidate, available: await checkPublisherLink(candidate.url, fetcher),
+      })));
+      const candidates = results.filter(result => result.available).map(result => result.candidate);
+      if (!candidates.length) {
+        log(`Vynecháno, odkaz vydavatele nešlo ověřit: ${group.candidates[0].url}`);
+        return null;
+      }
+      const links = new Set(candidates.map(candidate => candidate.url));
+      const publishedAt = candidates.map(candidate => candidate.publishedAt).sort()[0];
+      return { ...group, candidates, publishedAt, sources: group.sources.filter(source => links.has(source.url)) };
+    }));
+    for (const group of verified.filter(Boolean)) {
+      if (added >= dailyLimit) break;
+      selected.push(group);
+      added += 1;
+    }
+  }
+  return selected;
+}
+
 function itemFor(group, config, now) {
   const primary = group.candidates[0];
   const source = config.get(primary.sourceId);
@@ -104,7 +170,7 @@ function itemFor(group, config, now) {
 }
 
 export async function collectNews(previous, {
-  fetcher = globalThis.fetch, now = new Date(), config = newsSources, log = console.log, report, token,
+  fetcher = globalThis.fetch, now = new Date(), config = newsSources, log = console.log, report, token, verifyLinks = false,
 } = {}) {
   checkArchive(previous);
   const [feeds, ...repositories] = await Promise.all([
@@ -150,7 +216,8 @@ export async function collectNews(previous, {
     },
   });
   const items = new Map(previous.items.map(item => [item.id, item]));
-  for (const group of groups) {
+  const selected = await selectGroups(groups, verifyLinks ? fetcher : null, log);
+  for (const group of selected) {
     const existing = group.existing;
     const item = itemFor(group, internal, now);
     const exactPrimary = existing && group.candidates[0].url === storyUrl(existing.sources[0].url);
@@ -180,6 +247,7 @@ async function updateNews() {
   if (process.argv.length > (probe ? 3 : 2)) throw new Error('Použití: node scripts/update-news.mjs [--probe]');
   const archive = await collectNews(await readArchive(), {
     token: process.env.GITHUB_TOKEN,
+    verifyLinks: !probe,
     report: probe ? ({ date, source, title, url, workflow, reason }) => {
       console.log(`${date.slice(0, 10)} ${source} ${workflow ? 'PŘIJATO' : 'VYŘAZENO'} · ${title} · ${workflow?.title ?? reason} · ${url}`);
     } : undefined,

@@ -48,7 +48,12 @@ export function createProduct(context) {
   let requestedDay = '';
 
   const lookupTool = (id) => tools.find((tool) => tool.id === id);
-  const lookupFeature = (id) => features.find((feature) => feature.id === id) || productUpdates().find((feature) => feature.id === id) || savedUpdates[id];
+  const lookupFeature = (id) => {
+    const feature = features.find((feature) => feature.id === id) || dailyFeatures().find((feature) => feature.id === id)
+      || productUpdates().find((feature) => feature.id === id) || savedUpdates[id];
+    const score = list(state.dailyEditorial?.ranking).find(item => dailyFeatureId(item) === id)?.score;
+    return feature && Number.isFinite(score) ? { ...feature, score } : feature;
+  };
   const segment = (id) => encodeURIComponent(id);
   const featureLink = (feature) => `#funkce/${segment(feature.id)}`;
   const toolLink = (tool) => ['chatgpt', 'claude'].includes(tool.id) ? `#${tool.id}` : `#nastroje/${segment(tool.id)}`;
@@ -141,10 +146,17 @@ export function createProduct(context) {
   }
 
   const periodBrief = (data) => {
+    if (state.publicPages) {
+      const period = currentPeriod();
+      const edition = period === '7d' ? state.dailyEditorial?.weekly : period === '30d' ? state.dailyEditorial?.monthly : null;
+      if (edition?.from && edition.to) {
+        const items = list(edition.items).filter(item => safeUrl(item.url));
+        return `<section class="panel period-brief"><h2>${period === '7d' ? 'Týdenní přehled' : 'Měsíční přehled'}</h2><p class="meta">${escape(date(edition.from))} – ${escape(date(edition.to))}</p>
+          ${items.length ? `<ul class="clean-list daily-summary">${items.map(item => `<li>${external(item.url, item.title)}${item.summary ? `<p>${escape(item.summary)}</p>` : ''}</li>`).join('')}</ul>` : '<p>Za toto období v dostupných zdrojích nejsou žádné ověřené novinky.</p>'}</section>`;
+      }
+      return data && !data.items.length ? noItems('V tomto období zatím žádná novinka není', 'V archivu najdete poslední dostupné zprávy.', '<a class="text-link" href="#novinky">Otevřít archiv</a>', 'calendar') : '';
+    }
     if (!data) return '';
-    if (state.publicPages) return data.items.length
-      ? ''
-      : noItems('V tomto období zatím žádná novinka není', 'V archivu najdete poslední dostupné zprávy.', '<a class="text-link" href="#novinky">Otevřít archiv</a>', 'calendar');
     const brief = data.brief;
     const latest = data.generatedAt || brief?.generatedAt;
     if (brief) return `<section class="panel period-brief"><div class="mini-label">${icon('spark')} Souhrn AI editora</div><h2>${escape(brief.title || 'Nejdůležitější v období')}</h2><p>${escape(brief.summary)}</p>${list(brief.highlights).length ? `<ul class="clean-list">${brief.highlights.map((highlight) => `<li>${highlight.id ? `<a href="${storyLink(highlight)}">${escape(highlight.text)}</a>` : escape(highlight.text)}</li>`).join('')}</ul>` : ''}${brief.recommendation ? `<div class="example"><strong>Co stojí za vyzkoušení</strong><p>${escape(brief.recommendation)}</p></div>` : ''}<div class="meta">${escape(modes.ai)}${latest ? ` · ${escape(date(latest))}, ${escape(time(latest))}` : ''}</div></section>`;
@@ -239,14 +251,27 @@ export function createProduct(context) {
   function featureCard(feature, index) {
     const tool = lookupTool(feature.toolId);
     const teamVotes = Number(state.community.votes?.[feature.articleId || `feature-${feature.id}`]) || 0;
-    return `<article class="panel library-card feature-card"><div class="news-card-top"><div class="feature-badge">${tool ? toolMark(tool) : `<span class="tile-icon coral">${icon('medal')}</span>`}${index ? `<span class="meta">${index}. místo</span>` : ''}</div>${featureStar(feature)}</div><span class="mini-label">${escape(tool?.name || 'AI funkce')}</span><h2><a href="${featureLink(feature)}">${escape(feature.name)}</a></h2><p>${escape(feature.summary)}</p><dl class="feature-scores"><div><dt>Skóre přínosu</dt><dd>${Number(feature.score) || 0}</dd></div><div><dt>WOW</dt><dd>${Number(feature.wow) || 0}</dd></div><div><dt>Praktické</dt><dd>${Number(feature.practical) || 0}</dd></div></dl><div class="meta">${escape(feature.level)} · ${escape(feature.tariff)}${teamVotes ? ` · ${teamVotes} hlasů kolegů` : ''}</div>${featureActions(feature)}<a class="text-link" href="${featureLink(feature)}">Příklad a návod</a></article>`;
+    const scores = [['Skóre přínosu', feature.score], ['WOW', feature.wow], ['Praktické', feature.practical]].filter(([, value]) => Number.isFinite(value));
+    const info = [feature.level, feature.tariff, teamVotes ? `${teamVotes} hlasů kolegů` : ''].filter(Boolean).join(' · ');
+    return `<article class="panel library-card feature-card"><div class="news-card-top"><div class="feature-badge">${tool ? toolMark(tool) : `<span class="tile-icon coral">${icon('medal')}</span>`}${index ? `<span class="meta">${index}. místo</span>` : ''}</div>${featureStar(feature)}</div><span class="mini-label">${escape(tool?.name || 'AI funkce')}</span><h2><a href="${featureLink(feature)}">${escape(feature.name)}</a></h2><p>${escape(feature.summary)}</p>${scores.length ? `<dl class="feature-scores">${scores.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}${info ? `<div class="meta">${escape(info)}</div>` : ''}${featureActions(feature)}<a class="text-link" href="${featureLink(feature)}">${feature.howTo || feature.example ? 'Příklad a návod' : 'Detail a zdroj'}</a></article>`;
   }
 
   function featureDetail(feature) {
     const tool = lookupTool(feature.toolId);
     const heading = titleBlock(tool?.name || 'Nejlepší funkce', feature.name, feature.summary, featureStar(feature));
     const workflow = Array.isArray(feature.howTo) ? numbered(feature.howTo) : `<p>${escape(feature.howTo)}</p>`;
-    return `<a class="text-link back-link" href="#funkce">Nejlepší funkce</a>${heading}${featureActions(feature, true)}<div class="article-layout section-space"><section class="panel article-prose"><section><h2>Konkrétní příklad</h2><p>${escape(feature.example)}</p></section><section><h2>Jak ji použít</h2>${workflow}</section>${feature.limitations ? `<section><h2>Omezení</h2>${Array.isArray(feature.limitations) ? bullets(feature.limitations) : `<p>${escape(feature.limitations)}</p>`}</section>` : ''}${feature.articleId ? `<a class="text-link" href="${storyLink({ id: feature.articleId })}">Ověření a související zdroje</a>` : ''}${external(feature.docUrl, 'Návod v oficiální dokumentaci')}</section><section class="panel score-panel"><div class="score larger">${Number(feature.score) || 0}</div><h2>${feature.articleId ? 'Skóre přínosu' : 'Redakční skóre přínosu'}</h2><dl class="facts">${[['WOW efekt', feature.wow], ['Praktická využitelnost', feature.practical], ['Potenciál úspory času', feature.time], ['Obtížnost', feature.level], ['Tarif', feature.tariff], ['Ověřeno', feature.checkedAt ? date(feature.checkedAt) : '']].filter(([, value]) => value != null && value !== '').map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>${tool ? `<a class="text-link" href="${toolLink(tool)}">Profil ${escape(tool.name)}</a>` : ''}</section></div>`;
+    return `<a class="text-link back-link" href="#funkce">Nejlepší funkce</a>${heading}${featureActions(feature, true)}<div class="article-layout section-space"><section class="panel article-prose">${feature.example ? `<section><h2>Konkrétní příklad</h2><p>${escape(feature.example)}</p></section>` : ''}${feature.howTo ? `<section><h2>Jak ji použít</h2>${workflow}</section>` : ''}${feature.limitations ? `<section><h2>Dostupnost a omezení</h2>${Array.isArray(feature.limitations) ? bullets(feature.limitations) : `<p>${escape(feature.limitations)}</p>`}</section>` : ''}${feature.articleId ? `<a class="text-link" href="${storyLink({ id: feature.articleId })}">Ověření a související zdroje</a>` : ''}${external(feature.docUrl, feature.source ? `Zdroj · ${feature.source}` : 'Návod v oficiální dokumentaci')}</section><section class="panel score-panel">${Number.isFinite(feature.score) ? `<div class="score larger">${feature.score}</div><h2>${feature.articleId ? 'Skóre přínosu' : 'Redakční skóre přínosu'}</h2>` : '<h2>Údaje o funkci</h2>'}<dl class="facts">${[['WOW efekt', feature.wow], ['Praktická využitelnost', feature.practical], ['Potenciál úspory času', feature.time], ['Obtížnost', feature.level], ['Tarif', feature.tariff], ['Vydáno', feature.launchedAt ? date(feature.launchedAt) : ''], ['Ověřeno', feature.checkedAt ? date(feature.checkedAt) : '']].filter(([, value]) => value != null && value !== '').map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>${tool ? `<a class="text-link" href="${toolLink(tool)}">Profil ${escape(tool.name)}</a>` : ''}</section></div>`;
+  }
+
+  const dailyFeatureId = item => item.articleId ? `live-${item.articleId}` : item.id;
+
+  function dailyFeatures() {
+    return list(state.dailyEditorial?.features).filter(item => safeUrl(item.url)).map(item => ({
+      id: dailyFeatureId(item), articleId: item.articleId, toolId: item.platform, name: item.title, summary: item.summary,
+      docUrl: item.url, source: item.source, launchedAt: item.publishedAt, tariff: item.pricing, limitations: item.availability,
+      howTo: list(item.steps).length ? item.steps : undefined, score: item.score, wow: item.dimensions?.innovation,
+      time: item.dimensions?.time, practical: item.dimensions?.practical,
+    }));
   }
 
   function productUpdates() {
@@ -266,8 +291,14 @@ export function createProduct(context) {
   function rankedFeatures() {
     const now = new Date();
     const currentPeriod = ['week', 'month'].includes(selection);
-    const candidates = currentPeriod ? [...features, ...productUpdates()] : useFilter ? [...features, ...Object.values(savedUpdates)] : features;
-    const valid = candidates.filter((feature) => {
+    const candidates = new Map([...Object.values(savedUpdates), ...(currentPeriod ? productUpdates() : []), ...dailyFeatures(), ...features].map(feature => [feature.id, feature]));
+    const snapshot = new Map(list(state.dailyEditorial?.ranking).map((item, index) => [dailyFeatureId(item), { index, score: item.score }]));
+    for (const [id, ranked] of snapshot) {
+      const feature = candidates.get(id);
+      if (feature && Number.isFinite(ranked.score)) candidates.set(id, { ...feature, score: ranked.score });
+    }
+    const valid = [...candidates.values()].filter((feature) => {
+      if (!currentPeriod && !useFilter && savedUpdates[feature.id] === feature) return false;
       if (useFilter === 'saved' && !featureFavorites.has(feature.id) || ['using', 'try'].includes(useFilter) && featureStates[feature.id] !== useFilter) return false;
       if (['claude', 'chatgpt'].includes(selection)) return feature.toolId === selection;
       if (selection === 'week') return Date.parse(feature.launchedAt) >= now.valueOf() - 7 * day;
@@ -277,7 +308,10 @@ export function createProduct(context) {
       const tags = { work: 'prace', technical: 'technicke', hidden: 'nedocenene' };
       return !tags[selection] || list(feature.tags).includes(tags[selection]);
     });
-    return valid.sort((a, b) => selection === 'time' ? b.time - a.time || b.score - a.score : b.score - a.score).slice(0, ['claude', 'chatgpt'].includes(selection) ? 10 : 20);
+    const orderOf = item => snapshot.get(item.id)?.index ?? Number.MAX_SAFE_INTEGER;
+    return valid.sort((a, b) => (selection === 'all' && !useFilter ? orderOf(a) - orderOf(b) : 0)
+      || (selection === 'time' ? (b.time ?? -1) - (a.time ?? -1) : 0)
+      || (b.score ?? -1) - (a.score ?? -1) || orderOf(a) - orderOf(b)).slice(0, ['claude', 'chatgpt'].includes(selection) ? 10 : 20);
   }
 
   function featurePage() {
@@ -291,7 +325,8 @@ export function createProduct(context) {
   }
 
   function favoriteFeatures() {
-    const items = [...features, ...Object.values(savedUpdates)].filter((feature) => featureFavorites.has(feature.id) || featureStates[feature.id] === 'try');
+    const candidates = new Map([...Object.values(savedUpdates), ...dailyFeatures(), ...features].map(feature => [feature.id, feature]));
+    const items = [...candidates.values()].filter((feature) => featureFavorites.has(feature.id) || featureStates[feature.id] === 'try');
     if (!items.length) return '';
     return `<section class="favorites-features">${cardHeading('Funkce k vyzkoušení a oblíbené', '', '#funkce', 'Žebříčky funkcí')}<div class="card-grid">${items.map((feature) => featureCard(feature)).join('')}</div></section>`;
   }
