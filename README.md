@@ -44,7 +44,7 @@ V repozitáři je pro GitHub Pages nastaven zdroj **GitHub Actions**. Workflow [
 
 Workflow kontroluje veřejné primární zdroje, prioritně vydavatele ChatGPT a Claude. Sběr zachovává datum z originálu, ověřuje odkazy a odstraňuje duplicity. Při malém množství doložených změn může vyjít kratší vydání. Web se nasazuje přímo v tomtéž workflow. Archiv se ukládá po úspěšném nasazení a workflow kontroluje, zda živý web obsluhuje jeho konkrétní vydání.
 
-Volitelná redakční úprava pomocí Gemini používá pouze GitHub Actions secret `GEMINI_FREE_TIER_API_KEY` z projektu Google AI Studio s tarifem Free a bez aktivní fakturace. Bez klíče, při překročení limitu nebo neplatném výstupu vydání zpracují pravidla a připravené praktické postupy. Stavový panel uvádí použitý režim. [Ceník Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing)
+Volitelná redakční úprava pomocí Gemini používá pouze GitHub Actions secret `GEMINI_FREE_TIER_API_KEY` z projektu Google AI Studio s tarifem Free a bez aktivní fakturace. Bez klíče, při překročení limitu nebo neplatném výstupu vydání zpracují pravidla a připravené praktické postupy. Použitý režim uvádí protokol běhu v GitHub Actions. [Ceník Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing)
 
 Ruční sběr spustíte přes **Actions → Publikace a novinky → Run workflow → main → Run workflow**. Web uvádí poslední úspěšný sběr, počty nově zveřejněných položek, další plánovaný čas a případné výpadky. Při selhání sběru se zobrazí poslední dostupný obsah a stav chyby. Podrobnosti jsou v logu a v přehledu příslušného běhu. GitHub posílá upozornění na neúspěchy podle [nastavení oznámení](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs).
 

@@ -21,7 +21,7 @@ test('denní plán drží 06:15 v Praze při změně času a opakuje zmeškaný 
 test('panel rozlišuje neúspěšný pokus od posledního vydání a zobrazuje i nulové počty', () => {
   const state = { publicPages: true, dailyStatusLoaded: true, dailyStatus: {
     lastSuccess: { checkedAt: '2026-10-24T04:20:00Z', counts: { news: 0, videos: 2 } },
-    lastAttempt: { checkedAt: '2026-10-25T06:20:00Z', outcome: 'error', warnings: ['Chybí klíč <Gemini>.'],
+    lastAttempt: { checkedAt: '2026-10-25T06:20:00Z', outcome: 'error', warnings: ['Výpadek <zdroje>.'],
       runUrl: 'https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/10' },
   } };
   const html = dailyStatusPanel({ state, date: String, time: String, now: new Date('2026-10-25T08:36:00Z'),
@@ -30,8 +30,23 @@ test('panel rozlišuje neúspěšný pokus od posledního vydání a zobrazuje i
   assert.match(html, /Obsah je zastaralý/);
   assert.match(html, /Novinky<\/dt><dd>0<\/dd>/);
   assert.match(html, /Videa<\/dt><dd>2<\/dd>/);
-  assert.match(html, /Chybí klíč &lt;Gemini>/);
+  assert.match(html, /Výpadek &lt;zdroje>/);
   assert.match(html, /actions\/runs\/10/);
+});
+
+test('panel potvrzuje úspěšnou publikaci i bez volitelného Gemini', () => {
+  const checkedAt = '2026-10-25T06:20:00Z';
+  const state = { publicPages: true, dailyStatusLoaded: true, dailyStatus: {
+    lastSuccess: { checkedAt, counts: { prompts: 4 } },
+    lastAttempt: { checkedAt, outcome: 'success', editor: 'deterministic', editorReason: 'key-missing' },
+  } };
+  const html = dailyStatusPanel({
+    state, escape: String, date: String, time: String, safeHttpsUrl: () => '',
+    now: new Date('2026-10-25T08:36:00Z'),
+  });
+  assert.match(html, /Aktualizace proběhla/);
+  assert.match(html, /Prompty<\/dt><dd>4<\/dd>/);
+  assert.doesNotMatch(html, /Gemini|klíč/iu);
 });
 
 test('datum zprávy a začátek týdne respektují půlnoc v Praze po změně času', () => {
