@@ -1,0 +1,712 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-04T09:14:03.850Z",
+  "editor": "deterministic",
+  "editorReason": "key-missing",
+  "linkChecks": {
+    "checked": 55,
+    "ok": 53
+  },
+  "prompts": [
+    {
+      "id": "zprava-editorial-claude-parallel-projects",
+      "articleId": "editorial-claude-parallel-projects",
+      "platform": "claude",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
+      "publishedAt": "2026-11-30",
+      "scope": "automatizace",
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Prompt k tématu „Claude rozděluje práci v projektu do paralelních vláken“",
+      "summary": "Praktická zkouška podle zdroje, zaměřená na téma zkouška pracovního postupu.",
+      "body": "Pracuji na úloze [POPIS ÚLOHY]. Podklady: [VLOŽ ANONYMIZOVANÝ VZOREK]. Námět ke zkoušce: „Až vlastník workspace funkci zapne, otevři Projects a založ vzorový projekt. Zadej dva nezávislé úkoly a zkontroluj jejich výsledky v jednotlivých vláknech.“ Přizpůsob ho mým podkladům. Navrhni tři zkušební případy: úplný vstup, neúplný vstup a opakovaný vstup. Napiš pozorovatelný očekávaný výsledek každého případu i způsob, jak otestovat stav po chybě. Použij pouze smyšlená data.",
+      "usageExample": "Až vlastník workspace funkci zapne, otevři Projects a založ vzorový projekt. Zadej dva nezávislé úkoly a zkontroluj jejich výsledky v jednotlivých vláknech."
+    },
+    {
+      "id": "check-ambiguous-brief",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Nech si odhalit mezery v zadání před zahájením práce",
+      "summary": "Z vágního zadání dostaneš otázky, jejichž odpovědi skutečně změní výsledek.",
+      "body": "Jsi kolega, který přebírá úkol. Zadání: [VLOŽ ZADÁNÍ]. Cíl: [POPIS CÍLE]. Napiš ve dvou větách, jak úkol chápeš. Pak polož nejvýše čtyři otázky, jejichž odpověď by změnila rozsah, termín nebo způsob předání. U každé vysvětli, co bez ní riskujeme. Nakonec sepiš kritéria, podle kterých mohu převzetí výsledku ověřit. Nerozhodnuté věci označ jako otevřené.",
+      "usageExample": "U zadání „udělat přehled zakázek“ vyzkoušej, zda se model zeptá na období, sloupce nebo cílové publikum."
+    },
+    {
+      "id": "track-source-context",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Zaveď v projektu přehled platných verzí podkladů",
+      "summary": "Rozhodnutí zůstanou dohledatelná i po výměně výkazů nebo zápisů.",
+      "body": "Vytvoř přehled verzí z podkladů [NÁZVY NEBO PŘÍLOHY]. U každé verze uveď soubor, datum z dokumentu a použitelný rozsah. Pokud si dvě verze odporují, seřaď je podle doloženého označení revize a cituj obě místa. Má-li přednost určit správce projektu, označ případ jako nerozhodnutý. Nakonec vypiš, které soubory bych měl přejmenovat a jak.",
+      "usageExample": "Přilož dva veřejné technické listy a ověř, že se datum stažení nezamění za datum uvedené v listu."
+    },
+    {
+      "id": "reconcile-input-totals",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Zkontroluj proti kontrolnímu součtu, co se při čištění CSV ztratilo",
+      "summary": "Vést evidenci vyřazených řádků pomůže odhalit chyby dřív, než vznikne graf.",
+      "body": "Zpracuj [PŘILOŽENÉ CSV] se sloupci [VYPIŠ SLOUPCE]. Před čištěním spočítej řádky a součet sloupce [ČÍSELNÝ SLOUPEC]. Rozděl řádky na použité, chybějící hodnoty a duplicity. U každé skupiny uveď počet a součet. Ukaž, zda se skupiny rovnají původnímu celku, a z čeho případný rozdíl vznikl. Původní data zachovej a uveď postup přepočtu.",
+      "usageExample": "Připrav 12 zkušebních řádků, z toho dva shodné, a porovnej počet vyřazených položek se svým očekáváním."
+    }
+  ],
+  "tips": [
+    {
+      "id": "zprava-editorial-claude-parallel-projects",
+      "articleId": "editorial-claude-parallel-projects",
+      "platform": "claude",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
+      "publishedAt": "2026-11-30",
+      "scope": "automatizace",
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Jak vyzkoušet „Claude rozděluje práci v projektu do paralelních vláken“",
+      "summary": "Ověř konkrétní použití na malém vzorku, než postup nasadíš na vlastní data.",
+      "steps": [
+        "Až vlastník workspace funkci zapne, otevři Projects a založ vzorový projekt. Zadej dva nezávislé úkoly a zkontroluj jejich výsledky v jednotlivých vláknech.",
+        "Ulož vstup a očekávaný výsledek. Projdi případné rozdíly a ověř jejich příčinu v podkladech."
+      ]
+    },
+    {
+      "id": "check-ambiguous-brief",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Porovnej dvě verze promptu na stejném zadání",
+      "summary": "Malý kontrolní vzorek ukáže, jestli nová formulace zlepšuje odpověď.",
+      "steps": [
+        "Připrav jeden snadný a jeden nejednoznačný vstup se známým správným výsledkem.",
+        "Spusť původní a změněný prompt v samostatných chatech. Měň vždy jen jednu instrukci.",
+        "Porovnej úplnost, oporu v podkladech a počet ručních oprav. Ulož verzi, která prošla oběma vstupy."
+      ]
+    },
+    {
+      "id": "track-source-context",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Ověř, že Claude v projektu čte správnou revizi",
+      "summary": "Po výměně podkladů zkontroluj aktuální kontext pomocí známého údaje.",
+      "steps": [
+        "Pojmenuj podklad podle data nebo revize a ulož jej do znalostí projektu.",
+        "Zeptej se na jeden údaj, který se proti předchozí verzi změnil. Požádej o název souboru a citovaný úryvek.",
+        "Při rozporu zdroj otevři, uprav pokyny projektu a zkoušku zopakuj v novém chatu projektu."
+      ]
+    },
+    {
+      "id": "reconcile-input-totals",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "title": "Najdi s ChatGPT převrácené datum a desetinnou čárku",
+      "summary": "Na mini CSV ověříš, jak analýza čte místní formáty před importem celého souboru.",
+      "steps": [
+        "Přilož ukázku obsahující 03.04.2026, desetinnou čárku a prázdnou hodnotu.",
+        "Požádej o vypsání načtených typů a převod do jednoznačného formátu, včetně zachování původního sloupce.",
+        "Ověř problémové řádky ručně a až potom zjednodušený převod přenes na skutečný soubor."
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "editorial-claude-parallel-projects",
+      "articleId": "editorial-claude-parallel-projects",
+      "title": "Claude rozděluje práci v projektu do paralelních vláken",
+      "summary": "V jedné konverzaci zadáš více úloh. Claude je může zpracovat souběžně a v projektu ukáže, co čeká na tvoji kontrolu.",
+      "kind": "news",
+      "status": "experimental",
+      "platform": "claude",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
+      "publishedAt": "2026-11-30",
+      "score": 84,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "availability": "Beta pro způsobilé organizace Team a Enterprise. U Teamů Anthropic plánuje automatické zapínání od 9. prosince, pokud ho vlastník nezakáže. U Enterprise je zapnutí na vlastníkovi.",
+      "pricing": "Claude Team nebo Enterprise. Paralelní projekt čerpá limity tarifu rychleji než jeden chat.",
+      "steps": [
+        "Až vlastník workspace funkci zapne, otevři Projects a založ vzorový projekt. Zadej dva nezávislé úkoly a zkontroluj jejich výsledky v jednotlivých vláknech."
+      ]
+    },
+    {
+      "id": "editorial-revit-assistant-november",
+      "articleId": "editorial-revit-assistant-november",
+      "title": "Kontext modelu a IFC export v Autodesk Assistant",
+      "summary": "Listopadová aktualizace zohledňuje aktivní pohled a výběr, zpřístupňuje údaje o listech a podporuje export do IFC.",
+      "kind": "feature",
+      "status": "released",
+      "platform": "other",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Assistant/files/GUID-61896EB5-7949-4BC5-A340-33769C54F006.html",
+      "source": "Poznámky k vydání Autodesk",
+      "publishedAt": "2026-11-23",
+      "score": 90,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "service": "Autodesk Revit",
+      "availability": "Autodesk Assistant je v Revitu 2027 a novějším. Od Revitu 2027.2 dostává i samostatné aktualizace. Dostupnost v ČR zatím neověřena.",
+      "pricing": "Samostatný tarif pro tuto aktualizaci poznámky k vydání neuvádějí.",
+      "steps": [
+        "Otevři demo projekt v podporované verzi Revitu, přejdi do konkrétního pohledu a otevři Autodesk Assistant. Zadej dotaz na skupinu listů nebo na vybraný prvek."
+      ]
+    },
+    {
+      "id": "editorial-chatgpt-sol-chat",
+      "articleId": "editorial-chatgpt-sol-chat",
+      "title": "GPT‑6.2 v chatu",
+      "summary": "OpenAI začalo zavádět verzi GPT‑6.2 Sol pro běžný chat v režimech Instant a Thinking.",
+      "kind": "feature",
+      "status": "rolling_out",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
+      "source": "OpenAI Help Center · Dostupnost GPT‑6.2 v chatu",
+      "publishedAt": "2026-11-23",
+      "score": 81,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "service": "ChatGPT",
+      "availability": "Globální postupné zavádění. U Enterprise záleží na nastavení správce.",
+      "pricing": "Placené tarify Plus, Pro, Business a Enterprise.",
+      "steps": [
+        "V běžném chatu otevři nabídku modelů. Pokud už účet má GPT‑6.2, vyber Latest a dostupnou úroveň v nabídce Thinking."
+      ]
+    },
+    {
+      "id": "editorial-claude-ship-beta",
+      "articleId": "editorial-claude-ship-beta",
+      "title": "Claude Ship",
+      "summary": "Dva beta nástroje doplňují kontrolu kódu o úpravy pull requestů a schvalování podle pravidel repozitáře.",
+      "kind": "feature",
+      "status": "experimental",
+      "platform": "claude",
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "source": "Anthropic",
+      "publishedAt": "2026-11-23",
+      "score": 76,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "service": "Claude Code",
+      "availability": "Claude Team a Enterprise s repozitáři na GitHubu. Code Review je běžně dostupné. PR Steward a Claude Approvals jsou v betě.",
+      "pricing": "Pro provoz v repozitáři se účtuje spotřeba tokenů. Příkaz /ship se započítává do běžného využití Claude Code.",
+      "steps": [
+        "V nastavení týmu otevři Claude Ship. Podle dokumentace nastav Claude Approvals v režimu pozorování na jednom testovacím repozitáři a zkontroluj vyhodnocení."
+      ]
+    },
+    {
+      "id": "editorial-chatgpt-space-plus",
+      "articleId": "editorial-chatgpt-space-plus",
+      "title": "ChatGPT Space se otevírá předplatitelům Plus",
+      "summary": "V jednom místě připravíš stránku nebo prezentaci a můžeš pozvat kolegy, aby ji s tebou upravovali.",
+      "kind": "news",
+      "status": "rolling_out",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=ChatGPT%20Space%20is%20rolling%20out%20to%20Plus",
+      "source": "Poznámky k vydání ChatGPT z 20. listopadu",
+      "publishedAt": "2026-11-20",
+      "score": 86,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "availability": "Globální postupné zavádění pro předplatitele Plus od 18 let.",
+      "pricing": "Předplatné ChatGPT Plus. Otevření sdíleného obsahu vyžaduje oprávnění i účet s přístupem ke Space.",
+      "steps": [
+        "V postranní nabídce otevři Space a zkus z anonymizovaného zápisu vytvořit jednostránkový přehled úkolů a termínů."
+      ]
+    },
+    {
+      "id": "p-0ae5fc1d06e91487",
+      "articleId": "p-0ae5fc1d06e91487",
+      "title": "Claude Code znovu přečte PDF doručená jako obecný soubor",
+      "summary": "Claude Code opravuje načtení PDF z webů a serverů MCP, které soubor označí jako obecná binární data.",
+      "kind": "tool",
+      "status": "released",
+      "platform": "claude",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+      "source": "Anthropic · Claude Code",
+      "publishedAt": "2026-11-19T22:14:41.000Z",
+      "score": 94,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "availability": "Vydání v2.1.329. Dostupnost v ČR zatím neověřena.",
+      "pricing": null,
+      "steps": [
+        "Otevři přes stejný zdroj dříve nečitelný technický list a porovnej jeden převzatý údaj s originálem."
+      ]
+    },
+    {
+      "id": "editorial-chatgpt-live-dictation",
+      "articleId": "editorial-chatgpt-live-dictation",
+      "title": "ChatGPT přepisuje diktát už během mluvení",
+      "summary": "Záznam mluveného zadání se průběžně mění na text. OpenAI také zrušilo desetiminutový limit nahrávání.",
+      "kind": "news",
+      "status": "rolling_out",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Live%20Dictation%20in%20ChatGPT",
+      "source": "Poznámky k vydání ChatGPT z 18. listopadu",
+      "publishedAt": "2026-11-18",
+      "score": 87,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "availability": "Postupné globální zavádění na webu, v aplikaci pro počítač a na iOS i Androidu.",
+      "pricing": "OpenAI uvádí všechny tarify ChatGPT.",
+      "steps": [
+        "V poli zprávy vyber mikrofon a nadiktuj několik vzorových zjištění z obhlídky. Oprav čísla a názvy a požádej o přehled závad a úkolů."
+      ]
+    },
+    {
+      "id": "editorial-office-in-copilot",
+      "articleId": "editorial-office-in-copilot",
+      "title": "Office v aplikaci Copilot",
+      "summary": "Microsoft na Ignite oznámil přímé úpravy souborů Wordu, Excelu a PowerPointu v aplikaci Microsoft 365 Copilot.",
+      "kind": "feature",
+      "status": "released",
+      "platform": "other",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/4572226",
+      "source": "Microsoft Office na Ignite",
+      "publishedAt": "2026-11-17",
+      "score": 91,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "service": "Microsoft 365 Copilot",
+      "availability": "Microsoft uvádí všeobecnou dostupnost pro způsobilé uživatele. U firemních účtů záleží také na nastavení správce.",
+      "pricing": "Pro firemní agenty Office je podle podpory potřeba licence Microsoft 365 Copilot.",
+      "steps": [
+        "V Copilotu otevři nabídku Nástroje nebo Agenti, vyber Word, Excel či PowerPoint a zadej požadavek na zkušební soubor. Po vygenerování otevři náhled a uprav vybranou část."
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "id": "chatgpt-data-analysis",
+      "title": "Analýza dat s kontrolou výpočtu",
+      "summary": "Z nahraného CSV nebo XLSX umí vytvořit součty, graf a postup, který lze ověřit.",
+      "platform": "chatgpt",
+      "source": "help.openai.com",
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 97,
+      "availability": "Před použitím ověřte zacházení s prázdnými daty a jednotkami. Kvóty souborů má každý tarif jiné.",
+      "pricing": "Free s omezením a vyšší tarify",
+      "steps": [
+        "Nahrajte testovací výkaz, popište sloupce a požádejte o tabulku včetně počtu přijatých a vyřazených položek. Prohlédněte podrobnosti analýzy."
+      ]
+    },
+    {
+      "id": "claude-pdf",
+      "title": "PDF s grafy, obrázky a tabulkami",
+      "summary": "Při krátkém PDF může pracovat s textem současně s vizuálními prvky.",
+      "platform": "claude",
+      "source": "support.claude.com",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 96,
+      "availability": "Anthropic uvádí analýzu vizuálních prvků do 100 stran. U PDF o 101–1 000 stranách pracuje s textem. Další limity závisí na umístění a délce kontextu.",
+      "pricing": "Podle plánových limitů nahrávání",
+      "steps": [
+        "Nahrajte originální PDF přes tlačítko +. V dotazu použijte číslo stránky PDF z prohlížeče a vyžádejte si ověřitelný údaj."
+      ]
+    },
+    {
+      "id": "chatgpt-projects",
+      "title": "Projekty se společným kontextem",
+      "summary": "Soustředí související konverzace, soubory a instrukce na jednom místě.",
+      "platform": "chatgpt",
+      "source": "help.openai.com",
+      "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 95,
+      "availability": "Limity souborů závisejí na tarifu. Při založení zvažte, zda má mít projekt oddělenou paměť.",
+      "pricing": "Free a placené tarify",
+      "steps": [
+        "V postranním panelu založte projekt, vložte vlastní instrukce a podklady. Pro druhou úlohu spusťte další chat uvnitř projektu."
+      ]
+    },
+    {
+      "id": "claude-projects",
+      "title": "Projekty se znalostními podklady",
+      "summary": "Uchovají návazné konverzace, instrukce a soubory v jednom pracovním prostoru.",
+      "platform": "claude",
+      "source": "support.claude.com",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 95,
+      "availability": "Nová verze projektů s paralelními vlákny je beta a zavádí se postupně.",
+      "pricing": "Free do pěti projektů, placené tarify podle nastavení",
+      "steps": [
+        "Otevřete Projects, založte projekt a přidejte podklady. V dalším chatu ověřte stejný postup s jiným souborem."
+      ]
+    },
+    {
+      "id": "claude-skills",
+      "title": "Skills pro opakovatelný pracovní postup",
+      "summary": "Přidají Claude návod a referenční vzory pro úlohy, které mají probíhat pokaždé stejně.",
+      "platform": "claude",
+      "source": "support.claude.com",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 95,
+      "availability": "Správce může Skills nebo vlastní tvorbu zakázat. Obsah cizího skillu před aktivací zkontrolujte.",
+      "pricing": "Free a podporované placené tarify s povoleným spuštěním kódu",
+      "steps": [
+        "Povolte spuštění kódu, v Customize → Skills otevřete odpovídající skill. U vlastní šablony otestujte stejný postup na třech krátkých vstupech."
+      ]
+    },
+    {
+      "id": "p-0ae5fc1d06e91487",
+      "articleId": "p-0ae5fc1d06e91487",
+      "title": "Claude Code znovu přečte PDF doručená jako obecný soubor",
+      "summary": "Claude Code opravuje načtení PDF z webů a serverů MCP, které soubor označí jako obecná binární data.",
+      "kind": "tool",
+      "status": "released",
+      "platform": "claude",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+      "source": "Anthropic · Claude Code",
+      "publishedAt": "2026-11-19T22:14:41.000Z",
+      "score": 94,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "availability": "Vydání v2.1.329. Dostupnost v ČR zatím neověřena.",
+      "pricing": null,
+      "steps": [
+        "Otevři přes stejný zdroj dříve nečitelný technický list a porovnej jeden převzatý údaj s originálem."
+      ]
+    },
+    {
+      "id": "chatgpt-pdf",
+      "title": "Čtení PDF s odkazy na stránky",
+      "summary": "Vytáhne údaje z textového PDF a pomůže vytvořit matici požadavků.",
+      "platform": "chatgpt",
+      "source": "help.openai.com",
+      "url": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 94,
+      "availability": "OpenAI uvádí nejvýše tři nahrání denně pro Free. Vizuální vytěžování PDF dokumentuje u Enterprise. Záleží také na typu přílohy a použití.",
+      "pricing": "Free s limity nahrávání. Visual Retrieval závisí na tarifu a místě nahrání.",
+      "steps": [
+        "Přiložte PDF s textovou vrstvou. Požádejte o krátkou citaci, stránku PDF a oddíl. Vizualizace mimo dostupné Visual Retrieval přiložte jako samostatný obrázek."
+      ]
+    },
+    {
+      "id": "claude-cowork",
+      "title": "Cowork pro vícekrokový úkol",
+      "summary": "Rozloží práci na kroky a vrátí hotový soubor, přehled nebo jiný výstup.",
+      "platform": "claude",
+      "source": "support.claude.com",
+      "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 92,
+      "availability": "Přístup k místním zdrojům a ovládání počítače vyžaduje desktopovou aplikaci s odpovídajícími oprávněními.",
+      "pricing": "Pro, Max, Ultra, Team nebo Enterprise",
+      "steps": [
+        "V Claude otevřete Cowork nebo použijte sjednocenou konverzaci. Zadejte formát výsledku a omezte vstupy na demo soubory."
+      ]
+    },
+    {
+      "id": "editorial-office-in-copilot",
+      "articleId": "editorial-office-in-copilot",
+      "title": "Office v aplikaci Copilot",
+      "summary": "Microsoft na Ignite oznámil přímé úpravy souborů Wordu, Excelu a PowerPointu v aplikaci Microsoft 365 Copilot.",
+      "kind": "feature",
+      "status": "released",
+      "platform": "other",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/4572226",
+      "source": "Microsoft Office na Ignite",
+      "publishedAt": "2026-11-17",
+      "score": 91,
+      "addedAt": "2026-12-04T09:14:03.850Z",
+      "service": "Microsoft 365 Copilot",
+      "availability": "Microsoft uvádí všeobecnou dostupnost pro způsobilé uživatele. U firemních účtů záleží také na nastavení správce.",
+      "pricing": "Pro firemní agenty Office je podle podpory potřeba licence Microsoft 365 Copilot.",
+      "steps": [
+        "V Copilotu otevři nabídku Nástroje nebo Agenti, vyber Word, Excel či PowerPoint a zadej požadavek na zkušební soubor. Po vygenerování otevři náhled a uprav vybranou část."
+      ]
+    },
+    {
+      "id": "chatgpt-deep-research",
+      "title": "Deep research s uvedenými zdroji",
+      "summary": "Připraví plán výzkumu a syntézu více zdrojů s odkazy k ověření.",
+      "platform": "chatgpt",
+      "source": "help.openai.com",
+      "url": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt",
+      "publishedAt": null,
+      "addedAt": null,
+      "score": 91,
+      "availability": "Region, tarif a oprávnění konektorů ovlivňují dostupnost. Citace průběžně kontrolujte.",
+      "pricing": "Omezeně na Free, kvóta a přístup podle účtu a regionu",
+      "steps": [
+        "V nástrojích zvolte Deep research. Před spuštěním upravte plán a zvolte povolené weby. Po doběhnutí otevřete citované dokumenty."
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "id": "p-ce62500968732c3e",
+      "articleId": "p-ce62500968732c3e",
+      "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
+      "summary": "Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.",
+      "kind": "news",
+      "status": "rolling_out",
+      "platform": "other",
+      "url": "https://techcommunity.microsoft.com/t5/excel-blog/a-more-powerful-excel-new-functions-and-copilot-capabilities/ba-p/4573868",
+      "source": "Microsoft Excel Blog",
+      "publishedAt": "2026-12-01T17:31:45.000Z",
+      "score": 94,
+      "addedAt": "2026-12-04T09:14:03.850Z"
+    },
+    {
+      "id": "editorial-granite-docling-v2",
+      "articleId": "editorial-granite-docling-v2",
+      "title": "IBM převádí PDF na strukturovaná data i s tabulkami",
+      "summary": "Modely Granite Docling V2 od IBM převádějí stránky dokumentů na strukturovaná data včetně rozložení, nadpisů a tabulek.",
+      "kind": "tool",
+      "status": "released",
+      "platform": "other",
+      "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+      "source": "IBM Research",
+      "publishedAt": "2026-11-30",
+      "score": 91,
+      "addedAt": "2026-12-04T09:14:03.850Z"
+    },
+    {
+      "id": "p-4c68616e72088479",
+      "articleId": "p-4c68616e72088479",
+      "title": "n8n zapíná návrhy a automatické opravy workflow",
+      "summary": "Toto vydání n8n ve výchozím nastavení zapíná návrhy workflow a automatické opravy.",
+      "kind": "tool",
+      "status": "released",
+      "platform": "other",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.5",
+      "source": "n8n · vydání",
+      "publishedAt": "2026-11-30T16:59:49.000Z",
+      "score": 90,
+      "addedAt": "2026-12-04T09:14:03.850Z"
+    }
+  ],
+  "weekly": {
+    "from": "2026-11-28",
+    "to": "2026-12-04",
+    "items": [
+      {
+        "id": "p-ce62500968732c3e",
+        "articleId": "p-ce62500968732c3e",
+        "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
+        "summary": "Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "other",
+        "url": "https://techcommunity.microsoft.com/t5/excel-blog/a-more-powerful-excel-new-functions-and-copilot-capabilities/ba-p/4573868",
+        "source": "Microsoft Excel Blog",
+        "publishedAt": "2026-12-01T17:31:45.000Z",
+        "score": 94
+      },
+      {
+        "id": "editorial-granite-docling-v2",
+        "articleId": "editorial-granite-docling-v2",
+        "title": "IBM převádí PDF na strukturovaná data i s tabulkami",
+        "summary": "Modely Granite Docling V2 od IBM převádějí stránky dokumentů na strukturovaná data včetně rozložení, nadpisů a tabulek.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "other",
+        "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+        "source": "IBM Research",
+        "publishedAt": "2026-11-30",
+        "score": 91
+      },
+      {
+        "id": "p-4c68616e72088479",
+        "articleId": "p-4c68616e72088479",
+        "title": "n8n zapíná návrhy a automatické opravy workflow",
+        "summary": "Toto vydání n8n ve výchozím nastavení zapíná návrhy workflow a automatické opravy.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "other",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.5",
+        "source": "n8n · vydání",
+        "publishedAt": "2026-11-30T16:59:49.000Z",
+        "score": 90
+      },
+      {
+        "id": "editorial-claude-parallel-projects",
+        "articleId": "editorial-claude-parallel-projects",
+        "title": "Claude rozděluje práci v projektu do paralelních vláken",
+        "summary": "V jedné konverzaci zadáš více úloh. Claude je může zpracovat souběžně a v projektu ukáže, co čeká na tvoji kontrolu.",
+        "kind": "news",
+        "status": "experimental",
+        "platform": "claude",
+        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+        "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
+        "publishedAt": "2026-11-30",
+        "score": 84
+      },
+      {
+        "id": "yt-JlOGuapN_5k",
+        "title": "Cooking with Codex: Ep. 2",
+        "summary": "Video ukazuje, jak využít Codex pro tvorbu vlastního řešení.",
+        "kind": "video",
+        "platform": "chatgpt",
+        "url": "https://youtube.com/watch?v=JlOGuapN_5k",
+        "source": "OpenAI",
+        "publishedAt": "2026-12-01T19:24:18.000Z",
+        "score": 83
+      },
+      {
+        "id": "editorial-claude-unified-plugins",
+        "articleId": "editorial-claude-unified-plugins",
+        "title": "Claude sjednocuje nabídku Plugins i pro tarify Team",
+        "summary": "V nabídce Plugins jsou pohromadě nainstalovaná rozšíření, katalog a filtry pro Skills a konektory. Pro tarify Team se změna zavádí od 30. listopadu.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "claude",
+        "url": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
+        "source": "Claude Help Center · Nová stránka Plugins",
+        "publishedAt": "2026-11-30",
+        "score": 83
+      }
+    ]
+  },
+  "monthly": {
+    "from": "2026-11-05",
+    "to": "2026-12-04",
+    "items": [
+      {
+        "id": "p-0ae5fc1d06e91487",
+        "articleId": "p-0ae5fc1d06e91487",
+        "title": "Claude Code znovu přečte PDF doručená jako obecný soubor",
+        "summary": "Claude Code opravuje načtení PDF z webů a serverů MCP, které soubor označí jako obecná binární data.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "claude",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+        "source": "Anthropic · Claude Code",
+        "publishedAt": "2026-11-19T22:14:41.000Z",
+        "score": 94
+      },
+      {
+        "id": "p-ce62500968732c3e",
+        "articleId": "p-ce62500968732c3e",
+        "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
+        "summary": "Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "other",
+        "url": "https://techcommunity.microsoft.com/t5/excel-blog/a-more-powerful-excel-new-functions-and-copilot-capabilities/ba-p/4573868",
+        "source": "Microsoft Excel Blog",
+        "publishedAt": "2026-12-01T17:31:45.000Z",
+        "score": 94
+      },
+      {
+        "id": "editorial-chatgpt-live-dictation",
+        "articleId": "editorial-chatgpt-live-dictation",
+        "title": "ChatGPT přepisuje diktát už během mluvení",
+        "summary": "Záznam mluveného zadání se průběžně mění na text. OpenAI také zrušilo desetiminutový limit nahrávání.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "chatgpt",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Live%20Dictation%20in%20ChatGPT",
+        "source": "Poznámky k vydání ChatGPT z 18. listopadu",
+        "publishedAt": "2026-11-18",
+        "score": 87
+      },
+      {
+        "id": "editorial-granite-docling-v2",
+        "articleId": "editorial-granite-docling-v2",
+        "title": "IBM převádí PDF na strukturovaná data i s tabulkami",
+        "summary": "Modely Granite Docling V2 od IBM převádějí stránky dokumentů na strukturovaná data včetně rozložení, nadpisů a tabulek.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "other",
+        "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+        "source": "IBM Research",
+        "publishedAt": "2026-11-30",
+        "score": 91
+      },
+      {
+        "id": "editorial-chatgpt-space-plus",
+        "articleId": "editorial-chatgpt-space-plus",
+        "title": "ChatGPT Space se otevírá předplatitelům Plus",
+        "summary": "V jednom místě připravíš stránku nebo prezentaci a můžeš pozvat kolegy, aby ji s tebou upravovali.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "chatgpt",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=ChatGPT%20Space%20is%20rolling%20out%20to%20Plus",
+        "source": "Poznámky k vydání ChatGPT z 20. listopadu",
+        "publishedAt": "2026-11-20",
+        "score": 86
+      },
+      {
+        "id": "editorial-office-in-copilot",
+        "articleId": "editorial-office-in-copilot",
+        "title": "Word, Excel a PowerPoint lze upravovat přímo v Copilotu",
+        "summary": "Microsoft na Ignite oznámil přímé úpravy souborů Wordu, Excelu a PowerPointu v aplikaci Microsoft 365 Copilot.",
+        "kind": "feature",
+        "status": "released",
+        "platform": "other",
+        "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/4572226",
+        "source": "Microsoft Office na Ignite",
+        "publishedAt": "2026-11-17",
+        "score": 91
+      },
+      {
+        "id": "p-4c68616e72088479",
+        "articleId": "p-4c68616e72088479",
+        "title": "n8n zapíná návrhy a automatické opravy workflow",
+        "summary": "Toto vydání n8n ve výchozím nastavení zapíná návrhy workflow a automatické opravy.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "other",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.5",
+        "source": "n8n · vydání",
+        "publishedAt": "2026-11-30T16:59:49.000Z",
+        "score": 90
+      },
+      {
+        "id": "editorial-revit-assistant-november",
+        "articleId": "editorial-revit-assistant-november",
+        "title": "Autodesk Assistant v Revitu čte kontext pohledu a propojených modelů",
+        "summary": "Listopadová aktualizace zohledňuje aktivní pohled a výběr, zpřístupňuje údaje o listech a podporuje export do IFC.",
+        "kind": "feature",
+        "status": "released",
+        "platform": "other",
+        "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Assistant/files/GUID-61896EB5-7949-4BC5-A340-33769C54F006.html",
+        "source": "Poznámky k vydání Autodesk",
+        "publishedAt": "2026-11-23",
+        "score": 90
+      },
+      {
+        "id": "editorial-claude-parallel-projects",
+        "articleId": "editorial-claude-parallel-projects",
+        "title": "Claude rozděluje práci v projektu do paralelních vláken",
+        "summary": "V jedné konverzaci zadáš více úloh. Claude je může zpracovat souběžně a v projektu ukáže, co čeká na tvoji kontrolu.",
+        "kind": "news",
+        "status": "experimental",
+        "platform": "claude",
+        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+        "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
+        "publishedAt": "2026-11-30",
+        "score": 84
+      },
+      {
+        "id": "yt-JlOGuapN_5k",
+        "title": "Cooking with Codex: Ep. 2",
+        "summary": "Video ukazuje, jak využít Codex pro tvorbu vlastního řešení.",
+        "kind": "video",
+        "platform": "chatgpt",
+        "url": "https://youtube.com/watch?v=JlOGuapN_5k",
+        "source": "OpenAI",
+        "publishedAt": "2026-12-01T19:24:18.000Z",
+        "score": 83
+      }
+    ]
+  }
+}
