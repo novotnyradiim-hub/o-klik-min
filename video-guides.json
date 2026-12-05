@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-04T09:14:03.496Z",
+  "checkedAt": "2026-12-05T06:07:12.431Z",
   "sources": {
     "openai": {
-      "checkedAt": "2026-12-04T09:14:03.496Z",
+      "checkedAt": "2026-12-05T06:07:12.431Z",
       "items": [
         {
           "id": "yt-1u0hTd86_HU",
@@ -16,6 +16,18 @@
           "thumbnail": "https://i2.ytimg.com/vi/1u0hTd86_HU/hqdefault.jpg",
           "views": 109073,
           "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
+        },
+        {
+          "id": "yt-HyOg_PdrvGg",
+          "title": "Getting started with dots",
+          "summary": "Praktický postup, jak využít ChatGPT.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg",
+          "publishedAt": "2026-12-04T18:00:05.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg",
+          "views": 94029,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-A4UNP-axGHU",
@@ -54,6 +66,42 @@
           "viewsCheckedAt": "2026-12-02T07:34:59.874Z"
         },
         {
+          "id": "yt-7WAElql7uJM",
+          "title": "Add AI to your Site | Getting Started with ChatGPT Sites · Ep. 4",
+          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=7WAElql7uJM",
+          "publishedAt": "2026-12-04T07:00:15.000Z",
+          "thumbnail": "https://i4.ytimg.com/vi/7WAElql7uJM/hqdefault.jpg",
+          "views": 15329,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
+        },
+        {
+          "id": "yt-la8wDFOcAbM",
+          "title": "Build Sites others can use | Getting Started with ChatGPT Sites · Ep. 2",
+          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=la8wDFOcAbM",
+          "publishedAt": "2026-12-04T07:00:38.000Z",
+          "thumbnail": "https://i1.ytimg.com/vi/la8wDFOcAbM/hqdefault.jpg",
+          "views": 5783,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
+        },
+        {
+          "id": "yt-rjs6HzIq_xc",
+          "title": "Build Sites with your dot | Getting Started with ChatGPT Sites · Ep. 5",
+          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
+          "platform": "youtube",
+          "author": "OpenAI",
+          "url": "https://www.youtube.com/watch?v=rjs6HzIq_xc",
+          "publishedAt": "2026-12-04T07:00:12.000Z",
+          "thumbnail": "https://i3.ytimg.com/vi/rjs6HzIq_xc/hqdefault.jpg",
+          "views": 4593,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
+        },
+        {
           "id": "yt-45YGVZc8Rp4",
           "title": "Ask, learn, try it yourself | OpenAI at AWS re:Invent",
           "summary": "Praktický postup, jak využít nástroje OpenAI.",
@@ -66,42 +114,6 @@
           "viewsCheckedAt": "2026-12-03T07:38:58.845Z"
         },
         {
-          "id": "yt-7WAElql7uJM",
-          "title": "Add AI to your Site | Getting Started with ChatGPT Sites · Ep. 4",
-          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
-          "platform": "youtube",
-          "author": "OpenAI",
-          "url": "https://www.youtube.com/watch?v=7WAElql7uJM",
-          "publishedAt": "2026-12-04T07:00:15.000Z",
-          "thumbnail": "https://i4.ytimg.com/vi/7WAElql7uJM/hqdefault.jpg",
-          "views": 417,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
-        },
-        {
-          "id": "yt-la8wDFOcAbM",
-          "title": "Build Sites others can use | Getting Started with ChatGPT Sites · Ep. 2",
-          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
-          "platform": "youtube",
-          "author": "OpenAI",
-          "url": "https://www.youtube.com/watch?v=la8wDFOcAbM",
-          "publishedAt": "2026-12-04T07:00:38.000Z",
-          "thumbnail": "https://i1.ytimg.com/vi/la8wDFOcAbM/hqdefault.jpg",
-          "views": 359,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
-        },
-        {
-          "id": "yt-rjs6HzIq_xc",
-          "title": "Build Sites with your dot | Getting Started with ChatGPT Sites · Ep. 5",
-          "summary": "Video ukazuje, jak využít ChatGPT pro tvorbu vlastního řešení.",
-          "platform": "youtube",
-          "author": "OpenAI",
-          "url": "https://www.youtube.com/watch?v=rjs6HzIq_xc",
-          "publishedAt": "2026-12-04T07:00:12.000Z",
-          "thumbnail": "https://i3.ytimg.com/vi/rjs6HzIq_xc/hqdefault.jpg",
-          "views": 264,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
-        },
-        {
           "id": "yt-Y0TCFh57s2A",
           "title": "Connect tools to your Site | Getting Started with ChatGPT Sites · Ep. 3",
           "summary": "Praktický postup, jak využít ChatGPT.",
@@ -110,13 +122,13 @@
           "url": "https://www.youtube.com/watch?v=Y0TCFh57s2A",
           "publishedAt": "2026-12-04T07:00:26.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/Y0TCFh57s2A/hqdefault.jpg",
-          "views": 219,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 3880,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         }
       ]
     },
     "claude": {
-      "checkedAt": "2026-12-04T09:14:03.496Z",
+      "checkedAt": "2026-12-05T06:07:12.431Z",
       "items": [
         {
           "id": "yt-8Aoq6mJeAXI",
@@ -127,13 +139,13 @@
           "url": "https://www.youtube.com/watch?v=8Aoq6mJeAXI",
           "publishedAt": "2026-11-24T17:01:50.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg",
-          "views": 95999,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 96983,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         }
       ]
     },
     "ai-v-kostce": {
-      "checkedAt": "2026-12-04T09:14:03.496Z",
+      "checkedAt": "2026-12-05T06:07:12.431Z",
       "items": [
         {
           "id": "yt-k1KBD0AHx2s",
@@ -144,8 +156,8 @@
           "url": "https://www.youtube.com/watch?v=k1KBD0AHx2s",
           "publishedAt": "2026-11-17T18:25:05.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/k1KBD0AHx2s/hqdefault.jpg",
-          "views": 7638,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 7733,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-x8c60lZ0D7Q",
@@ -156,8 +168,8 @@
           "url": "https://www.youtube.com/watch?v=x8c60lZ0D7Q",
           "publishedAt": "2026-11-24T18:05:01.000Z",
           "thumbnail": "https://i1.ytimg.com/vi/x8c60lZ0D7Q/hqdefault.jpg",
-          "views": 3568,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 3673,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-gui8WwsOcrs",
@@ -168,8 +180,8 @@
           "url": "https://www.youtube.com/watch?v=gui8WwsOcrs",
           "publishedAt": "2026-11-25T08:51:46.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/gui8WwsOcrs/hqdefault.jpg",
-          "views": 1165,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 1183,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-7VtfzlA7LCw",
@@ -180,8 +192,8 @@
           "url": "https://www.youtube.com/watch?v=7VtfzlA7LCw",
           "publishedAt": "2026-10-28T09:00:09.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/7VtfzlA7LCw/hqdefault.jpg",
-          "views": 910,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 911,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-NX0xN3W6ros",
@@ -193,7 +205,7 @@
           "publishedAt": "2026-11-18T07:00:07.000Z",
           "thumbnail": "https://i3.ytimg.com/vi/NX0xN3W6ros/hqdefault.jpg",
           "views": 640,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         },
         {
           "id": "yt-Ow3UCj9_7e4",
@@ -204,13 +216,13 @@
           "url": "https://www.youtube.com/watch?v=Ow3UCj9_7e4",
           "publishedAt": "2026-11-25T08:48:53.000Z",
           "thumbnail": "https://i4.ytimg.com/vi/Ow3UCj9_7e4/hqdefault.jpg",
-          "views": 583,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 592,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         }
       ]
     },
     "pavel-minar": {
-      "checkedAt": "2026-12-04T09:14:03.496Z",
+      "checkedAt": "2026-12-05T06:07:12.431Z",
       "items": [
         {
           "id": "yt-mjtySOJQmKw",
@@ -221,8 +233,8 @@
           "url": "https://www.youtube.com/watch?v=mjtySOJQmKw",
           "publishedAt": "2026-10-26T11:39:52.000Z",
           "thumbnail": "https://i2.ytimg.com/vi/mjtySOJQmKw/hqdefault.jpg",
-          "views": 1106,
-          "viewsCheckedAt": "2026-12-04T09:14:03.496Z"
+          "views": 1114,
+          "viewsCheckedAt": "2026-12-05T06:07:12.431Z"
         }
       ]
     }

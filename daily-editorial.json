@@ -1,13 +1,61 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-04T09:14:03.850Z",
+  "checkedAt": "2026-12-05T06:07:12.715Z",
   "editor": "deterministic",
   "editorReason": "key-missing",
   "linkChecks": {
-    "checked": 55,
-    "ok": 53
+    "checked": 56,
+    "ok": 55
   },
   "prompts": [
+    {
+      "id": "test-reference-examples",
+      "platform": "claude",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "source": "Claude Platform Docs",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Vytvoř testovací případy pro šablonu odpovědi",
+      "summary": "Získej vstupy, které prověří požadovaný výstup i zacházení s chybějícími údaji.",
+      "body": "Pro šablonu [VLOŽ ŠABLONU] navrhni zkušební sadu. Zahrň běžný vstup, neúplný vstup a vstup se dvěma možnými výklady. Pro každý napiš očekávaný výstup a jedno konkrétní kritérium úspěchu. Použij smyšlená data. Na závěr zkontroluj, zda některý případ projde i s obsahově chybnou odpovědí, a zpřesni kritérium.",
+      "usageExample": "Vyzkoušej na šabloně pro výpis úkolů ze zápisu, kde jeden z účastníků není přidělený jako vlastník."
+    },
+    {
+      "id": "evidence-disagreements",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Prověř rozpor mezi dvěma webovými zdroji",
+      "summary": "Výstup oddělí doložený výrok od toho, který zatím stojí jen na nepřímém popisu.",
+      "body": "Prověř tvrzení [VLOŽ TVRZENÍ] v podkladech [VLOŽ ODKAZY NEBO ÚRYVKY]. U každého zdroje uveď, kdo jej vydal, kdy a co přesně dokládá. Pokud se zdroje rozcházejí, popiš rozdíl v období, definici nebo rozsahu. Upřednostni původní dokument. U nedostupného zdroje popiš mezeru a výrok ponech jako neověřený.",
+      "usageExample": "Porovnej oficiální dokumentaci s příspěvkem, který stejnou funkci popisuje pro jinou zemi."
+    },
+    {
+      "id": "client-version",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Připrav klientskou verzi zprávy bez interních podrobností",
+      "summary": "Z jednoho zápisu vznikne krátká klientská aktualizace s dohledatelnými rozhodnutími.",
+      "body": "Ze zápisu [VLOŽ ZÁPIS] vytvoř česky aktualizaci pro klienta. Uveď schválené práce, otevřené otázky pro klienta a příští termín jen tehdy, pokud je ve vstupu doložený. Interní ceny, osobní údaje a neodsouhlasené varianty přesuň do samostatné poznámky pro mě. Pod aktualizací vypiš údaje, které mám ověřit před odesláním.",
+      "usageExample": "Zkus na smyšleném zápisu, kde se liší interní cílový termín a termín slíbený klientovi."
+    },
+    {
+      "id": "file-handoff",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Převeď seznam požadavků do tabulky pro předání",
+      "summary": "Kolega dostane ověřitelný seznam s odpovědností a stavem každého požadavku.",
+      "body": "Z podkladu [VLOŽ POŽADAVKY] vytvoř tabulku se sloupci ID, požadavek, zadavatel, odpovědná osoba, termín, stav a místo v podkladu. Ke každému řádku připoj krátkou citaci nebo odkaz na oddíl. Prázdné údaje vyznač ke kontrole. Na konci vypiš sporné či duplicitní záznamy. Pokud lze vytvořit soubor, přidej i verzi XLSX.",
+      "usageExample": "Do syntetického zápisu vlož jeden požadavek dvakrát s jiným termínem a ověř, že se rozdíl označí."
+    },
     {
       "id": "zprava-editorial-claude-parallel-projects",
       "articleId": "editorial-claude-parallel-projects",
@@ -60,6 +108,66 @@
     }
   ],
   "tips": [
+    {
+      "id": "test-reference-examples",
+      "platform": "claude",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "source": "Claude Platform Docs",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "U vzorů pro Claude ukaž i situaci, kdy má pole zůstat prázdné",
+      "summary": "Příklad chybějícího údaje stanoví, jak odlišit známou hodnotu od odhadu.",
+      "steps": [
+        "Přidej jeden příklad s úplnými daty a druhý se stejnou strukturou, kde údaj záměrně chybí.",
+        "Ve výstupu ukaž, zda se má chybějící hodnota označit, přeskočit, nebo předat ke kontrole.",
+        "Ověř, že odpověď dodrží pravidlo i u jiného pole než v ukázce."
+      ]
+    },
+    {
+      "id": "evidence-disagreements",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Zkontroluj datum a obsah citace z webového hledání v Claude",
+      "summary": "Před předáním souhrnu ověříš, že odkaz skutečně podpírá tvrzení.",
+      "steps": [
+        "U časově citlivého dotazu vyžádej datum vydání a krátkou pasáž pro každý klíčový výrok.",
+        "Otevři si odkazy v prohlížeči a zkontroluj datum i formulaci. Zvaž, zda odkaz míří na původní zdroj.",
+        "Pokud stránka uvádí odlišný stav, oprav shrnutí a nahraď citaci doloženým odkazem."
+      ]
+    },
+    {
+      "id": "client-version",
+      "platform": "chatgpt",
+      "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Ulož pravidla výstupu jednou do projektu ChatGPT",
+      "summary": "Při opakovaném zpracování stejných typů podkladů udržíš jednotnou terminologii.",
+      "steps": [
+        "Do instrukcí projektu vlož stručný slovník názvů, ukázku výstupu a pravidlo pro neznámé údaje.",
+        "Otevři dva samostatné chaty v tomto projektu se dvěma malými zkušebními vstupy.",
+        "Porovnej názvy sloupců a způsob značení nejasností. Pokyny uprav podle zjištěného rozdílu."
+      ]
+    },
+    {
+      "id": "file-handoff",
+      "platform": "claude",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "source": "Claude Help Center",
+      "publishedAt": null,
+      "addedAt": "2026-12-05T06:07:12.715Z",
+      "title": "Porovnej soubor vytvořený Claude s malou ověřovací tabulkou",
+      "summary": "Před předáním ověříš klíčové hodnoty i formát požadovaného výstupu.",
+      "steps": [
+        "Vytvoř anonymní vzorek, pro který znáš počet řádků a kontrolní součet.",
+        "Požádej o zkušební soubor s vypsaným počtem řádků a kontrolním součtem odděleně.",
+        "Stáhni soubor a otevři jej v cílové aplikaci. Porovnej hodnoty, formát a případné skryté listy."
+      ]
+    },
     {
       "id": "zprava-editorial-claude-parallel-projects",
       "articleId": "editorial-claude-parallel-projects",
@@ -451,6 +559,20 @@
   ],
   "picks": [
     {
+      "id": "p-e590024a1ba6eb49",
+      "articleId": "p-e590024a1ba6eb49",
+      "title": "Úpravy přímo v tabulkách",
+      "summary": "Změna přidává nebo rozšiřuje úpravy v tabulkách.",
+      "kind": "news",
+      "status": "rolling_out",
+      "platform": "other",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html",
+      "source": "Google Workspace Updates · Google Sheets",
+      "publishedAt": "2026-12-02T21:48:09.000Z",
+      "score": 95,
+      "addedAt": "2026-12-05T06:07:12.715Z"
+    },
+    {
       "id": "p-ce62500968732c3e",
       "articleId": "p-ce62500968732c3e",
       "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
@@ -477,26 +599,25 @@
       "publishedAt": "2026-11-30",
       "score": 91,
       "addedAt": "2026-12-04T09:14:03.850Z"
-    },
-    {
-      "id": "p-4c68616e72088479",
-      "articleId": "p-4c68616e72088479",
-      "title": "n8n zapíná návrhy a automatické opravy workflow",
-      "summary": "Toto vydání n8n ve výchozím nastavení zapíná návrhy workflow a automatické opravy.",
-      "kind": "tool",
-      "status": "released",
-      "platform": "other",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.5",
-      "source": "n8n · vydání",
-      "publishedAt": "2026-11-30T16:59:49.000Z",
-      "score": 90,
-      "addedAt": "2026-12-04T09:14:03.850Z"
     }
   ],
   "weekly": {
-    "from": "2026-11-28",
-    "to": "2026-12-04",
+    "from": "2026-11-29",
+    "to": "2026-12-05",
     "items": [
+      {
+        "id": "p-e590024a1ba6eb49",
+        "articleId": "p-e590024a1ba6eb49",
+        "title": "Úpravy přímo v tabulkách",
+        "summary": "Změna přidává nebo rozšiřuje úpravy v tabulkách.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "other",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html",
+        "source": "Google Workspace Updates · Google Sheets",
+        "publishedAt": "2026-12-02T21:48:09.000Z",
+        "score": 95
+      },
       {
         "id": "p-ce62500968732c3e",
         "articleId": "p-ce62500968732c3e",
@@ -550,34 +671,21 @@
         "score": 84
       },
       {
-        "id": "yt-JlOGuapN_5k",
-        "title": "Cooking with Codex: Ep. 2",
-        "summary": "Video ukazuje, jak využít Codex pro tvorbu vlastního řešení.",
+        "id": "yt-HyOg_PdrvGg",
+        "title": "Getting started with dots",
+        "summary": "Praktický postup, jak využít ChatGPT.",
         "kind": "video",
         "platform": "chatgpt",
-        "url": "https://youtube.com/watch?v=JlOGuapN_5k",
+        "url": "https://youtube.com/watch?v=HyOg_PdrvGg",
         "source": "OpenAI",
-        "publishedAt": "2026-12-01T19:24:18.000Z",
-        "score": 83
-      },
-      {
-        "id": "editorial-claude-unified-plugins",
-        "articleId": "editorial-claude-unified-plugins",
-        "title": "Claude sjednocuje nabídku Plugins i pro tarify Team",
-        "summary": "V nabídce Plugins jsou pohromadě nainstalovaná rozšíření, katalog a filtry pro Skills a konektory. Pro tarify Team se změna zavádí od 30. listopadu.",
-        "kind": "news",
-        "status": "rolling_out",
-        "platform": "claude",
-        "url": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
-        "source": "Claude Help Center · Nová stránka Plugins",
-        "publishedAt": "2026-11-30",
+        "publishedAt": "2026-12-04T18:00:05.000Z",
         "score": 83
       }
     ]
   },
   "monthly": {
-    "from": "2026-11-05",
-    "to": "2026-12-04",
+    "from": "2026-11-06",
+    "to": "2026-12-05",
     "items": [
       {
         "id": "p-0ae5fc1d06e91487",
@@ -591,6 +699,19 @@
         "source": "Anthropic · Claude Code",
         "publishedAt": "2026-11-19T22:14:41.000Z",
         "score": 94
+      },
+      {
+        "id": "p-e590024a1ba6eb49",
+        "articleId": "p-e590024a1ba6eb49",
+        "title": "Úpravy přímo v tabulkách",
+        "summary": "Změna přidává nebo rozšiřuje úpravy v tabulkách.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "other",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html",
+        "source": "Google Workspace Updates · Google Sheets",
+        "publishedAt": "2026-12-02T21:48:09.000Z",
+        "score": 95
       },
       {
         "id": "p-ce62500968732c3e",
@@ -695,17 +816,6 @@
         "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
         "publishedAt": "2026-11-30",
         "score": 84
-      },
-      {
-        "id": "yt-JlOGuapN_5k",
-        "title": "Cooking with Codex: Ep. 2",
-        "summary": "Video ukazuje, jak využít Codex pro tvorbu vlastního řešení.",
-        "kind": "video",
-        "platform": "chatgpt",
-        "url": "https://youtube.com/watch?v=JlOGuapN_5k",
-        "source": "OpenAI",
-        "publishedAt": "2026-12-01T19:24:18.000Z",
-        "score": 83
       }
     ]
   }
