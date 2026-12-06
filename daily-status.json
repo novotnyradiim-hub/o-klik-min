@@ -1,27 +1,27 @@
 {
   "lastSuccess": {
-    "checkedAt": "2026-12-05T06:07:23.968Z",
-    "runUrl": "https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/47487233645",
+    "checkedAt": "2026-12-06T06:04:25.922Z",
+    "runUrl": "https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/47616047243",
     "counts": {
       "news": 0,
-      "videos": 1,
-      "prompts": 4,
-      "tips": 4,
+      "videos": 0,
+      "prompts": 0,
+      "tips": 0,
       "features": 0,
-      "worthClicking": 1
+      "worthClicking": 0
     }
   },
   "lastAttempt": {
-    "checkedAt": "2026-12-05T06:07:23.968Z",
-    "runUrl": "https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/47487233645",
+    "checkedAt": "2026-12-06T06:04:25.922Z",
+    "runUrl": "https://github.com/novotnyradiim-hub/o-klik-min/actions/runs/47616047243",
     "outcome": "success",
     "counts": {
       "news": 0,
-      "videos": 1,
-      "prompts": 4,
-      "tips": 4,
+      "videos": 0,
+      "prompts": 0,
+      "tips": 0,
       "features": 0,
-      "worthClicking": 1
+      "worthClicking": 0
     },
     "warnings": [],
     "editor": "deterministic",
