@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-07T06:23:54.965Z",
+  "checkedAt": "2026-12-08T06:09:07.845Z",
   "editor": "deterministic",
   "editorReason": "key-missing",
   "linkChecks": {
@@ -559,20 +559,6 @@
   ],
   "picks": [
     {
-      "id": "p-ce62500968732c3e",
-      "articleId": "p-ce62500968732c3e",
-      "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
-      "summary": "Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.",
-      "kind": "news",
-      "status": "rolling_out",
-      "platform": "other",
-      "url": "https://techcommunity.microsoft.com/t5/excel-blog/a-more-powerful-excel-new-functions-and-copilot-capabilities/ba-p/4573868",
-      "source": "Microsoft Excel Blog",
-      "publishedAt": "2026-12-01T17:31:45.000Z",
-      "score": 94,
-      "addedAt": "2026-12-04T09:14:03.850Z"
-    },
-    {
       "id": "yt-HyOg_PdrvGg",
       "title": "Getting started with dots",
       "summary": "Praktický postup, jak využít ChatGPT.",
@@ -595,25 +581,24 @@
       "publishedAt": "2026-12-04T07:00:38.000Z",
       "score": 83,
       "addedAt": "2026-12-07T06:23:54.965Z"
+    },
+    {
+      "id": "yt-Y0TCFh57s2A",
+      "title": "Connect tools to your Site | Getting Started with ChatGPT Sites · Ep. 3",
+      "summary": "Praktický postup, jak využít ChatGPT.",
+      "kind": "video",
+      "platform": "chatgpt",
+      "url": "https://youtube.com/watch?v=Y0TCFh57s2A",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-04T07:00:26.000Z",
+      "score": 83,
+      "addedAt": "2026-12-08T06:09:07.845Z"
     }
   ],
   "weekly": {
-    "from": "2026-12-01",
-    "to": "2026-12-07",
+    "from": "2026-12-02",
+    "to": "2026-12-08",
     "items": [
-      {
-        "id": "p-ce62500968732c3e",
-        "articleId": "p-ce62500968732c3e",
-        "title": "Excel spojuje vlastnosti produktu do jedné hodnoty pro vzorce",
-        "summary": "Nové funkce entity a dot umožňují v Excelu vytvořit vlastní datový typ a ve vzorcích pracovat s jeho jednotlivými poli.",
-        "kind": "news",
-        "status": "rolling_out",
-        "platform": "other",
-        "url": "https://techcommunity.microsoft.com/t5/excel-blog/a-more-powerful-excel-new-functions-and-copilot-capabilities/ba-p/4573868",
-        "source": "Microsoft Excel Blog",
-        "publishedAt": "2026-12-01T17:31:45.000Z",
-        "score": 94
-      },
       {
         "id": "yt-HyOg_PdrvGg",
         "title": "Getting started with dots",
@@ -668,12 +653,25 @@
         "source": "OpenAI",
         "publishedAt": "2026-12-04T07:00:12.000Z",
         "score": 83
+      },
+      {
+        "id": "p-0ae9801d06ec2aaa",
+        "articleId": "p-0ae9801d06ec2aaa",
+        "title": "Claude Code v2.1.339: Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
+        "summary": "Poznámky k vydání v2.1.339 uvádějí novou nebo rozšířenou funkci. Podrobnosti jsou v seznamu změn vydavatele.",
+        "kind": "tool",
+        "status": "released",
+        "platform": "claude",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+        "source": "Anthropic · Claude Code",
+        "publishedAt": "2026-12-07T21:23:46.000Z",
+        "score": 77
       }
     ]
   },
   "monthly": {
-    "from": "2026-11-08",
-    "to": "2026-12-07",
+    "from": "2026-11-09",
+    "to": "2026-12-08",
     "items": [
       {
         "id": "p-0ae5fc1d06e91487",
