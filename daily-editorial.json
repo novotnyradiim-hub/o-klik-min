@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-08T06:09:07.845Z",
+  "checkedAt": "2026-12-09T06:49:12.538Z",
   "editor": "deterministic",
   "editorReason": "key-missing",
   "linkChecks": {
     "checked": 56,
-    "ok": 54
+    "ok": 55
   },
   "prompts": [
     {
@@ -596,8 +596,8 @@
     }
   ],
   "weekly": {
-    "from": "2026-12-02",
-    "to": "2026-12-08",
+    "from": "2026-12-03",
+    "to": "2026-12-09",
     "items": [
       {
         "id": "yt-HyOg_PdrvGg",
@@ -670,8 +670,8 @@
     ]
   },
   "monthly": {
-    "from": "2026-11-09",
-    "to": "2026-12-08",
+    "from": "2026-11-10",
+    "to": "2026-12-09",
     "items": [
       {
         "id": "p-0ae5fc1d06e91487",
@@ -685,6 +685,19 @@
         "source": "Anthropic · Claude Code",
         "publishedAt": "2026-11-19T22:14:41.000Z",
         "score": 94
+      },
+      {
+        "id": "p-e590024a1ba6eb49",
+        "articleId": "p-e590024a1ba6eb49",
+        "title": "Úpravy přímo v tabulkách",
+        "summary": "Změna přidává nebo rozšiřuje úpravy v tabulkách.",
+        "kind": "news",
+        "status": "rolling_out",
+        "platform": "other",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html",
+        "source": "Google Workspace Updates · Google Sheets",
+        "publishedAt": "2026-12-02T21:48:09.000Z",
+        "score": 95
       },
       {
         "id": "p-ce62500968732c3e",
@@ -789,17 +802,6 @@
         "source": "Anthropic · Nové projekty v Claude Team a Enterprise",
         "publishedAt": "2026-11-30",
         "score": 84
-      },
-      {
-        "id": "yt-HyOg_PdrvGg",
-        "title": "Getting started with dots",
-        "summary": "Praktický postup, jak využít ChatGPT.",
-        "kind": "video",
-        "platform": "chatgpt",
-        "url": "https://youtube.com/watch?v=HyOg_PdrvGg",
-        "source": "OpenAI",
-        "publishedAt": "2026-12-04T18:00:05.000Z",
-        "score": 83
       }
     ]
   }
