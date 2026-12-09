@@ -183,7 +183,7 @@ export async function readPublicNews({ archiveFile = archivePath, editorialFile 
     items, articleAliases, updatedAt: archive.lastCheckedAt, lastPublishedAt: current[0]?.publishedAt ?? null,
     sourceHealth: { total, ok }, lastRunStatus: archive.lastCheckedAt && (ok === total ? 'ok' : 'partial'),
     dailyCount: current.filter(item => (item.publishedAt.includes('T') ? pragueDate.format(new Date(item.publishedAt)) : item.publishedAt) === today).length,
-    editorReady: false, mode: 'pages', scheduleEnabled: true,
+    editorReady: false, mode: 'pages', scheduleEnabled: false,
   };
 }
 

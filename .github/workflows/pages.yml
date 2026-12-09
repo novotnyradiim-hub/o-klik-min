@@ -28,44 +28,16 @@ jobs:
       contents: read
       pages: read
     outputs:
-      publish: ${{ steps.retry.outputs.skip != 'true' }}
       archive_parent: ${{ steps.load-archive.outputs.parent }}
       failed: ${{ steps.checks.outputs.failed }}
       publication_attempt: ${{ steps.build-pages.outputs.attempt }}
     steps:
-      - name: Zjistit, zda je potřeba záložní běh
-        id: retry
-        if: github.event_name == 'schedule' && github.event.schedule != '15 6 * * *'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TZ: Europe/Prague
-        shell: bash
-        run: |
-          today=$(date +%F)
-          if ! runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs" \
-            -f branch=main -f status=success -f "created=>=$today" -F per_page=100 \
-            --jq '.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch") | .run_started_at'); then
-            echo "::warning::Předchozí běhy se nepodařilo ověřit, kontrola zdrojů proběhne znovu."
-            exit 0
-          fi
-          while IFS= read -r started; do
-            [[ -n "$started" ]] || continue
-            local_start=$(date -d "$started" '+%F %H:%M')
-            if [[ "$local_start" == "$today "* && "$local_start" > "$today 06:14" ]]; then
-              echo 'skip=true' >> "$GITHUB_OUTPUT"
-              echo 'Dnešní kontrola zdrojů a publikace už proběhly.' >> "$GITHUB_STEP_SUMMARY"
-              break
-            fi
-          done <<< "$runs"
-
       - name: Načíst kód
-        if: steps.retry.outputs.skip != 'true'
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
 
       - name: Ověřit aktuální verzi kódu
-        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
           latest=$(git ls-remote --exit-code origin "$MAIN_REF" | cut -f1)
@@ -75,7 +47,6 @@ jobs:
           fi
 
       - name: Připravit Node.js
-        if: steps.retry.outputs.skip != 'true'
         uses: actions/setup-node@v7.1.0
         with:
           node-version: 24
@@ -83,7 +54,6 @@ jobs:
 
       - name: Načíst archiv a připravit výchozí data
         id: load-archive
-        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
           parent=$(git ls-remote origin "$ARCHIVE_REF" | cut -f1)
@@ -136,7 +106,7 @@ jobs:
 
       - name: Zkontrolovat novinky
         id: refresh
-        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.parent == '' || steps.news-coverage.outputs.refresh == 'true')
+        if: github.event_name != 'push' || steps.load-archive.outputs.parent == '' || steps.news-coverage.outputs.refresh == 'true'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -144,7 +114,7 @@ jobs:
 
       - name: Zkontrolovat trendy na GitHubu
         id: trends
-        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.trends != 'true')
+        if: github.event_name != 'push' || steps.load-archive.outputs.trends != 'true'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -152,12 +122,12 @@ jobs:
 
       - name: Zkontrolovat video návody
         id: videos
-        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.load-archive.outputs.videos != 'true')
+        if: github.event_name != 'push' || steps.load-archive.outputs.videos != 'true'
         continue-on-error: true
         run: node scripts/video-guides.mjs
 
       - name: Obnovit data z kontrol, které selhaly
-        if: steps.retry.outputs.skip != 'true' && (steps.refresh.outcome == 'failure' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure')
+        if: steps.refresh.outcome == 'failure' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure'
         env:
           NEWS_OUTCOME: ${{ steps.refresh.outcome }}
           TRENDS_OUTCOME: ${{ steps.trends.outcome }}
@@ -177,10 +147,10 @@ jobs:
 
       - name: Zpracovat denní vydání
         id: editorial
-        if: steps.retry.outputs.skip != 'true' && steps.refresh.outcome == 'success'
+        if: steps.refresh.outcome == 'success'
         continue-on-error: true
         env:
-          GEMINI_FREE_TIER_API_KEY: ${{ secrets.GEMINI_FREE_TIER_API_KEY }}
+          GEMINI_FREE_TIER_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_FREE_TIER_API_KEY || '' }}
         run: node scripts/update-daily.mjs
 
       - name: Obnovit předchozí vydání po chybě
@@ -194,7 +164,7 @@ jobs:
           fi
 
       - name: Zapsat stav aktualizace
-        if: steps.retry.outputs.skip != 'true' && (github.event_name != 'push' || steps.refresh.outcome != 'skipped' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure')
+        if: github.event_name != 'push' || steps.refresh.outcome != 'skipped' || steps.trends.outcome == 'failure' || steps.videos.outcome == 'failure'
         env:
           NEWS_OUTCOME: ${{ steps.refresh.outcome }}
           TRENDS_OUTCOME: ${{ steps.trends.outcome }}
@@ -204,7 +174,6 @@ jobs:
 
       - name: Vyhodnotit průběh kontroly
         id: checks
-        if: steps.retry.outputs.skip != 'true'
         env:
           NEWS_OUTCOME: ${{ steps.refresh.outcome }}
           TRENDS_OUTCOME: ${{ steps.trends.outcome }}
@@ -219,12 +188,10 @@ jobs:
           fi
 
       - name: Zjistit cestu GitHub Pages
-        if: steps.retry.outputs.skip != 'true'
         uses: actions/configure-pages@v6.0.0
 
       - name: Ověřit data a sestavit web
         id: build-pages
-        if: steps.retry.outputs.skip != 'true'
         shell: bash
         run: |
           node scripts/build-pages.mjs
@@ -244,13 +211,11 @@ jobs:
           done
 
       - name: Nahrát sestavený web
-        if: steps.retry.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
 
       - name: Předat archiv k uložení po zveřejnění
-        if: steps.retry.outputs.skip != 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: daily-archive
@@ -262,7 +227,6 @@ jobs:
   deploy:
     name: Zveřejnění webu
     needs: build
-    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

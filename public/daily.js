@@ -50,18 +50,18 @@ const countNames = {
 export function dailyStatusPanel({ state, escape, date, time, safeHttpsUrl, now = new Date() }) {
   if (!state.publicPages) return '';
   const status = state.dailyStatus;
-  const timing = dailyTiming(status, now);
+  const timing = state.digest?.scheduleEnabled === false ? null : dailyTiming(status, now);
   const checkedAt = status?.lastSuccess?.checkedAt;
   const attempt = status?.lastAttempt;
   const attemptTime = stamp(attempt?.checkedAt);
   const successTime = stamp(checkedAt);
   const latest = attemptTime !== null && (successTime === null || attemptTime >= successTime);
   const problem = latest && ['partial', 'error'].includes(attempt.outcome) ? attempt.outcome : '';
-  const tone = problem || (timing.stale ? 'stale' : '');
+  const tone = problem || (timing?.stale ? 'stale' : '');
   const progress = problem === 'error' ? 'Poslední aktualizace selhala'
-    : timing.stale ? 'Obsah je zastaralý'
+    : timing?.stale ? 'Obsah je zastaralý'
     : problem === 'partial' ? 'Poslední běh měl omezení'
-    : successTime !== null && timing.pending ? 'Čeká na dnešní aktualizaci'
+    : successTime !== null && timing?.pending ? 'Čeká na dnešní aktualizaci'
     : successTime !== null ? 'Aktualizace proběhla'
     : state.dailyStatusError ? 'Stav se nepodařilo načíst'
     : state.dailyStatusLoaded ? 'Čeká na první potvrzenou aktualizaci' : 'Načítám stav aktualizace…';
@@ -71,14 +71,14 @@ export function dailyStatusPanel({ state, escape, date, time, safeHttpsUrl, now 
   const lastSourceCheck = stamp(state.digest?.updatedAt);
   const runUrl = safeHttpsUrl(attempt?.runUrl) || safeHttpsUrl(status?.lastSuccess?.runUrl) || workflowUrl;
   return `<section class="panel daily-status" data-daily-status aria-labelledby="daily-status-heading">
-    <div class="daily-status-head"><h2 id="daily-status-heading">Denní aktualizace</h2><strong class="daily-status-result" data-tone="${tone}">${progress}</strong></div>
+    <div class="daily-status-head"><h2 id="daily-status-heading">${timing ? 'Denní aktualizace' : 'Aktualizace obsahu'}</h2><strong class="daily-status-result" data-tone="${tone}">${progress}</strong></div>
     <dl class="daily-status-facts">${successTime !== null ? `<div><dt>Poslední úspěšný běh</dt><dd>${formatTime(successTime)}</dd></div>`
       : lastSourceCheck !== null ? `<div><dt>Poslední úspěšná kontrola novinek</dt><dd>${formatTime(lastSourceCheck)}</dd></div>` : ''}
       ${problem ? `<div><dt>Poslední pokus</dt><dd>${formatTime(attemptTime)}</dd></div>` : ''}
-      <div><dt>${timing.retry ? 'Plánovaný opakovaný pokus' : 'Další plánovaný běh'}</dt><dd>${formatTime(timing.next)} českého času</dd></div>
+      ${timing ? `<div><dt>${timing?.retry ? 'Plánovaný opakovaný pokus' : 'Další plánovaný běh'}</dt><dd>${formatTime(timing.next)} českého času</dd></div>` : '<div><dt>Plánované aktualizace</dt><dd>Vypnuté</dd></div>'}
     </dl>
-    ${timing.retry ? `<p class="mag-source-state">Pravidelný běh každý den v ${timing.scheduledTime} českého času.</p>` : ''}
-    ${timing.stale && problem === 'error' ? '<p class="mag-source-state">Obsah je zastaralý. Zobrazuje se poslední dostupné vydání.</p>' : ''}
+    ${timing?.retry ? `<p class="mag-source-state">Pravidelný běh každý den v ${timing.scheduledTime} českého času.</p>` : ''}
+    ${timing?.stale && problem === 'error' ? '<p class="mag-source-state">Obsah je zastaralý. Zobrazuje se poslední dostupné vydání.</p>' : ''}
     ${warnings.length ? `<ul class="daily-status-warnings">${warnings.map(warning => `<li>${escape(warning)}</li>`).join('')}</ul>` : ''}
     ${counts.length ? `<dl class="daily-status-counts" aria-label="Nové položky z posledního úspěšného běhu">${counts.map(([key, label]) => `<div><dt>${label}</dt><dd>${status.lastSuccess.counts[key]}</dd></div>`).join('')}</dl>` : ''}
     <a class="text-link" href="${escape(runUrl)}" target="_blank" rel="noopener noreferrer">${runUrl === workflowUrl ? 'Historie běhů' : 'Protokol posledního běhu'}</a>
