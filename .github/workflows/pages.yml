@@ -3,13 +3,6 @@ name: Publikace a novinky
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '15 6 * * *'
-      timezone: Europe/Prague
-    - cron: '25 7 * * *'
-      timezone: Europe/Prague
-    - cron: '35 8 * * *'
-      timezone: Europe/Prague
   workflow_dispatch:
 
 concurrency:
